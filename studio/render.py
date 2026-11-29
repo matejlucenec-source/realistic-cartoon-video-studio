@@ -22,8 +22,8 @@ def render(manifest: Path, assets: Path, output: Path, width: int, height: int, 
         clip = clips / f"{sid}.mp4"
         frames = max(1, round(duration * fps))
         # Scale/crop to fill the canvas, then use a subtle Ken Burns push-in.
-        vf = (f"scale={width*1.12}:{height*1.12}:force_original_aspect_ratio=increase,"
-              f"crop={width*1.12}:{height*1.12},"
+        vf = (f"scale={width*2}:{height*2}:force_original_aspect_ratio=increase,"
+              f"crop={width*2}:{height*2},"
               f"zoompan=z='min(zoom+0.00035,1.06)':d={frames}:"
               f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
               f"s={width}x{height}:fps={fps},format=yuv420p")
