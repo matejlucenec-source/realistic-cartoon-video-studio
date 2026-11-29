@@ -36,10 +36,10 @@ Open the frontend `/cartoon` route, sign in, and start the already-approved `001
 
 - Images are generated independently from repeated text descriptions. This encourages continuity but does **not** guarantee identical faces, clothing details or umbrella placement across scenes; persistent reference-image conditioning is still needed for strong character consistency.
 - Motion is a slow pan/zoom over each generated still, not character animation or lip-sync.
-- Narration currently uses the narrator lines from the story voice script; individual character dialogue, music, sound effects, subtitles and the vertical Short export are not yet wired into this route.
+- Narration currently uses the narrator lines from the story voice script; individual character dialogue, music, sound effects and subtitle timing are not yet wired into this route. The vertical Short is currently a center-cropped first 45 seconds of the master, not a separately edited vertical storyboard.
 - The optional no-Gemini fallback produces a silent MP4.
-- No runtime installation, API call, frontend build, end-to-end render or deployment has been executed from this chat. The code is committed, but operational success is not verified.
-- Remaining upstream frontend routes/assets and full source asset set are not imported.
+- No runtime installation, API call, end-to-end render, frontend build or deployment has been executed from this chat. A CI workflow was added for the lightweight adapter tests, but its run status has not been verified.
+- Decorative public web assets and the full upstream model asset set (including the YuNet ONNX model) are not imported. Selected upstream tests and support files are preserved under `engine/upstream_tests/` and `engine/upstream_*`.
 
 ## Adapter test
 
