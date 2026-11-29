@@ -76,6 +76,8 @@ jobs:
 
       - name: Render
         if: steps.pick.outputs.projects != ''
+        env:
+          KRESLENE_CRF: "24"   # smaller files (about half), no visible difference on phones or after YouTube re-encodes
         run: |
           for p in ${{ steps.pick.outputs.projects }}; do
             python3 kreslene/make_project.py "projects/$p" --out out

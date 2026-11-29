@@ -15,7 +15,7 @@ def run(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 def concat(a, b, out, W, H):
     run('-i', a, '-i', b, '-filter_complex',
         f'[0:v]scale={W}:{H},setsar=1,fps=30[v0];[1:v]scale={W}:{H},setsar=1,fps=30[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]',
-        '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', out)
+        '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', os.environ.get('KRESLENE_CRF', '19'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', out)
 
 def main():
     mode, src, ch, out = sys.argv[1:5]
@@ -29,7 +29,7 @@ def main():
           f"drawbox=x=40:y=250:w=1000:h=230:color=white@0.95:t=fill,drawbox=x=40:y=250:w=1000:h=230:color=0x1b1712:t=8,"
           f"drawtext=fontfile={FONT}:textfile={tf}:fontsize=64:fontcolor=0x1b1712:x=(w-text_w)/2:y=250+(230-text_h)/2:line_spacing=10[v]")
     run('-ss', str(t0), '-to', str(t1), '-i', src, '-filter_complex', vf, '-map', '[v]', '-map', '0:a', '-af', 'afade=t=out:st=%.2f:d=0.4' % (t1 - t0 - 0.4),
-        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', seg)
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', os.environ.get('KRESLENE_CRF', '19'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', seg)
     concat(seg, end, out, 1080, 1920); os.remove(seg); os.remove(tf); print(out)
 
 if __name__ == '__main__':
