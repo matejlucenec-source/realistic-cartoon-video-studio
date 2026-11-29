@@ -15,6 +15,7 @@ from typing import Any
 
 from config import load_config
 from api_clients import GoogleClient, WaveSpeedClient
+from cartoon_story_adapter import load_story
 
 ROOT = Path(__file__).resolve().parent
 STORY_ROOT = ROOT.parent / "stories"
@@ -61,7 +62,7 @@ def render_story(story_id: str, job_id: str, progress=None) -> str:
     scenes_path = story_dir / "SCENES.json"
     if not scenes_path.is_file():
         raise FileNotFoundError(f"Story package not found: {story_id}")
-    story = json.loads(scenes_path.read_text(encoding="utf-8"))
+    story = load_story(scenes_path)
     scenes = story.get("scenes", [])
     if not scenes:
         raise ValueError("Story has no scenes.")
