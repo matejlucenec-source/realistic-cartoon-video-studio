@@ -113,8 +113,14 @@ jobs:
               send="tg/$name.mp4"
               ffmpeg -v error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 128k -movflags +faststart "$send"
             fi
-            echo "sending $name ($(stat -c %s "$send") bytes)"
+            # tell Telegram the real size, otherwise the phone app may show a wide video squeezed into a square
+            wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$send"); vw=${wh%x*}; vh=${wh#*x}
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$send" | cut -d. -f1)
+            ffmpeg -v error -y -ss 3 -i "$send" -frames:v 1 -vf "scale='if(gt(iw,ih),320,-2)':'if(gt(iw,ih),-2,320)'" "tg/$name.thumb.jpg"
+            echo "sending $name ${vw}x${vh} ${dur}s ($(stat -c %s "$send") bytes)"
             curl -sS -f -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendVideo" \
               --form-string chat_id="$TG_CHAT" --form-string caption="🎬 $name" --form-string supports_streaming=true \
+              --form-string width="$vw" --form-string height="$vh" --form-string duration="$dur" \
+              -F thumbnail=@"tg/$name.thumb.jpg" \
               -F video=@"$send" > /dev/null || echo "::warning::Telegram did not accept $name"
           done
