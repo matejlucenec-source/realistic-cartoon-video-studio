@@ -43,9 +43,9 @@ Open the frontend `/cartoon` route, sign in, and start the already-approved `001
 
 ## Adapter test
 
-`engine/tests/test_cartoon_story_adapter.py` contains standard-library tests. Run from the repository root:
+`engine/tests/test_cartoon_story_adapter.py` contains standard-library tests. Run from the `engine/` directory:
 ```bash
-python -m unittest discover -s engine/tests -v
+python -m unittest discover -s tests -v
 ```
 Tests have not been executed in this environment.
 
