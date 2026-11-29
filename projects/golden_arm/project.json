@@ -1,0 +1,17 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Young James": "James Harrison at 14, a slim Australian teenage boy with short dark brown hair, pale oval face, wearing a simple light grey 1950s hospital patient shirt, alert but fragile expression",
+    "James": "James Harrison, an Australian man shown from young adulthood through old age, kind narrow face, short neat brown hair in youth becoming silver-grey hair in old age, modest light blue or pale checked short-sleeve shirt, calm gentle expression, lean build"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, historically grounded detailed backgrounds, expressive faces, no text, no letters, no watermark",
+  "mood": "day",
+  "hook_title": "His Blood Helped Save Millions",
+  "thumb_text": "GOLDEN ARM",
+  "thumb_image": 8,
+  "voice": "en-US-Chirp3-HD-Charon",
+  "music_level": 0.12,
+  "captions": true
+}
