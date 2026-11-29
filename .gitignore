@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+output/
+work/
+assets/generated/
+*.mp3
+*.wav
+*.mp4
+*.srt
+.DS_Store
