@@ -14,6 +14,11 @@ services:
       CORS_ORIGINS: ${STUDIO_PUBLIC_ORIGIN:?Set STUDIO_PUBLIC_ORIGIN in .env}
       YOUTUBE_REDIRECT_URI: ${STUDIO_PUBLIC_ORIGIN}/api/social/youtube/callback
       STUDIO_CONFIG_FILE: /app/data/config.json
+      # Provider credentials are injected at runtime; never bake them into the image.
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WAVESPEED_API_KEY: ${WAVESPEED_API_KEY:-}
+      WAVESPEED_AI_KEY: ${WAVESPEED_AI_KEY:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/health', timeout=5)"]
       interval: 30s
