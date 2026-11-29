@@ -55,7 +55,7 @@ export default function CartoonStudioPage() {
       <header>
         <p className="text-xs uppercase tracking-[0.2em] text-cyan-300 font-bold">Cartoon production</p>
         <h1 className="text-3xl font-black text-white mt-2">The Umbrella Mix-Up</h1>
-        <p className="text-zinc-400 mt-2">Generate 11 illustrated scenes, add gentle camera motion, narration when Gemini TTS is configured, and assemble a 16:9 MP4.</p>
+        <p className="text-zinc-400 mt-2">Generate 11 illustrated scenes, add gentle camera motion, spoken Gemini narration, and assemble a 16:9 MP4.</p>
       </header>
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-4">
         <div className="flex flex-wrap gap-3 items-center">
@@ -77,9 +77,9 @@ export default function CartoonStudioPage() {
         {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       </section>
       <section className="text-sm text-zinc-500 space-y-1">
-        <p>Before starting, add your WaveSpeed key in <a className="text-cyan-300 underline" href="/settings">Settings &amp; APIs</a>. Generating 11 images uses paid provider credits according to your WaveSpeed plan.</p>
-        <p>Required: WaveSpeed API key for scene illustrations and FFmpeg on the server.</p>
-        <p>Optional: Gemini API key for spoken narration. Without it, the MP4 has a silent audio track.</p>
+        <p>Before starting, configure both WaveSpeed (scene images) and Google Gemini (spoken narration) keys in <a className="text-cyan-300 underline" href="/settings">Settings &amp; APIs</a>. Generating 11 images uses paid provider credits according to your WaveSpeed plan.</p>
+        <p>Required: WaveSpeed API key, Google Gemini API key, and FFmpeg on the server. Rendering stops with a clear error if either provider key is missing.</p>
+        <p>Gemini TTS generates the narrator voice for all 11 scenes. Silent exports are disabled.</p>
         <p>Character descriptions are repeated in every image prompt; generated images may still vary slightly between scenes.</p>
       </section>
     </main>
