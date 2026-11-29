@@ -91,3 +91,24 @@ jobs:
           path: out/**/*.mp4
           if-no-files-found: error
           retention-days: 30
+
+      - name: Send to Telegram
+        if: steps.pick.outputs.projects != ''
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then echo "Telegram secrets not set, skipping."; exit 0; fi
+          mkdir -p tg
+          for f in out/*/*.mp4; do
+            name=$(basename "$f" .mp4); send="$f"
+            # Telegram bots can send at most 50 MB: shrink a copy if needed (720p / 1280 tall, still sharp on a phone)
+            if [ "$(stat -c %s "$f")" -gt 48000000 ]; then
+              send="tg/$name.mp4"
+              ffmpeg -v error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 128k -movflags +faststart "$send"
+            fi
+            echo "sending $name ($(stat -c %s "$send") bytes)"
+            curl -sS -f -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendVideo" \
+              --form-string chat_id="$TG_CHAT" --form-string caption="🎬 $name" --form-string supports_streaming=true \
+              -F video=@"$send" > /dev/null || echo "::warning::Telegram did not accept $name"
+          done
