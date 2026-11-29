@@ -20,8 +20,10 @@ static directory. Media download routes also reject database and JSON files.
 
 ## Compose
 
-1. Copy `.env.example` to `.env`. Set a long random `STUDIO_API_TOKEN` and the
-   actual `STUDIO_PUBLIC_ORIGIN` (for example `https://studio.example.com`). Generate
+1. Copy `.env.example` to `.env`. Set a long random `STUDIO_API_TOKEN`, the
+   actual `STUDIO_PUBLIC_ORIGIN` (for example `https://studio.example.com`),
+   `GOOGLE_API_KEY` (or `GEMINI_API_KEY`) for spoken narration, and
+   `WAVESPEED_API_KEY` for scene illustrations. Generate
    a token with `python -c 'import secrets; print(secrets.token_urlsafe(32))'`.
 2. Create `data`, `workspace`, `outputs`, `assets`, `agent_workspace`, and
    `videofx_outputs`. The backend runs as UID/GID 1000; make these directories
@@ -37,6 +39,8 @@ Frontend URLs use the browser's origin. API calls, media, and WebSockets all go
 through the same proxy; no public API token is compiled into JavaScript. The
 proxy limits uploads and login attempts. The application additionally limits
 request bodies, including chunked uploads, and deletes partial oversized files.
+
+Provider keys in `.env` are passed only to the backend container at runtime and are not baked into either image. The authenticated Settings page can also store provider keys in the private config file.
 
 All persistent directories are mounted. Back up `data/` and media together while
 jobs are stopped; use SQLite's backup API for a live database backup. Rotating
