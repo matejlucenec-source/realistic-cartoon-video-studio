@@ -5,7 +5,7 @@ from cartoon_renderer import render_story
 
 router = APIRouter()
 
-def _render_task(job_id: str, story_id: str):
+def run_cartoon_task(job_id: str, story_id: str):
     update_job(job_id, status="running", step="Preparing cartoon production", progress=0.01)
     try:
         job = _JOBS[job_id]
@@ -26,5 +26,5 @@ def create_cartoon_video(story_id: str):
     if story_id != "001_the_umbrella_mixup":
         raise HTTPException(status_code=404, detail="Unknown approved story.")
     job_id = create_job("Cartoon: The Umbrella Mix-Up")
-    submit_to_queue(_render_task, job_id, story_id)
+    submit_to_queue(run_cartoon_task, job_id, story_id)
     return {"job_id": job_id, "status": "queued", "story_id": story_id}
