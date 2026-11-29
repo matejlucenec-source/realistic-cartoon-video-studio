@@ -1,0 +1,25 @@
+name: Python adapter tests
+
+on:
+  push:
+    paths:
+      - "engine/cartoon_story_adapter.py"
+      - "engine/tests/**"
+      - ".github/workflows/cartoon-tests.yml"
+  pull_request:
+    paths:
+      - "engine/cartoon_story_adapter.py"
+      - "engine/tests/**"
+      - ".github/workflows/cartoon-tests.yml"
+
+jobs:
+  adapter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run story adapter tests
+        working-directory: engine
+        run: python -m unittest discover -s tests -v
