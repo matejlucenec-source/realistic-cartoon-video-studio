@@ -1,46 +1,54 @@
 # AI Content Studio engine integration
 
-This directory contains selected backend and frontend modules imported from:
+Selected backend and frontend modules are imported from:
 https://github.com/naqashafzal/AI-Content-Studio
 
-The cartoon-video project remains the top-level product and story source. Existing story packages were preserved.
+The top-level story packages remain the source of truth. The separate `kreslene-videa` repository has not been changed.
 
-## Imported
+## Implemented in this repository
 
-- Backend: pipeline.py, pipeline_shorts.py, agents.py, api_clients.py, config.py
-- FastAPI server, generation router, queue, scheduler, database, security
-- Autonomous director/orchestrator, QA agent system, model gateway
-- Additional routers and media-processing engines
-- Selected Next.js frontend: app shell, home/studio/settings pages, shared components, config context and API helpers
-- Upstream dependency lock and deployment configuration
-- `cartoon_story_adapter.py`: validates this project's scene package and maps the 11-scene story to the upstream storyboard field names while retaining character/umbrella continuity prompts
+- Imported selected upstream backend modules, FastAPI app, generation APIs, queue, database, security, orchestration, media engines and selected Next.js frontend.
+- Added `cartoon_story_adapter.py` to validate and map story scene packages to the upstream storyboard schema.
+- Added `cartoon_renderer.py`: generates one cartoon still per scene through WaveSpeed, adds slow Ken Burns-style camera movement with FFmpeg, synthesizes narrator audio through Gemini TTS when configured (otherwise a silent track), and assembles a 16:9 MP4.
+- Added `server/routers/cartoon.py` and registered it at `POST /api/cartoon/{story_id}`; the persistent job queue accepts the cartoon worker.
+- Added the `/cartoon` frontend page and sidebar navigation entry for the approved pilot story.
+- Added `GOOGLE_API_KEY` as an environment fallback for `GEMINI_API_KEY`; the app never returns key values to the browser.
 
-## Still incomplete / not verified
+## Run locally
 
-- Remaining upstream frontend routes, public assets and full upstream asset set (including the YuNet ONNX model)
-- A true cartoon image-generation adapter with persistent character references; the current story adapter only creates prompts/schema data
-- Wiring the adapter into the FastAPI job/approval/render endpoints
-- Runtime dependency installation, provider connectivity, end-to-end MP4 rendering and deployment
-- The imported upstream renderer's fallback is a storyboard text card, not a finished character-animated cartoon
-
-## Adapter test
-
-A small standard-library unittest suite is at `tests/test_cartoon_story_adapter.py`. Run from the repository root after installing Python:
-```bash
-python -m unittest discover -s engine/tests -v
-```
-These tests have been added but have not been executed in this environment.
-
-## Running the imported backend (after installing prerequisites)
-
-From this directory:
+From `engine/`:
 ```bash
 python -m pip install -r requirements.lock
 python server/main.py
 ```
+Run the Next.js frontend from `engine/web/` after installing its package dependencies.
 
-The upstream app requires Python 3.12, FFmpeg and provider credentials. The backend expects `GEMINI_API_KEY` and, for WaveSpeed-backed media generation, `WAVESPEED_API_KEY`. The existing GitHub Actions secret `GOOGLE_API_KEY` is not automatically mapped to those application settings.
+Required for cartoon image generation:
+- `WAVESPEED_API_KEY` (or `WAVESPEED_AI_KEY`)
+- FFmpeg available on the backend PATH
 
-## Important source/license note
+Optional for spoken narration:
+- `GEMINI_API_KEY` or `GOOGLE_API_KEY`
 
-The upstream README states MIT, but the GitHub repository metadata reports `NOASSERTION` and the root tree did not contain a standard LICENSE file. License confirmation is still required before redistribution as a finished product.
+Open the frontend `/cartoon` route, sign in, and start the already-approved `001_the_umbrella_mixup` story. The API route is `POST /api/cartoon/001_the_umbrella_mixup`. Job status is read through the existing `/api/generate/status/{job_id}` endpoint. The generated file is placed in `engine/workspace/cartoon_<job_id>/The_Umbrella_Mix-Up.mp4`.
+
+## Known limitations — not production-certified
+
+- Images are generated independently from repeated text descriptions. This encourages continuity but does **not** guarantee identical faces, clothing details or umbrella placement across scenes; persistent reference-image conditioning is still needed for strong character consistency.
+- Motion is a slow pan/zoom over each generated still, not character animation or lip-sync.
+- Narration currently uses the narrator lines from the story voice script; individual character dialogue, music, sound effects, subtitles and the vertical Short export are not yet wired into this route.
+- The optional no-Gemini fallback produces a silent MP4.
+- No runtime installation, API call, frontend build, end-to-end render or deployment has been executed from this chat. The code is committed, but operational success is not verified.
+- Remaining upstream frontend routes/assets and full source asset set are not imported.
+
+## Adapter test
+
+`engine/tests/test_cartoon_story_adapter.py` contains standard-library tests. Run from the repository root:
+```bash
+python -m unittest discover -s engine/tests -v
+```
+Tests have not been executed in this environment.
+
+## Source/license note
+
+The upstream README states MIT, but GitHub repository metadata reports `NOASSERTION` and the root tree did not contain a standard LICENSE file. Confirm licensing before redistributing the combined project.
