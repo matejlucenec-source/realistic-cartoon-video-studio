@@ -11,7 +11,8 @@ class RuntimeCredentialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             config_path = os.path.join(directory, "config.json")
             with patch.object(config, "CONFIG_FILE", config_path), \
-                 patch.dict(os.environ, {"GOOGLE_API_KEY": "google-test-key"}, clear=False):
+                 patch.dict(os.environ, {"GOOGLE_API_KEY": "google-test-key"}, clear=False), \\
+                 patch.object(config, "save_config"):
                 os.environ.pop("GEMINI_API_KEY", None)
                 loaded = config.load_config()
             self.assertEqual(loaded["GEMINI_API_KEY"], "google-test-key")
@@ -20,7 +21,8 @@ class RuntimeCredentialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             config_path = os.path.join(directory, "config.json")
             with patch.object(config, "CONFIG_FILE", config_path), \
-                 patch.dict(os.environ, {"WAVESPEED_API_KEY": "wavespeed-test-key"}, clear=False):
+                 patch.dict(os.environ, {"WAVESPEED_API_KEY": "wavespeed-test-key"}, clear=False), \\
+                 patch.object(config, "save_config"):
                 os.environ.pop("WAVESPEED_AI_KEY", None)
                 loaded = config.load_config()
             self.assertEqual(loaded["WAVESPEED_API_KEY"], "wavespeed-test-key")
