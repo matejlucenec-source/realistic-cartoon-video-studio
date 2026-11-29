@@ -1,0 +1,17 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Ada": "Ada Blackjack, an Iñupiaq woman in her mid-20s in 1923, petite sturdy build, oval face, dark eyes, straight black hair beneath a plain knitted cap, weathered brown fur-trimmed parka, dark wool trousers, handmade mittens and worn boots, resilient expression",
+    "Vic": "Vic, a small short-haired grey-and-white female cat with alert yellow-green eyes and a slightly ragged coat"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted Arctic natural colors, cinematic lighting, detailed historically grounded backgrounds, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "hook_title": "She Was Left On The Ice",
+  "thumb_text": "ALONE IN ARCTIC",
+  "thumb_image": 13,
+  "voice": "en-US-Chirp3-HD-Charon",
+  "music_level": 0.12,
+  "captions": true
+}
