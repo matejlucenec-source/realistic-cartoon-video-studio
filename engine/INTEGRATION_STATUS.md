@@ -38,7 +38,7 @@ Open the frontend `/cartoon` route, sign in, and start the already-approved `001
 - Motion is a slow pan/zoom over each generated still, not character animation or lip-sync.
 - Narration currently uses the narrator lines from the story voice script; individual character dialogue, music, sound effects and subtitle timing are not yet wired into this route. The vertical Short is currently a center-cropped first 45 seconds of the master, not a separately edited vertical storyboard.
 - Silent fallback is disabled: the renderer stops with a clear error when Gemini credentials are missing or TTS returns an empty audio file.
-- No runtime installation, API call, end-to-end render, frontend build or deployment has been executed from this chat. A CI workflow was added for the lightweight adapter tests, but its run status has not been verified.
+- GitHub Actions has verified the frontend build and Python compilation/story-adapter tests on earlier commits. The current commit also adds isolated tests for loading `GOOGLE_API_KEY` as Gemini TTS credentials and `WAVESPEED_API_KEY` into the backend config; its CI run is pending. No paid provider call, end-to-end MP4 render, or deployment to a live server has been performed.
 - Decorative public web assets and the full upstream model asset set (including the YuNet ONNX model) are not imported. Selected upstream tests and support files are preserved under `engine/upstream_tests/` and `engine/upstream_*`.
 
 ## Adapter test
@@ -47,7 +47,7 @@ Open the frontend `/cartoon` route, sign in, and start the already-approved `001
 ```bash
 python -m unittest discover -s tests -v
 ```
-Tests have not been executed in this environment.
+The tests run in GitHub Actions on pushes and pull requests.
 
 ## Source/license note
 
