@@ -115,4 +115,17 @@ def render_story(story_id: str, job_id: str, progress=None) -> str:
           "-movflags", "+faststart", str(final_path)])
     if not final_path.is_file() or final_path.stat().st_size == 0:
         raise RuntimeError("FFmpeg did not produce the final MP4.")
-    return str(final_path.relative_to(ROOT)).replace("\\", "/")
+
+    short_path = output / "The_Umbrella_Mix-Up_Short.mp4"
+    _run([
+        "ffmpeg", "-y", "-i", str(final_path), "-t", "45",
+        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(short_path)
+    ])
+    if not short_path.is_file() or short_path.stat().st_size == 0:
+        raise RuntimeError("FFmpeg did not produce the vertical Short.")
+    return {
+        "master": str(final_path.relative_to(ROOT)).replace("\\", "/"),
+        "short": str(short_path.relative_to(ROOT)).replace("\\", "/"),
+    }
