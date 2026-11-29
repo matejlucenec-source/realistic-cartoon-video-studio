@@ -31,9 +31,11 @@ A story-first 2D cartoon video studio for fictional, everyday-life stories.
 - Whisper: word-level transcription/timing and subtitle alignment.
 - Character bible + scene manifest: enforce character consistency and prevent accidental repeated stills.
 
-## Important
+## Current cartoon production pilot
 
-The repository now includes an initial local production CLI: Google Cloud TTS segment synthesis, a story/artwork validation gate, and a basic FFmpeg 16:9 still-image renderer. It is not yet a one-click studio or complete video pipeline. See `docs/IMPLEMENTATION_STATUS.md` and `studio/README.md` for exact implemented and missing parts. The upstream project requires an Agnes AI API key for cloud video generation; "free app" does not mean model inference is local or guaranteed unlimited.
+The repository now also contains a connected cartoon production route for the approved `The Umbrella Mix-Up` story. It creates one illustrated scene image per storyboard scene through WaveSpeed, applies subtle camera movement with FFmpeg, optionally generates narration with Gemini TTS, and assembles a 16:9 MP4. Start the backend from `engine/` with `python server/main.py`, run the frontend from `engine/web/`, then open `/cartoon`. WaveSpeed and FFmpeg are required; Gemini TTS is optional. See `engine/INTEGRATION_STATUS.md` for setup and exact limitations.
+
+This is a first working-path implementation, not a verified production deployment: no live API render or frontend build has been run here. Independently generated images can vary between scenes; character-reference conditioning, character animation, dialogue voices, music, subtitles and the vertical Short export remain future work. Cloud image generation may incur provider charges.
 
 ## Project map
 
