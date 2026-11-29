@@ -1,0 +1,13 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Violet": "Violet, a 24-year-old Irish-Argentine ship stewardess in 1912, slim build, pale oval face, auburn hair pinned neatly beneath a modest white stewardess cap, grey-blue eyes, wearing a period-correct dark navy Edwardian stewardess uniform with a high white collar and small brass buttons; in 1916 she wears a simple white nurse's apron over the same dark uniform"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed historically grounded backgrounds, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "voice": "en-US-Chirp3-HD-Charon",
+  "music_level": 0.12,
+  "captions": true
+}
