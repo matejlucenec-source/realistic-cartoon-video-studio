@@ -1,6 +1,6 @@
 # Pilot 001 — The Umbrella Mix-Up
 
-**Status:** Draft for user approval  
+**Status:** Approved by user on 2026-11-29; production preparation  
 **Format:** 2D cartoon short story  
 **Target master:** 3–4 minutes, 16:9  
 **Vertical cut:** one 9:16 Short derived from the master  
