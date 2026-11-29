@@ -98,7 +98,11 @@ jobs:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then echo "Telegram secrets not set, skipping."; exit 0; fi
+          if [ -z "$TG_TOKEN" ]; then echo "Telegram not set up, skipping."; exit 0; fi
+          if [ -z "$TG_CHAT" ]; then   # no chat id saved: use whoever last wrote to the bot (the owner pressed Start)
+            TG_CHAT=$(curl -sS "https://api.telegram.org/bot${TG_TOKEN}/getUpdates" | python3 -c "import json,sys; r=json.load(sys.stdin).get('result',[]); ids=[(u.get('message') or u.get('my_chat_member') or {}).get('chat',{}).get('id') for u in r]; ids=[i for i in ids if i]; print(ids[-1] if ids else '')")
+            if [ -z "$TG_CHAT" ]; then echo "::warning::Open your bot in Telegram, press Start and send it any message, then run again."; exit 0; fi
+          fi
           mkdir -p tg
           for f in out/*/*.mp4; do
             name=$(basename "$f" .mp4); send="$f"
