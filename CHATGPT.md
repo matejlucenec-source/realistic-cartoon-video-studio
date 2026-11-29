@@ -1,5 +1,10 @@
 # How to make a video in this repository (instructions for ChatGPT or any assistant)
 
+> **IMPORTANT — never delete anything.** Only ADD the new files of your project folder. Do not replace the repository tree,
+> do not create a commit that contains only your files, do not touch `.github/`, `kreslene/` or other projects.
+> Use the GitHub "create or update file contents" call once per file. A commit that removes other files breaks video production.
+
+
 You do NOT render anything yourself. You create one folder under `projects/` and commit it to `main`.
 GitHub Actions (`.github/workflows/make-video.yml`) then renders it for free and attaches the MP4 files to the run.
 The owner downloads them from the repository's **Actions** tab → the "Make video" run → **Artifacts**.

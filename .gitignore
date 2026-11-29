@@ -20,3 +20,4 @@ kreslene/videos_*/
 kreslene/**/__pycache__/
 out/
 !kreslene/assets/brand/*.wav
+kreslene/assets/cache/

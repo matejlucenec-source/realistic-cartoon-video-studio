@@ -1,5 +1,10 @@
 # Illustrated story videos (instructions for ChatGPT)
 
+> **IMPORTANT — never delete anything.** Only ADD the new files of your project folder. Do not replace the repository tree,
+> do not create a commit that contains only your files, do not touch `.github/`, `kreslene/` or other projects.
+> Use the GitHub "create or update file contents" call once per file. A commit that removes other files breaks video production.
+
+
 Style: semi-realistic graphic-novel illustrations, one AI picture per scene, slow camera moves, a narrator,
 one big word at a time on screen (like popular "story of ..." Shorts). Pictures are made by Cloudflare Workers AI (free daily quota).
 
