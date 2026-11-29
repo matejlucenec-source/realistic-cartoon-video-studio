@@ -1,0 +1,18 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Tilly": "Tilly Smith, a 10-year-old British girl in 2004, petite child with straight shoulder-length light brown hair, fair skin, youthful oval face, wearing a simple pale blue short-sleeve holiday top and light shorts, alert expressive eyes",
+    "Penny": "Penny Smith, Tilly's mother in her early 40s in 2004, fair-skinned woman with shoulder-length medium brown hair, wearing a light summer blouse and beige trousers, concerned but composed expression",
+    "Colin": "Colin Smith, Tilly's father in his early 40s in 2004, fair-skinned man with short brown hair, wearing a pale short-sleeve shirt and khaki shorts, practical concerned expression"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, historically grounded detailed backgrounds, expressive faces, no text, no letters, no watermark",
+  "mood": "day",
+  "hook_title": "A School Lesson Beat The Wave",
+  "thumb_text": "SHE KNEW",
+  "thumb_image": 7,
+  "voice": "en-US-Chirp3-HD-Charon",
+  "music_level": 0.12,
+  "captions": true
+}
