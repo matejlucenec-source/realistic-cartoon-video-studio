@@ -5,7 +5,7 @@ class StoryAdapterTests(unittest.TestCase):
     def test_maps_all_umbrella_mixup_scenes(self):
         import json
         from pathlib import Path
-        story_path = Path(__file__).parents[1] / "stories/001_the_umbrella_mixup/SCENES.json"
+        story_path = Path(__file__).parents[2] / "stories/001_the_umbrella_mixup/SCENES.json"
         story = json.loads(story_path.read_text(encoding="utf-8"))
         result = to_upstream_storyboard(story)
         self.assertEqual(len(result["scenes"]), 11)
