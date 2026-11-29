@@ -16,8 +16,8 @@ from typing import Any
 from config import load_config
 from api_clients import GoogleClient, WaveSpeedClient
 
-ROOT = Path(__file__).resolve().parent.parent
-STORY_ROOT = ROOT / "stories"
+ROOT = Path(__file__).resolve().parent
+STORY_ROOT = ROOT.parent / "stories"
 CHARACTER_DESIGNS = {
     "Maya": "Maya, late-20s, short dark curly hair, mustard yellow raincoat, teal scarf",
     "Ben": "Ben, early-30s, wavy brown hair, round glasses, forest green jacket",
