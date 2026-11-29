@@ -14,15 +14,13 @@ permissions:
 
 jobs:
   render:
-    name: Generate animated pilot with provider APIs
+    name: Generate animated pilot with Google Gemini APIs
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
-      WAVESPEED_AI_KEY: ${{ secrets.WAVESPEED_API_KEY }}
-      WAVESPEED_VIDEO_MODEL: wavespeed-ai/ltx-2.3-text-to-video
+      GEMINI_VIDEO_MODEL: gemini-omni-1.2-flash
       STUDIO_CONFIG_FILE: /tmp/studio-config.json
     steps:
       - name: Checkout project
@@ -38,13 +36,12 @@ jobs:
       - name: Install API and renderer dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install google-generativeai==0.8.6 google-api-core==2.33.0 pillow==13.0.0 requests==2.34.2
+          python -m pip install google-genai==2.33.0 google-generativeai==0.8.6 google-api-core==2.33.0 pillow==13.0.0 requests==2.34.2
       - name: Check provider secrets exist
         shell: bash
         run: |
           if [ -z "$GOOGLE_API_KEY" ]; then echo "::error::GOOGLE_API_KEY repository secret is missing"; exit 1; fi
-          if [ -z "$WAVESPEED_API_KEY" ]; then echo "::error::WAVESPEED_API_KEY repository secret is missing"; exit 1; fi
-      - name: Render moving scenes, Gemini voices and subtitles
+      - name: Render Gemini Omni motion scenes, Gemini TTS voices and subtitles
         working-directory: engine
         run: python -c 'import os; from cartoon_renderer import render_story; print(render_story("001_the_umbrella_mixup", "github-" + os.environ["GITHUB_RUN_ID"]))'
       - name: Upload rendered MP4 files
