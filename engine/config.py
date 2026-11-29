@@ -128,7 +128,7 @@ def load_config(masked: bool = False):
 
     # Support Environment Variables for sensitive keys if not set in config
     for key in SENSITIVE_KEYS:
-        env_val = os.getenv(key)
+        env_val = os.getenv(key) or (os.getenv("GOOGLE_API_KEY") if key == "GEMINI_API_KEY" else None)
         if env_val and not config_data.get(key):
             config_data[key] = env_val
 
