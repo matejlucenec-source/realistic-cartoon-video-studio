@@ -110,7 +110,8 @@ def logout():
     return response
 
 # Include routers
-app.include_router(generation.router, prefix="/api/generate", tags=["Generation"])\napp.include_router(cartoon.router, prefix="/api/cartoon", tags=["Cartoon Stories"])
+app.include_router(generation.router, prefix="/api/generate", tags=["Generation"])
+app.include_router(cartoon.router, prefix="/api/cartoon", tags=["Cartoon Stories"])
 app.include_router(clipper.router, prefix="/api/clipper", tags=["Clipper"])
 app.include_router(videofx.router, prefix="/api/videofx", tags=["VideoFX Flow"])
 app.include_router(director.router, prefix="/api/director", tags=["Director"])
