@@ -9,7 +9,7 @@ The top-level story packages remain the source of truth. The separate `kreslene-
 
 - Imported selected upstream backend modules, FastAPI app, generation APIs, queue, database, security, orchestration, media engines and selected Next.js frontend.
 - Added `cartoon_story_adapter.py` to validate and map story scene packages to the upstream storyboard schema.
-- Added `cartoon_renderer.py`: generates one cartoon still per scene through WaveSpeed, adds slow Ken Burns-style camera movement with FFmpeg, synthesizes narrator audio through Gemini TTS when configured (otherwise a silent track), and assembles a 16:9 MP4.
+- Added `cartoon_renderer.py`: generates one cartoon still per scene through WaveSpeed, adds slow Ken Burns-style camera movement with FFmpeg, synthesizes narrator audio through Gemini TTS when configured (otherwise a silent track), and assembles a 16:9 MP4 and a center-cropped 45-second 9:16 Short.
 - Added `server/routers/cartoon.py` and registered it at `POST /api/cartoon/{story_id}`; the persistent job queue accepts the cartoon worker.
 - Added the `/cartoon` frontend page and sidebar navigation entry for the approved pilot story.
 - Added `GOOGLE_API_KEY` as an environment fallback for `GEMINI_API_KEY`; the app never returns key values to the browser.
@@ -30,7 +30,7 @@ Required for cartoon image generation:
 Optional for spoken narration:
 - `GEMINI_API_KEY` or `GOOGLE_API_KEY`
 
-Open the frontend `/cartoon` route, sign in, and start the already-approved `001_the_umbrella_mixup` story. The API route is `POST /api/cartoon/001_the_umbrella_mixup`. Job status is read through the existing `/api/generate/status/{job_id}` endpoint. The generated file is placed in `engine/workspace/cartoon_<job_id>/The_Umbrella_Mix-Up.mp4`.
+Open the frontend `/cartoon` route, sign in, and start the already-approved `001_the_umbrella_mixup` story. The API route is `POST /api/cartoon/001_the_umbrella_mixup`. Job status is read through the existing `/api/generate/status/{job_id}` endpoint. The generated files are placed in `engine/workspace/cartoon_<job_id>/` as `The_Umbrella_Mix-Up.mp4` and `The_Umbrella_Mix-Up_Short.mp4`.
 
 ## Known limitations — not production-certified
 
