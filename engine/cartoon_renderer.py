@@ -1,25 +1,24 @@
-"""Render the approved cartoon story with WaveSpeed motion video and Gemini speech.
-
-The production path deliberately uses the providers configured in the Studio runtime:
-WaveSpeed text-to-video for moving scenes and Google's Gemini TTS for dialogue.
-"""
+"""Render the approved cartoon with Google's Gemini Omni video and Gemini TTS."""
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
+import time
+import urllib.request
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+from google import genai
 
 from config import load_config
-from api_clients import GoogleClient, WaveSpeedClient
+from api_clients import GoogleClient
 from cartoon_story_adapter import load_story
 
 ROOT = Path(__file__).resolve().parent
 STORY_ROOT = ROOT.parent / "stories"
-
 CHARACTER_DESIGNS = {
     "Maya": "Maya, late-20s, short dark curly hair, mustard yellow raincoat, teal scarf",
     "Ben": "Ben, early-30s, wavy brown hair, round glasses, forest green jacket",
@@ -29,7 +28,6 @@ UMBRELLA_DESIGNS = {
     "Maya": "navy umbrella with a clearly visible white star sticker",
     "Ben": "navy umbrella with a clearly visible silver moon sticker",
 }
-# Scene dialogue is paired with the story's established character designs.
 DIALOGUE = [
     ("Narrator", "It was one of those mornings when the rain seemed to have a personal problem with everyone."),
     ("Maya", "Coffee first. Everything else later."),
@@ -44,16 +42,10 @@ DIALOGUE = [
     ("CafeOwner", "Coffee's on the house. You two look like a story."),
 ]
 VOICE_CONFIG = {
-    "Narrator": "CARTOON_NARRATOR_VOICE",
-    "Maya": "CARTOON_MAYA_VOICE",
-    "Ben": "CARTOON_BEN_VOICE",
-    "CafeOwner": "CARTOON_OWNER_VOICE",
-}
-DEFAULT_VOICES = {
-    "Narrator": "Kore",
-    "Maya": "Aoede",
-    "Ben": "Puck",
-    "CafeOwner": "Autonoe",
+    "Narrator": ("CARTOON_NARRATOR_VOICE", "Kore"),
+    "Maya": ("CARTOON_MAYA_VOICE", "Aoede"),
+    "Ben": ("CARTOON_BEN_VOICE", "Puck"),
+    "CafeOwner": ("CARTOON_OWNER_VOICE", "Autonoe"),
 }
 
 
@@ -70,21 +62,57 @@ def _duration(path: Path) -> float:
     return max(1.0, float(result.stdout.strip()))
 
 
+def _download_gemini_video(uri: str, api_key: str, output_path: Path) -> None:
+    separator = "&" if "?" in uri else "?"
+    request = urllib.request.Request(f"{uri}{separator}alt=media")
+    request.add_header("x-goog-api-key", api_key)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(request, timeout=480) as response, output_path.open("wb") as handle:
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            handle.write(chunk)
+
+
+def _generate_motion_video(client, model: str, prompt: str, api_key: str, path: Path) -> None:
+    # Gemini Omni returns an actual generated video asset; never substitute a still image.
+    interaction = client.interactions.create(
+        model=model,
+        input=[{"type": "text", "text": prompt}],
+        response_format={
+            "type": "video",
+            "aspect_ratio": "16:9",
+            "duration": "8s",
+            "delivery": "uri",
+        },
+    )
+    video = getattr(interaction, "output_video", None)
+    uri = getattr(video, "uri", None) if video else None
+    if not uri:
+        raise RuntimeError(f"Gemini video generation returned no video asset: {interaction}")
+    _download_gemini_video(uri, api_key, path)
+    if not path.is_file() or path.stat().st_size == 0:
+        raise RuntimeError("Gemini video asset download was empty.")
+
+
 def _scene_prompt(scene: dict[str, Any], story_title: str) -> str:
     names = scene.get("characters", [])
     characters = [CHARACTER_DESIGNS[n] for n in names if n in CHARACTER_DESIGNS]
     umbrellas = [UMBRELLA_DESIGNS[n] for n in names if n in UMBRELLA_DESIGNS]
     continuity = "; ".join(characters + umbrellas)
+    outdoor = "Visible natural rain falling and splashing." if "street" in scene.get("location", "").lower() or "exterior" in scene.get("location", "").lower() or "bus" in scene.get("location", "").lower() else "Warm cafe ambience."
     return (
-        "Create a moving 2D animated cartoon shot, not a still image. "
-        "Warm cinematic family animation, hand-drawn storybook look, fluid natural body motion, "
-        "expressive faces, blinking, head turns, hand gestures, walking and umbrella movement "
-        "where appropriate. Camera movement is gentle and cinematic. "
+        "Create an actual moving 2D storybook cartoon animation, not a still image or slideshow. "
+        "High-quality cinematic family animation with fluid character movement, blinking, expressive "
+        "facial changes, head turns, hand gestures, walking, umbrella handling and natural body motion. "
+        "Use a continuous 8-second shot with gentle camera movement. "
         f"Story: {story_title}. Location: {scene.get('location', 'cafe')}. "
         f"Shot: {scene.get('shot', 'medium shot')}. Action: {scene.get('action', '')}. "
-        f"Visual anchor: {scene.get('visual_anchor', '')}. Character continuity: {continuity}. "
-        "Keep character appearance consistent. Keep Maya's umbrella navy with a white star "
-        "and Ben's umbrella navy with a silver moon. Rain should visibly fall in outdoor scenes. "
+        f"Visual anchor: {scene.get('visual_anchor', '')}. Character designs: {continuity}. "
+        "Keep faces, hair, clothing and proportions consistent. Maya's umbrella is navy with a white star; "
+        "Ben's is navy with a silver moon. " + outdoor +
+        " Add synchronized natural environmental sound: rain, footsteps, cafe room tone as appropriate. "
         "No text, captions, logos or watermarks."
     )
 
@@ -94,13 +122,11 @@ def _caption_png(path: Path, speaker: str, text: str) -> None:
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((72, 16, 1848, 164), radius=28,
                            fill=(8, 14, 24, 220), outline=(255, 255, 255, 110), width=2)
-    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    bold_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    name_font = ImageFont.truetype(bold_path, 28)
-    text_font = ImageFont.truetype(font_path, 38)
+    name_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+    text_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 38)
     draw.text((118, 32), speaker.upper(), font=name_font, fill=(255, 211, 112, 255))
-    words, rows, current = text.split(), [], ""
-    for word in words:
+    rows, current = [], ""
+    for word in text.split():
         candidate = (current + " " + word).strip()
         if draw.textbbox((0, 0), candidate, font=text_font)[2] > 1600 and current:
             rows.append(current)
@@ -117,8 +143,7 @@ def _caption_png(path: Path, speaker: str, text: str) -> None:
 def render_story(story_id: str, job_id: str, progress=None) -> dict[str, str]:
     if not re.fullmatch(r"[a-z0-9_]+", story_id):
         raise ValueError("Invalid story id.")
-    story_dir = STORY_ROOT / story_id
-    scenes_path = story_dir / "SCENES.json"
+    scenes_path = STORY_ROOT / story_id / "SCENES.json"
     if not scenes_path.is_file():
         raise FileNotFoundError(f"Story package not found: {story_id}")
     story = load_story(scenes_path)
@@ -127,82 +152,65 @@ def render_story(story_id: str, job_id: str, progress=None) -> dict[str, str]:
         raise ValueError("Story has no scenes.")
 
     config = load_config()
-    wave_key = config.get("WAVESPEED_API_KEY") or config.get("WAVESPEED_AI_KEY")
-    google_key = config.get("GEMINI_API_KEY")
-    if not wave_key:
-        raise RuntimeError("WaveSpeed API key missing at backend runtime. Configure WAVESPEED_API_KEY in the private Studio settings or server environment.")
-    if not google_key:
-        raise RuntimeError("Google Gemini API key missing at backend runtime. Configure GOOGLE_API_KEY or GEMINI_API_KEY in private Studio settings or server environment.")
+    api_key = config.get("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if not api_key:
+        raise RuntimeError("Google Gemini API key missing at backend runtime.")
+    model = config.get("GEMINI_VIDEO_MODEL") or os.getenv("GEMINI_VIDEO_MODEL", "gemini-omni-1.2-flash")
+    video_client = genai.Client(api_key=api_key)
+    speech_client = GoogleClient({**config, "GEMINI_API_KEY": api_key})
 
-    wave = WaveSpeedClient(wave_key)
-    google = GoogleClient(config)
-    video_model = config.get("WAVESPEED_VIDEO_MODEL", "wavespeed-ai/ltx-2.3-text-to-video")
     output = ROOT / "workspace" / f"cartoon_{job_id}"
     output.mkdir(parents=True, exist_ok=True)
     segments: list[Path] = []
 
     for index, scene in enumerate(scenes):
         number = index + 1
-        scene_video = output / f"scene_{number:02d}_motion.mp4"
+        raw_video = output / f"scene_{number:02d}_gemini.mp4"
         voice_path = output / f"scene_{number:02d}_voice.wav"
         caption_path = output / f"scene_{number:02d}_caption.png"
         final_scene = output / f"scene_{number:02d}.mp4"
         speaker, line = DIALOGUE[min(index, len(DIALOGUE) - 1)]
         if progress:
-            progress(f"WaveSpeed animation + Gemini voice + subtitles: scene {number}/{len(scenes)}",
+            progress(f"Gemini Omni animation + Gemini TTS voice + subtitles: scene {number}/{len(scenes)}",
                      0.05 + 0.88 * index / len(scenes))
 
-        # Real text-to-video generation: no still-image fallback.
-        wave.text_to_video(video_model, _scene_prompt(scene, story.get("title", story_id)),
-                           str(scene_video), "16:9")
-        if not scene_video.is_file() or scene_video.stat().st_size == 0:
-            raise RuntimeError(f"WaveSpeed returned no moving video for scene {number}.")
-
-        voice_name = config.get(VOICE_CONFIG[speaker], DEFAULT_VOICES[speaker])
-        google.generate_tts(
-            line, str(voice_path),
-            {"SPEAKER1": voice_name, "CONTENT_STYLE": "Story"},
-        )
+        _generate_motion_video(video_client, model, _scene_prompt(scene, story.get("title", story_id)), api_key, raw_video)
+        voice_key, default_voice = VOICE_CONFIG[speaker]
+        voice_name = config.get(voice_key, default_voice)
+        speech_client.generate_tts(line, str(voice_path), {"SPEAKER1": voice_name, "CONTENT_STYLE": "Story"})
         if not voice_path.is_file() or voice_path.stat().st_size == 0:
             raise RuntimeError(f"Gemini TTS returned no speech audio for scene {number}.")
-
         _caption_png(caption_path, speaker, line)
-        clip_duration = max(_duration(scene_video), _duration(voice_path) + 1.2)
-        # Loop only to cover a longer spoken line; video remains genuinely generated motion.
+
+        duration = max(_duration(raw_video), _duration(voice_path) + 1.0)
+        # Keep Gemini's generated scene audio and mix the dedicated Gemini character voice over it.
         _run([
-            "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(scene_video),
+            "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw_video),
             "-i", str(voice_path), "-loop", "1", "-i", str(caption_path),
             "-filter_complex",
             "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080[v0];"
-            "[v0][2:v]overlay=0:900:shortest=1,format=yuv420p[v]",
-            "-map", "[v]", "-map", "1:a", "-t", f"{clip_duration:.2f}",
+            "[v0][2:v]overlay=0:900:shortest=1,format=yuv420p[v];"
+            "[0:a]volume=0.32[amb];[1:a]volume=1.0[voice];[amb][voice]amix=inputs=2:duration=longest:dropout_transition=2[a]",
+            "-map", "[v]", "-map", "[a]", "-t", f"{duration:.2f}",
             "-r", "24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final_scene),
         ])
-        if not final_scene.is_file() or final_scene.stat().st_size == 0:
-            raise RuntimeError(f"Could not assemble animated scene {number}.")
         segments.append(final_scene)
 
     concat_file = output / "concat.txt"
     concat_file.write_text("".join(f"file '{p.as_posix()}'\n" for p in segments), encoding="utf-8")
     final_path = output / "The_Umbrella_Mix-Up.mp4"
-    _run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final_path),
-    ])
+    _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac",
+          "-b:a", "192k", "-movflags", "+faststart", str(final_path)])
     if not final_path.is_file() or final_path.stat().st_size == 0:
         raise RuntimeError("FFmpeg did not produce the final MP4.")
 
     short_path = output / "The_Umbrella_Mix-Up_Short.mp4"
-    _run([
-        "ffmpeg", "-y", "-i", str(final_path), "-t", "45",
-        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(short_path),
-    ])
-    if not short_path.is_file() or short_path.stat().st_size == 0:
-        raise RuntimeError("FFmpeg did not produce the vertical Short.")
+    _run(["ffmpeg", "-y", "-i", str(final_path), "-t", "45",
+          "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+          "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(short_path)])
     return {
         "master": str(final_path.relative_to(ROOT)).replace("\\", "/"),
         "short": str(short_path.relative_to(ROOT)).replace("\\", "/"),
