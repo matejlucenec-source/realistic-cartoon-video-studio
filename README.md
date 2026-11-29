@@ -33,7 +33,7 @@ A story-first 2D cartoon video studio for fictional, everyday-life stories.
 
 ## Important
 
-This repository starts with our product specification, story development workflow and first story package. It does not yet contain a complete imported copy of Agnes Video Generator or a working one-click renderer. The upstream project requires an Agnes AI API key for cloud video generation; "free app" does not mean model inference is local or guaranteed unlimited.
+The repository now includes an initial local production CLI: Google Cloud TTS segment synthesis, a story/artwork validation gate, and a basic FFmpeg 16:9 still-image renderer. It is not yet a one-click studio or complete video pipeline. See `docs/IMPLEMENTATION_STATUS.md` and `studio/README.md` for exact implemented and missing parts. The upstream project requires an Agnes AI API key for cloud video generation; "free app" does not mean model inference is local or guaranteed unlimited.
 
 ## Project map
 
