@@ -28,7 +28,10 @@ services:
     init: true
     restart: unless-stopped
   frontend:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        STUDIO_BACKEND_URL: http://backend:8008
     init: true
     restart: unless-stopped
   proxy:
