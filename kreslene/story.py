@@ -11,7 +11,7 @@ A sentence with "image" starts a new picture; sentences without one keep the cur
 Character names in an image prompt are replaced by their full description so they look the same in every picture.
 Needs env CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (pictures are cached in <work_dir>/images/).
 """
-import base64, json, math, os, random, re, subprocess, sys, time, urllib.request
+import base64, json, math, os, random, re, subprocess, sys, time, urllib.request, urllib.error
 import numpy as np, cairo
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'audio'))
@@ -31,19 +31,25 @@ def full_prompt(p, P, vertical):
     return f"{p}. {frame}. {P.get('style', DEFAULT_STYLE)}"[:2000]
 
 def generate(prompt, path, seed):
-    acc, tok = os.environ.get('CLOUDFLARE_ACCOUNT_ID'), os.environ.get('CLOUDFLARE_API_TOKEN')
+    acc = (os.environ.get('CLOUDFLARE_ACCOUNT_ID') or '').strip(); tok = (os.environ.get('CLOUDFLARE_API_TOKEN') or '').strip()
     if not acc or not tok: raise SystemExit('Missing CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN')
     url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}'
-    body = json.dumps({'prompt': prompt, 'steps': 6, 'seed': seed}).encode()
-    for attempt in range(4):
+    bodies = [{'prompt': prompt, 'steps': 6, 'seed': seed}, {'prompt': prompt, 'steps': 4}, {'prompt': prompt[:1000]}]
+    for attempt in range(5):
+        body = bodies[min(attempt, len(bodies) - 1)]
         try:
-            req = urllib.request.Request(url, data=body, headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'})
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'})
             r = json.load(urllib.request.urlopen(req, timeout=120))
             img = (r.get('result') or {}).get('image')
-            if not img: raise RuntimeError(str(r)[:300])
+            if not img: raise RuntimeError(str(r)[:500])
             open(path, 'wb').write(base64.b64decode(img)); return
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode('utf8', 'replace')[:600]
+            print(f'  picture failed ({attempt + 1}/5): HTTP {e.code}: {detail}', flush=True)
+            if e.code in (401, 403): raise SystemExit('Cloudflare refused the token: check CLOUDFLARE_API_TOKEN (Workers AI permission) and CLOUDFLARE_ACCOUNT_ID')
+            time.sleep(3 + 8 * attempt)
         except Exception as e:
-            print(f'  picture failed ({attempt + 1}/4): {e}', flush=True); time.sleep(5 + 10 * attempt)
+            print(f'  picture failed ({attempt + 1}/5): {e}', flush=True); time.sleep(5 + 10 * attempt)
     raise SystemExit(f'Could not generate {path}')
 
 def placeholder(path, k):   # for offline tests without a Cloudflare key
