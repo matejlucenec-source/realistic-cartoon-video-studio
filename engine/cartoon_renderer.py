@@ -90,7 +90,7 @@ def render_story(story_id: str, job_id: str, progress=None) -> str:
         prompt = _scene_prompt(scene, story.get("title", story_id))
         wave.text_to_image(image_model, prompt, str(image_path))
 
-        line = narration[min(index, len(narration)-1)] if narration else scene.get("action", "")
+        line = narration[index] if index < len(narration) else "Sometimes, a little mix-up is the start of a good story."
         if google:
             google.generate_tts(line, str(audio_path), {"SPEAKER1": config.get("SPEAKER1", "Kore"), "CONTENT_STYLE": "Narration"})
         else:
