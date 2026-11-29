@@ -1,4 +1,5 @@
 """Cartoon story production endpoints."""
+import json
 from fastapi import APIRouter, HTTPException
 from server.core.queue import create_job, submit_to_queue, update_job, _JOBS
 from cartoon_renderer import render_story
@@ -14,8 +15,8 @@ def run_cartoon_task(job_id: str, story_id: str):
             if stop_event and stop_event.is_set():
                 raise InterruptedError("Cartoon render cancelled.")
             update_job(job_id, step=step, progress=value)
-        path = render_story(story_id, job_id, progress)
-        update_job(job_id, status="completed", step="Cartoon MP4 ready", progress=1.0, result=path)
+        paths = render_story(story_id, job_id, progress)
+        update_job(job_id, status="completed", step="Cartoon MP4 and Short ready", progress=1.0, result=json.dumps(paths))
     except InterruptedError as exc:
         update_job(job_id, status="cancelled", error=str(exc))
     except Exception as exc:
