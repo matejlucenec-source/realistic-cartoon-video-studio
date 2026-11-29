@@ -2,6 +2,13 @@ name: Generate story voice
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/generate-voice.yml"
+      - "studio/tts_google.py"
+      - "config/voices.json"
+      - "stories/001_the_umbrella_mixup/VOICE_SEGMENTS.json"
 
 permissions:
   contents: read
