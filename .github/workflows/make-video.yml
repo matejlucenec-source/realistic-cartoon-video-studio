@@ -52,7 +52,7 @@ jobs:
           sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fontconfig
           mkdir -p ~/.local/share/fonts && cp kreslene/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
           python3 -m pip install --upgrade pip
-          python3 -m pip install pycairo cairosvg "numpy>=2.0.2" scipy soundfile
+          python3 -m pip install pycairo cairosvg "numpy>=2.0.2" scipy soundfile pillow
 
       - name: Cache Twemoji icons
         if: steps.pick.outputs.projects != ''
@@ -77,6 +77,8 @@ jobs:
       - name: Render
         if: steps.pick.outputs.projects != ''
         env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           KRESLENE_CRF: "24"   # smaller files (about half), no visible difference on phones or after YouTube re-encodes
         run: |
           for p in ${{ steps.pick.outputs.projects }}; do

@@ -24,6 +24,10 @@ def main():
     lang, ch, fmt = P.get('lang', 'en'), P.get('channel', 'en'), P.get('format', 'long')
     work = os.path.join(HERE, 'videos', name)
     shutil.copytree(src, work, dirs_exist_ok=True)
+    if P.get('mode') == 'story':   # AI-illustrated story (story.py): pictures + narration + one-word captions
+        od = os.path.join(out_root, name); os.makedirs(od, exist_ok=True)
+        run(sys.executable, os.path.join(HERE, 'story.py'), work, os.path.join(od, f'{name}.mp4'))
+        return
     if os.path.exists(os.path.join(work, 'make_scenes.py')): run(sys.executable, 'make_scenes.py', cwd=work)
     S = json.load(open(os.path.join(work, 'scenes.json')))
     S.setdefault('format', fmt); json.dump(S, open(os.path.join(work, 'scenes.json'), 'w'), ensure_ascii=False)
