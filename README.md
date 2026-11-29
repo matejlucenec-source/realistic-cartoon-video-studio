@@ -32,9 +32,9 @@ A story-first 2D cartoon video studio for fictional, everyday-life stories.
 
 ## Current cartoon production pilot
 
-The repository now also contains a connected cartoon production route for the approved `The Umbrella Mix-Up` story. It creates one illustrated scene image per storyboard scene through WaveSpeed, applies subtle camera movement with FFmpeg, optionally generates narration with Gemini TTS, and assembles a 16:9 MP4. Start the backend from `engine/` with `python server/main.py`, run the frontend from `engine/web/`, then open `/cartoon`. WaveSpeed and FFmpeg are required; Gemini TTS is optional. See `engine/INTEGRATION_STATUS.md` for setup and exact limitations.
+The repository now also contains a connected cartoon production route for the approved `The Umbrella Mix-Up` story. It creates one illustrated scene image per storyboard scene through WaveSpeed, applies subtle camera movement with FFmpeg, optionally generates narration with Gemini TTS, and assembles a 16:9 episode and a center-cropped 45-second 9:16 Short. Start the backend from `engine/` with `python server/main.py`, run the frontend from `engine/web/`, then open `/cartoon`. WaveSpeed and FFmpeg are required; Gemini TTS is optional. See `engine/INTEGRATION_STATUS.md` for setup and exact limitations.
 
-This is a first working-path implementation, not a verified production deployment: no live API render or frontend build has been run here. Independently generated images can vary between scenes; character-reference conditioning, character animation, dialogue voices, music, subtitles and the vertical Short export remain future work. Cloud image generation may incur provider charges.
+This is a first working-path implementation, not a verified production deployment: no live API render or frontend build has been run here. Independently generated images can vary between scenes; character-reference conditioning, character animation, dialogue voices, music and subtitles remain future work. The Short is currently a center-cropped extract, not a custom vertical edit. Cloud image generation may incur provider charges.
 
 ## Project map
 
