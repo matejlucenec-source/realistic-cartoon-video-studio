@@ -30,7 +30,8 @@ export function Sidebar() {
       group: "Core Studio",
       items: [
         { name: "Dashboard", href: "/", icon: LayoutDashboard },
-        { name: "Quick Creator", href: "/studio", icon: Video, badge: "Hot" },\n        { name: "Cartoon Story", href: "/cartoon", icon: Clapperboard, badge: "New" },
+        { name: "Quick Creator", href: "/studio", icon: Video, badge: "Hot" },
+        { name: "Cartoon Story", href: "/cartoon", icon: Clapperboard, badge: "New" },
         { name: "VideoFX Flow", href: "/videofx", icon: MonitorPlay },
         { name: "Director Mode", href: "/director", icon: Film, badge: "AI" },
       ]
