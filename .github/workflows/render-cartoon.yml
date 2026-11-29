@@ -23,7 +23,7 @@ jobs:
       WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
       WAVESPEED_AI_KEY: ${{ secrets.WAVESPEED_API_KEY }}
       WAVESPEED_VIDEO_MODEL: wavespeed-ai/ltx-2.3-text-to-video
-      STUDIO_CONFIG_FILE: ${{ runner.temp }}/studio-config.json
+      STUDIO_CONFIG_FILE: /tmp/studio-config.json
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
