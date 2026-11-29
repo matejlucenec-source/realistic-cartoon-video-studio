@@ -1,12 +1,6 @@
 name: Cartoon provider render
 "on":
-  push:
-    branches:
-      - main
-    paths:
-      - engine/cartoon_renderer.py
-      - .github/workflows/render-cartoon.yml
-      - stories/001_the_umbrella_mixup/**
+  # manual only: this pilot needs a paid Gemini video model; the free renderer is make-video.yml
   workflow_dispatch: {}
 
 permissions:

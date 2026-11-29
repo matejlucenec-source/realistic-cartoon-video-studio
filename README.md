@@ -1,5 +1,16 @@
 # Realistic Cartoon Video Studio
 
+## Ako tu vznikne video (rýchly návod)
+
+1. ChatGPT (alebo ty) vytvorí v repozitári priečinok `projects/<nazov>/` s tromi súbormi: `project.json`, `script.json`, `scenes.json`.
+   Presný návod pre ChatGPT je v **CHATGPT.md**: povedz mu „prečítaj CHATGPT.md a sprav video o …“.
+2. Hneď ako sa súbory uložia do vetvy `main`, GitHub sám spustí **Make video** a video vyrobí (zadarmo, pár minút).
+3. Video stiahneš: repozitár → **Actions** → posledný beh „Make video“ → dole **Artifacts** → `videos-…` (zip s MP4).
+4. Jednorazovo: v **Settings → Secrets and variables → Actions** pridaj secret `GOOGLE_TTS_KEY` s Google kľúčom na hlas.
+
+Engine je v priečinku `kreslene/` (rovnaký ako v repozitári kreslene-videa). Ukážkový projekt: `projects/example_tickle_en/`.
+
+
 A story-first 2D cartoon video studio for fictional, everyday-life stories.
 
 ## Workflow

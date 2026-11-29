@@ -1,0 +1,91 @@
+name: Make video
+
+# Renders every project folder that changed under projects/ (or the one you name when you run it by hand)
+# with the kreslene engine, and attaches the finished MP4 files to the run as a downloadable artifact.
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "projects/**"
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder name under projects/ (e.g. example_tickle_en)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-video-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick projects
+        id: pick
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            list="${{ github.event.inputs.project }}"
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then before="HEAD~1"; fi
+            list=$(git diff --name-only "$before" "${{ github.sha }}" -- projects | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          keep=""
+          for p in $list; do [ -f "projects/$p/project.json" ] && keep="$keep $p"; done
+          echo "projects=$keep" >> "$GITHUB_OUTPUT"
+          echo "Projects to render:$keep"
+
+      - name: Install tools
+        if: steps.pick.outputs.projects != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fontconfig
+          mkdir -p ~/.local/share/fonts && cp kreslene/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pycairo cairosvg "numpy>=2.0.2" scipy soundfile
+
+      - name: Cache Twemoji icons
+        if: steps.pick.outputs.projects != ''
+        uses: actions/cache@v4
+        with:
+          path: kreslene/assets/twemoji
+          key: twemoji-v1
+
+      - name: Get Twemoji icons
+        if: steps.pick.outputs.projects != ''
+        run: |
+          [ -d kreslene/assets/twemoji/assets/svg ] || (cd kreslene/assets && git clone --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji.git && cd twemoji && git sparse-checkout set assets/svg)
+
+      - name: Google voice key
+        if: steps.pick.outputs.projects != ''
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: |
+          if [ -z "$GOOGLE_TTS_KEY" ]; then echo "::error::Add the repository secret GOOGLE_TTS_KEY (Google Cloud Text-to-Speech API key)."; exit 1; fi
+          mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key
+
+      - name: Render
+        if: steps.pick.outputs.projects != ''
+        run: |
+          for p in ${{ steps.pick.outputs.projects }}; do
+            python3 kreslene/make_project.py "projects/$p" --out out
+          done
+
+      - name: Upload videos
+        if: steps.pick.outputs.projects != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: out/**/*.mp4
+          if-no-files-found: error
+          retention-days: 30

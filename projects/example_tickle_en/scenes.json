@@ -1,0 +1,1019 @@
+{
+"format": "long",
+"mascots": {
+"host": {
+"shirt": "#1fd5ff",
+"hair": "#2b1a12"
+}
+},
+"music": {
+"level": 0.1
+},
+"sting": false,
+"scenes": [
+{
+"bg": "#3a86ff",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🧠",
+"x": 0.38,
+"y": 0.42,
+"s": 0.2,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "STOP!",
+"x": 0.38,
+"y": 0.16,
+"size": 0.07,
+"box": "#ff4d6d",
+"color": "#ffffff",
+"at": 0.05
+},
+{
+"type": "emoji",
+"e": "☝️",
+"x": 0.62,
+"y": 0.5,
+"s": 0.1,
+"at": {
+"sent": 0,
+"plus": 2.2
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "wow",
+"pose": "up"
+}
+]
+},
+{
+"at": {
+"sent": 1,
+"plus": 0
+},
+"bg": "#ffbe0b",
+"pattern": "dots",
+"items": [
+{
+"type": "emoji",
+"e": "🖐️",
+"x": 0.38,
+"y": 0.45,
+"s": 0.22,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "TRY IT",
+"x": 0.38,
+"y": 0.16,
+"size": 0.06,
+"box": "#ffffff"
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "think",
+"pose": "think"
+}
+]
+},
+{
+"at": {
+"sent": 2,
+"plus": 0
+},
+"bg": "#8ecae6",
+"pattern": "grid",
+"items": [
+{
+"type": "emoji",
+"e": "😐",
+"x": 0.38,
+"y": 0.45,
+"s": 0.2
+},
+{
+"type": "punch",
+"text": "NOTHING.",
+"x": 0.38,
+"y": 0.15,
+"size": 0.06,
+"box": "#1d2f6b",
+"color": "#ffffff",
+"rot": 3
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "flat",
+"pose": "shrug"
+}
+]
+},
+{
+"at": {
+"sent": 3,
+"plus": 0
+},
+"bg": "#8338ec",
+"pattern": "stripes",
+"items": [
+{
+"type": "emoji",
+"e": "🥷",
+"x": 0.28,
+"y": 0.48,
+"s": 0.2,
+"anim": "slide",
+"from": "left"
+},
+{
+"type": "emoji",
+"e": "🙀",
+"x": 0.55,
+"y": 0.42,
+"s": 0.13,
+"at": {
+"sent": 3,
+"plus": 1.6
+}
+},
+{
+"type": "punch",
+"text": "SNEAK ATTACK!",
+"x": 0.4,
+"y": 0.14,
+"size": 0.06,
+"box": "#ffbe0b"
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "wow",
+"pose": "down",
+"look": -1
+}
+]
+},
+{
+"at": {
+"sent": 4,
+"plus": 0
+},
+"bg": "#ff4d6d",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🤣",
+"x": 0.38,
+"y": 0.45,
+"s": 0.24,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "SQUIRMING!",
+"x": 0.38,
+"y": 0.15,
+"size": 0.06,
+"box": "#ffffff",
+"at": {
+"sent": 4,
+"plus": 0.4
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "grin",
+"pose": "cheer"
+}
+]
+},
+{
+"at": {
+"sent": 5,
+"plus": 0
+},
+"bg": "#06d6a0",
+"pattern": "grid",
+"items": [
+{
+"type": "list",
+"x": 0.1,
+"y": 0.25,
+"size": 0.035,
+"items": [
+"same fingers",
+"same spot",
+"different result"
+],
+"ats": [
+{
+"sent": 5,
+"plus": 0.1
+},
+{
+"sent": 5,
+"plus": 0.8
+},
+{
+"sent": 5,
+"plus": 1.5
+}
+]
+},
+{
+"type": "punch",
+"text": "WHY?",
+"x": 0.55,
+"y": 0.45,
+"size": 0.08,
+"box": "#ff4d6d",
+"color": "#ffffff",
+"at": {
+"sent": 5,
+"plus": 3.0
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "think",
+"pose": "think"
+}
+]
+},
+{
+"at": {
+"sent": 6,
+"plus": 0
+},
+"bg": "#1d2f6b",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🧠",
+"x": 0.38,
+"y": 0.45,
+"s": 0.24,
+"anim": "bounce"
+},
+{
+"type": "text",
+"text": "CEREBELLUM",
+"x": 0.38,
+"y": 0.13,
+"size": 0.045,
+"box": "#ffffff",
+"at": {
+"sent": 6,
+"plus": 2.5
+}
+},
+{
+"type": "arrow",
+"from": [
+0.38,
+0.2
+],
+"to": [
+0.43,
+0.42
+],
+"color": "#ffbe0b",
+"at": {
+"sent": 6,
+"plus": 2.7
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "present"
+}
+]
+},
+{
+"at": {
+"sent": 7,
+"plus": 0
+},
+"bg": "#ffd166",
+"pattern": "dots",
+"items": [
+{
+"type": "emoji",
+"e": "🧠",
+"x": 0.18,
+"y": 0.45,
+"s": 0.15
+},
+{
+"type": "arrow",
+"from": [
+0.27,
+0.45
+],
+"to": [
+0.5,
+0.45
+],
+"color": "#ff4d6d",
+"bend": 0,
+"at": {
+"sent": 7,
+"plus": 0.8
+}
+},
+{
+"type": "emoji",
+"e": "💪",
+"x": 0.6,
+"y": 0.45,
+"s": 0.15,
+"at": {
+"sent": 7,
+"plus": 1.4
+}
+},
+{
+"type": "text",
+"text": "COMMAND",
+"x": 0.39,
+"y": 0.3,
+"size": 0.032,
+"box": "#ffffff",
+"at": {
+"sent": 7,
+"plus": 0.9
+}
+},
+{
+"type": "emoji",
+"e": "📄",
+"x": 0.25,
+"y": 0.75,
+"s": 0.09,
+"at": {
+"sent": 8,
+"plus": 0.6
+}
+},
+{
+"type": "text",
+"text": "COPY",
+"x": 0.36,
+"y": 0.75,
+"size": 0.032,
+"box": "#ffffff",
+"at": {
+"sent": 8,
+"plus": 0.8
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "point",
+"flip": true
+}
+]
+},
+{
+"at": {
+"sent": 9,
+"plus": 0
+},
+"bg": "#cdeffd",
+"pattern": "dots",
+"items": [
+{
+"type": "emoji",
+"e": "🔮",
+"x": 0.38,
+"y": 0.45,
+"s": 0.22,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "PREDICTION",
+"x": 0.38,
+"y": 0.14,
+"size": 0.06,
+"box": "#8338ec",
+"color": "#ffffff"
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "think",
+"pose": "think"
+}
+]
+},
+{
+"at": {
+"sent": 10,
+"plus": 0
+},
+"bg": "#06d6a0",
+"pattern": "grid",
+"items": [
+{
+"type": "emoji",
+"e": "🔮",
+"x": 0.2,
+"y": 0.45,
+"s": 0.14
+},
+{
+"type": "emoji",
+"e": "🖐️",
+"x": 0.56,
+"y": 0.45,
+"s": 0.14,
+"at": {
+"sent": 10,
+"plus": 0.8
+}
+},
+{
+"type": "burst",
+"text": "=",
+"x": 0.38,
+"y": 0.45,
+"s": 0.1,
+"size": 0.05,
+"at": {
+"sent": 10,
+"plus": 1.6
+}
+},
+{
+"type": "punch",
+"text": "MATCH!",
+"x": 0.38,
+"y": 0.15,
+"size": 0.06,
+"box": "#ffbe0b",
+"at": {
+"sent": 11,
+"plus": 0.3
+}
+},
+{
+"type": "emoji",
+"e": "🔉",
+"x": 0.38,
+"y": 0.75,
+"s": 0.1,
+"at": {
+"sent": 11,
+"plus": 2.0
+}
+},
+{
+"type": "text",
+"text": "VOLUME DOWN",
+"x": 0.52,
+"y": 0.75,
+"size": 0.03,
+"box": "#ffffff",
+"at": {
+"sent": 11,
+"plus": 2.1
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "hips"
+}
+]
+},
+{
+"at": {
+"sent": 12,
+"plus": 0
+},
+"bg": "#8ecae6",
+"pattern": "stripes",
+"items": [
+{
+"type": "punch",
+"text": "EXPECTED = BORING",
+"x": 0.4,
+"y": 0.3,
+"size": 0.05,
+"box": "#ffffff",
+"rot": -3
+},
+{
+"type": "emoji",
+"e": "🥱",
+"x": 0.4,
+"y": 0.58,
+"s": 0.14,
+"at": {
+"sent": 12,
+"plus": 0.8
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "flat",
+"pose": "down"
+}
+]
+},
+{
+"at": {
+"sent": 13,
+"plus": 0
+},
+"bg": "#ff4d6d",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🎁",
+"x": 0.38,
+"y": 0.5,
+"s": 0.2,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "SURPRISE = TICKLE",
+"x": 0.38,
+"y": 0.15,
+"size": 0.05,
+"box": "#ffbe0b"
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "grin",
+"pose": "cheer"
+}
+]
+},
+{
+"at": {
+"sent": 14,
+"plus": 0
+},
+"bg": "#ffbe0b",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🤖",
+"x": 0.3,
+"y": 0.48,
+"s": 0.22,
+"anim": "drop"
+},
+{
+"type": "text",
+"text": "University College London",
+"x": 0.38,
+"y": 0.13,
+"size": 0.035,
+"box": "#ffffff",
+"at": {
+"sent": 14,
+"plus": 1.0
+}
+},
+{
+"type": "emoji",
+"e": "🧽",
+"x": 0.55,
+"y": 0.55,
+"s": 0.1,
+"at": {
+"sent": 15,
+"plus": 1.2
+}
+},
+{
+"type": "emoji",
+"e": "🖐️",
+"x": 0.6,
+"y": 0.38,
+"s": 0.09,
+"at": {
+"sent": 15,
+"plus": 0.5
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "present"
+}
+]
+},
+{
+"at": {
+"sent": 16,
+"plus": 0
+},
+"bg": "#cdeffd",
+"pattern": "dots",
+"items": [
+{
+"type": "emoji",
+"e": "⚡",
+"x": 0.25,
+"y": 0.42,
+"s": 0.13
+},
+{
+"type": "text",
+"text": "INSTANT",
+"x": 0.25,
+"y": 0.68,
+"size": 0.04,
+"box": "#ffffff"
+},
+{
+"type": "emoji",
+"e": "😐",
+"x": 0.52,
+"y": 0.42,
+"s": 0.13,
+"at": {
+"sent": 16,
+"plus": 1.2
+}
+},
+{
+"type": "text",
+"text": "barely tickles",
+"x": 0.52,
+"y": 0.68,
+"size": 0.03,
+"box": "#ffffff",
+"at": {
+"sent": 16,
+"plus": 1.3
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "flat",
+"pose": "shrug"
+}
+]
+},
+{
+"at": {
+"sent": 17,
+"plus": 0
+},
+"bg": "#ff4d6d",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "⏱️",
+"x": 0.25,
+"y": 0.45,
+"s": 0.16,
+"anim": "bounce"
+},
+{
+"type": "punch",
+"text": "+ TINY DELAY",
+"x": 0.38,
+"y": 0.15,
+"size": 0.045,
+"box": "#ffffff",
+"at": {
+"sent": 17,
+"plus": 0.6
+}
+},
+{
+"type": "emoji",
+"e": "🤣",
+"x": 0.55,
+"y": 0.48,
+"s": 0.16,
+"at": {
+"sent": 17,
+"plus": 3.0
+}
+},
+{
+"type": "punch",
+"text": "MORE TICKLISH!",
+"x": 0.45,
+"y": 0.78,
+"size": 0.05,
+"box": "#ffbe0b",
+"at": {
+"sent": 17,
+"plus": 3.2
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "wow",
+"pose": "up"
+}
+]
+},
+{
+"at": {
+"sent": 18,
+"plus": 0
+},
+"bg": "#8338ec",
+"pattern": "stripes",
+"items": [
+{
+"type": "emoji",
+"e": "👻",
+"x": 0.38,
+"y": 0.45,
+"s": 0.22,
+"anim": "bounce"
+},
+{
+"type": "text",
+"text": "\"someone else!\"",
+"x": 0.38,
+"y": 0.14,
+"size": 0.045,
+"box": "#ffffff"
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "wow",
+"pose": "down"
+}
+]
+},
+{
+"at": {
+"sent": 19,
+"plus": 0
+},
+"bg": "#06d6a0",
+"pattern": "dots",
+"items": [
+{
+"type": "emoji",
+"e": "🔍",
+"x": 0.22,
+"y": 0.45,
+"s": 0.16,
+"anim": "bounce"
+},
+{
+"type": "list",
+"x": 0.36,
+"y": 0.35,
+"size": 0.035,
+"items": [
+"you → muted",
+"the world → noticed"
+],
+"ats": [
+{
+"sent": 21,
+"plus": 0.3
+},
+{
+"sent": 21,
+"plus": 2.5
+}
+]
+},
+{
+"type": "emoji",
+"e": "🙋",
+"x": 0.5,
+"y": 0.75,
+"s": 0.1,
+"at": {
+"sent": 20,
+"plus": 0.5
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "present"
+}
+]
+},
+{
+"at": {
+"sent": 22,
+"plus": 0
+},
+"bg": "#fb5607",
+"pattern": "stripes",
+"items": [
+{
+"type": "emoji",
+"e": "🐀",
+"x": 0.25,
+"y": 0.5,
+"s": 0.18,
+"anim": "slide",
+"from": "left"
+},
+{
+"type": "emoji",
+"e": "🎵",
+"x": 0.42,
+"y": 0.32,
+"s": 0.08,
+"at": {
+"sent": 22,
+"plus": 3.0
+}
+},
+{
+"type": "punch",
+"text": "RATS CHIRP!",
+"x": 0.4,
+"y": 0.14,
+"size": 0.045,
+"box": "#ffffff",
+"at": {
+"sent": 22,
+"plus": 3.2
+}
+},
+{
+"type": "emoji",
+"e": "🦍",
+"x": 0.58,
+"y": 0.55,
+"s": 0.16,
+"at": {
+"sent": 23,
+"plus": 0
+}
+},
+{
+"type": "text",
+"text": "APES LAUGH",
+"x": 0.58,
+"y": 0.82,
+"size": 0.03,
+"box": "#ffffff",
+"at": {
+"sent": 23,
+"plus": 0.4
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "grin",
+"pose": "cheer"
+}
+]
+},
+{
+"at": {
+"sent": 24,
+"plus": 0
+},
+"bg": "#3a86ff",
+"pattern": "rays",
+"items": [
+{
+"type": "emoji",
+"e": "🧠",
+"x": 0.3,
+"y": 0.45,
+"s": 0.18,
+"anim": "bounce"
+},
+{
+"type": "emoji",
+"e": "🎁",
+"x": 0.5,
+"y": 0.5,
+"s": 0.12,
+"at": {
+"sent": 24,
+"plus": 2.5
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "happy",
+"pose": "wave"
+}
+]
+},
+{
+"at": {
+"sent": 25,
+"plus": 0
+},
+"bg": "#8338ec",
+"pattern": "rays",
+"items": [
+{
+"type": "burst",
+"text": "Now you know!",
+"x": 0.3,
+"y": 0.42,
+"s": 0.26,
+"size": 0.04,
+"color": "#ffbe0b"
+},
+{
+"type": "punch",
+"text": "TRY AGAIN",
+"x": 0.55,
+"y": 0.7,
+"size": 0.05,
+"box": "#ff4d6d",
+"color": "#ffffff",
+"at": {
+"sent": 25,
+"plus": 3.0
+}
+},
+{
+"type": "mascot",
+"x": 0.86,
+"y": 0.98,
+"s": 0.17,
+"expr": "cool",
+"pose": "cheer"
+}
+]
+}
+]
+}
