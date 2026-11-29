@@ -1,0 +1,22 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+output/
+work/
+assets/generated/
+*.mp3
+*.wav
+*.mp4
+*.srt
+.DS_Store
+
+# kreslene engine: downloaded and generated files
+kreslene/assets/twemoji
+kreslene/assets/brand/endcards/
+kreslene/assets/brand/logos/*_raw.*
+kreslene/videos/
+kreslene/videos_*/
+kreslene/**/__pycache__/
+out/
+!kreslene/assets/brand/*.wav

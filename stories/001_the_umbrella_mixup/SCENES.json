@@ -1,0 +1,129 @@
+{
+  "story_id": "001_the_umbrella_mixup",
+  "title": "The Umbrella Mix-Up",
+  "status": "approved_for_production",
+  "aspect_ratio_master": "16:9",
+  "narration_language": "en-US",
+  "scenes": [
+    {
+      "scene_id": "S01",
+      "duration_seconds": 18,
+      "location": "rainy street and cafe exterior",
+      "characters": [
+        "Maya"
+      ],
+      "shot": "wide establishing",
+      "action": "Maya hurries toward the cafe through light rain",
+      "visual_anchor": "mustard yellow raincoat, teal scarf"
+    },
+    {
+      "scene_id": "S02",
+      "duration_seconds": 20,
+      "location": "cafe entrance",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "medium two-shot",
+      "action": "two navy umbrellas stand by the door; the characters arrive at different times",
+      "visual_anchor": "Maya umbrella white star; Ben umbrella silver moon"
+    },
+    {
+      "scene_id": "S03",
+      "duration_seconds": 20,
+      "location": "cafe doorway",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "insert close-up",
+      "action": "show the mistaken umbrella pickup and distinguish the stickers",
+      "visual_anchor": "white star vs silver moon"
+    },
+    {
+      "scene_id": "S04",
+      "duration_seconds": 20,
+      "location": "bus stop",
+      "characters": [
+        "Maya"
+      ],
+      "shot": "medium close-up",
+      "action": "Maya notices the silver moon sticker and becomes confused"
+    },
+    {
+      "scene_id": "S05",
+      "duration_seconds": 20,
+      "location": "office entrance",
+      "characters": [
+        "Ben"
+      ],
+      "shot": "medium close-up",
+      "action": "Ben notices the white star sticker"
+    },
+    {
+      "scene_id": "S06",
+      "duration_seconds": 22,
+      "location": "cafe counter",
+      "characters": [
+        "Maya",
+        "CafeOwner"
+      ],
+      "shot": "over-the-shoulder",
+      "action": "Maya leaves a polite note"
+    },
+    {
+      "scene_id": "S07",
+      "duration_seconds": 20,
+      "location": "cafe entrance",
+      "characters": [
+        "Ben"
+      ],
+      "shot": "medium shot",
+      "action": "Ben misses Maya's note and leaves his own"
+    },
+    {
+      "scene_id": "S08",
+      "duration_seconds": 22,
+      "location": "cafe exterior",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "wide split composition",
+      "action": "Maya and Ben pass each other without noticing"
+    },
+    {
+      "scene_id": "S09",
+      "duration_seconds": 20,
+      "location": "cafe window",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "alternating close-ups",
+      "action": "both read the notes and misunderstand the tone"
+    },
+    {
+      "scene_id": "S10",
+      "duration_seconds": 26,
+      "location": "cafe entrance",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "medium two-shot",
+      "action": "they arrive together and recognize the umbrella mix-up"
+    },
+    {
+      "scene_id": "S11",
+      "duration_seconds": 22,
+      "location": "cafe window",
+      "characters": [
+        "Maya",
+        "Ben"
+      ],
+      "shot": "warm wide shot",
+      "action": "they share coffee as rain slows"
+    }
+  ]
+}
