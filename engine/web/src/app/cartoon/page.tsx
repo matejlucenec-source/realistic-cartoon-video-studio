@@ -43,7 +43,12 @@ export default function CartoonStudioPage() {
     return () => { active = false; window.clearInterval(timer); };
   }, [jobId]);
 
-  const videoUrl = job.result && job.status === "completed" ? getMediaUrl(job.result) : "";
+  let outputs: { master?: string; short?: string } = {};
+  if (job.result && job.status === "completed") {
+    try { outputs = JSON.parse(job.result); } catch { outputs = { master: job.result }; }
+  }
+  const masterUrl = outputs.master ? getMediaUrl(outputs.master) : "";
+  const shortUrl = outputs.short ? getMediaUrl(outputs.short) : "";
 
   return (
     <main className="max-w-4xl mx-auto space-y-6">
@@ -62,7 +67,10 @@ export default function CartoonStudioPage() {
         {jobId && <div className="space-y-2">
           <div className="flex justify-between text-sm text-zinc-300"><span>{job.step || job.status || "Waiting"}</span><span>{Math.round((job.progress || 0) * 100)}%</span></div>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-cyan-300 transition-all" style={{width: `${Math.max(0,Math.min(100,(job.progress || 0)*100))}%`}} /></div>
-          {job.status === "completed" && videoUrl && <a className="inline-flex rounded-lg bg-emerald-300 text-slate-950 font-bold px-4 py-2" href={videoUrl} target="_blank" rel="noreferrer">Open generated MP4</a>}
+          {job.status === "completed" && <div className="flex flex-wrap gap-3">
+            {masterUrl && <a className="inline-flex rounded-lg bg-emerald-300 text-slate-950 font-bold px-4 py-2" href={masterUrl} target="_blank" rel="noreferrer">Open 16:9 master MP4</a>}
+            {shortUrl && <a className="inline-flex rounded-lg bg-cyan-300 text-slate-950 font-bold px-4 py-2" href={shortUrl} target="_blank" rel="noreferrer">Open 9:16 Short MP4</a>}
+          </div>}
           {job.status === "failed" && <p className="text-sm text-red-300">{job.error || "Production failed."}</p>}
           {job.status === "cancelled" && <p className="text-sm text-amber-300">Production cancelled.</p>}
         </div>}
