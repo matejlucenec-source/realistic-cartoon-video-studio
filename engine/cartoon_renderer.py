@@ -1,6 +1,6 @@
 """Generate a 2D cartoon MP4 from a local approved story package.
 
-Requires FFmpeg, WaveSpeed image generation and (optionally) Gemini TTS.
+Requires FFmpeg, WaveSpeed image generation and Gemini TTS.
 Images are generated independently with repeated character descriptions; exact visual
 identity across generated frames is not guaranteed without a reference-image model.
 """
@@ -36,7 +36,7 @@ def _narration_lines() -> list[str]:
     path = STORY_ROOT / "001_the_umbrella_mixup" / "VOICE_SCRIPT.md"
     text = path.read_text(encoding="utf-8")
     section = text.split("## Narrator", 1)[1].split("## Maya", 1)[0]
-    return re.findall(r"^\d+\.\s*(.+)$", section, flags=re.MULTILINE)
+    return re.findall(r"^\d+\.\s*(.+)$", section, flags=re.MULTILINE) + ["Sometimes, a little mix-up is the start of a good story."]
 
 def _scene_prompt(scene: dict[str, Any], story_title: str) -> str:
     names = scene.get("characters", [])
@@ -73,8 +73,10 @@ def render_story(story_id: str, job_id: str, progress=None) -> dict[str, str]:
     gemini_key = config.get("GEMINI_API_KEY")
     if not wave_key:
         raise RuntimeError("Set WAVESPEED_API_KEY to generate cartoon scene images.")
+    if not gemini_key:
+        raise RuntimeError("Set GOOGLE_API_KEY or GEMINI_API_KEY to generate the required spoken narration. Silent cartoon exports are disabled.")
     wave = WaveSpeedClient(wave_key)
-    google = GoogleClient(config) if gemini_key else None
+    google = GoogleClient(config)
     image_model = config.get("WAVESPEED_IMAGE_MODEL", "black-forest-labs/flux-1.1-pro-ultra")
 
     output = ROOT / "workspace" / f"cartoon_{job_id}"
@@ -94,14 +96,10 @@ def render_story(story_id: str, job_id: str, progress=None) -> dict[str, str]:
         if not image_path.is_file() or image_path.stat().st_size == 0:
             raise RuntimeError(f"Image provider returned no usable image for scene {number}.")
 
-        line = narration[index] if index < len(narration) else "Sometimes, a little mix-up is the start of a good story."
-        if google:
-            google.generate_tts(line, str(audio_path), {"SPEAKER1": config.get("SPEAKER1", "Kore"), "CONTENT_STYLE": "Narration"})
-            if not audio_path.is_file() or audio_path.stat().st_size == 0:
-                raise RuntimeError(f"Gemini TTS returned no usable audio for scene {number}.")
-        else:
-            # No TTS key: create a silent bed so image-only preview remains a valid MP4.
-            _run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo", "-t", str(duration), str(audio_path)])
+        line = narration[index]
+        google.generate_tts(line, str(audio_path), {"SPEAKER1": config.get("SPEAKER1", "Kore"), "CONTENT_STYLE": "Narration"})
+        if not audio_path.is_file() or audio_path.stat().st_size == 0:
+            raise RuntimeError(f"Gemini TTS returned no usable audio for scene {number}.")
 
         _run([
             "ffmpeg", "-y", "-loop", "1", "-i", str(image_path), "-i", str(audio_path),
