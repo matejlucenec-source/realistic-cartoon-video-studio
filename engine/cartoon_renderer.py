@@ -50,12 +50,13 @@ def _scene_prompt(scene: dict[str, Any], story_title: str) -> str:
         "expressive readable poses, cinematic composition, consistent recurring character designs. "
         f"Story: {story_title}. Location: {scene.get('location','cafe')}. "
         f"Camera: {scene.get('shot','medium shot')}. Action: {scene.get('action','')}. "
+        f"Scene-specific visual anchor: {scene.get('visual_anchor', '')}. "
         f"Character continuity: {continuity}. "
         "If both umbrellas are present, keep them both navy and distinguish the white star "
         "from the silver moon sticker. No captions, no lettering, no watermark."
     )
 
-def render_story(story_id: str, job_id: str, progress=None) -> str:
+def render_story(story_id: str, job_id: str, progress=None) -> dict[str, str]:
     if not re.fullmatch(r"[a-z0-9_]+", story_id):
         raise ValueError("Invalid story id.")
     story_dir = STORY_ROOT / story_id
@@ -90,10 +91,14 @@ def render_story(story_id: str, job_id: str, progress=None) -> str:
             progress(f"Generating cartoon scene {number}/{len(scenes)}", 0.05 + 0.85 * index / len(scenes))
         prompt = _scene_prompt(scene, story.get("title", story_id))
         wave.text_to_image(image_model, prompt, str(image_path))
+        if not image_path.is_file() or image_path.stat().st_size == 0:
+            raise RuntimeError(f"Image provider returned no usable image for scene {number}.")
 
         line = narration[index] if index < len(narration) else "Sometimes, a little mix-up is the start of a good story."
         if google:
             google.generate_tts(line, str(audio_path), {"SPEAKER1": config.get("SPEAKER1", "Kore"), "CONTENT_STYLE": "Narration"})
+            if not audio_path.is_file() or audio_path.stat().st_size == 0:
+                raise RuntimeError(f"Gemini TTS returned no usable audio for scene {number}.")
         else:
             # No TTS key: create a silent bed so image-only preview remains a valid MP4.
             _run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo", "-t", str(duration), str(audio_path)])
