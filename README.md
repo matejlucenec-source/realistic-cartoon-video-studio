@@ -22,14 +22,13 @@ A story-first 2D cartoon video studio for fictional, everyday-life stories.
 - Expressive poses and faces, readable staging, varied scenes and camera framing.
 - No horror, crime, gore or photorealistic look.
 
-## Planned technical foundation
+## Technical foundation and next steps
 
-- Agnes Video Generator: evaluate and integrate its MIT-licensed multi-shot pipeline and task handling. Upstream: https://github.com/lcy362/agnes-video-generator
-- FFmpeg: assembly, audio mix, subtitles and final exports.
-- Google Cloud Text-to-Speech Chirp 3 HD: optional primary narration provider, reusing the separate credential configuration from the user's existing workflow (never commit credentials).
-- Kokoro/Piper: optional offline voice fallback.
-- Whisper: word-level transcription/timing and subtitle alignment.
-- Character bible + scene manifest: enforce character consistency and prevent accidental repeated stills.
+- Imported AI Content Studio engine: FastAPI, persistent job queue, selected Next.js UI, WaveSpeed image generation and Gemini TTS client.
+- FFmpeg: scene assembly and gentle pan/zoom motion for the current cartoon pilot.
+- Character bible + scene manifest: repeat exact designs in each prompt; persistent reference-image conditioning is still needed for reliable identity.
+- Next production stages: character/dialogue voices, music and sound effects, subtitle timing, vertical Short export, and stronger character-reference control.
+- Optional offline TTS (Kokoro/Piper) and Whisper subtitle alignment remain planned.
 
 ## Current cartoon production pilot
 
