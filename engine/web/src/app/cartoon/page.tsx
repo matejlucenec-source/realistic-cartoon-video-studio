@@ -77,6 +77,7 @@ export default function CartoonStudioPage() {
         {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       </section>
       <section className="text-sm text-zinc-500 space-y-1">
+        <p>Before starting, add your WaveSpeed key in <a className="text-cyan-300 underline" href="/settings">Settings &amp; APIs</a>. Generating 11 images uses paid provider credits according to your WaveSpeed plan.</p>
         <p>Required: WaveSpeed API key for scene illustrations and FFmpeg on the server.</p>
         <p>Optional: Gemini API key for spoken narration. Without it, the MP4 has a silent audio track.</p>
         <p>Character descriptions are repeated in every image prompt; generated images may still vary slightly between scenes.</p>
