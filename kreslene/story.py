@@ -79,16 +79,42 @@ def draw_picture(cr, surf, W, H, u, move, alpha=1.0):
     cr.save(); cr.translate(W / 2 + dx, H / 2 + dy); cr.scale(sc, sc); cr.translate(-iw / 2, -ih / 2)
     cr.set_source_surface(surf, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(alpha); cr.restore()
 
-def draw_word(cr, word, t_in, t, W, H, vertical):
+def draw_hook(cr, text, t, W, H, vertical):
+    """the hook title at the top for the first seconds: slams in, holds, slides away"""
+    if not text or t > 3.4: return
+    size = W * (0.085 if vertical else 0.05)
+    cr.select_font_face('Anton', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(size)
+    words = text.upper().split(); lines, cur = [], ''
+    for w in words:
+        trial = (cur + ' ' + w).strip()
+        if cr.text_extents(trial).x_advance > W * 0.84 and cur: lines.append(cur); cur = w
+        else: cur = trial
+    lines.append(cur)
+    u = min(1.0, t / 0.18); pop = 1.35 - 0.35 * (1 - (1 - u) ** 3); out = max(0.0, (t - 3.0) / 0.4)
+    y0 = H * (0.12 if vertical else 0.1) - out * H * 0.25
+    cr.save(); cr.translate(W / 2, y0); cr.scale(pop, pop); cr.rotate(math.radians(-2))
+    for i, ln in enumerate(lines):
+        ext = cr.text_extents(ln); y = i * size * 1.12
+        pad = size * 0.22
+        cr.rectangle(-ext.x_advance / 2 - pad, y - size * 0.95, ext.x_advance + 2 * pad, size * 1.12)
+        cr.set_source_rgba(0.89, 0.1, 0.16, 0.96); cr.fill()
+        cr.move_to(-ext.x_advance / 2, y); cr.set_source_rgba(1, 1, 1, 1); cr.show_text(ln)
+    cr.restore()
+
+def is_key(word, first):
+    w = re.sub(r'[^\w]', '', word)
+    return bool(w) and (any(ch.isdigit() for ch in w) or (not first and w[0].isupper() and w.lower() not in ('i',)))
+
+def draw_word(cr, word, t_in, t, W, H, vertical, key=False):
     size = W * (0.13 if vertical else 0.075)
     cr.select_font_face('Anton', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(size)
     txt = re.sub(r'[^\w\'’\-]', '', word).upper() or word.upper()
-    ext = cr.text_extents(txt); u = min(1.0, (t - t_in) / 0.12); pop = 0.85 + 0.15 * (1 - (1 - u) ** 3)
+    ext = cr.text_extents(txt); u = min(1.0, (t - t_in) / 0.12); pop = (0.8 if key else 0.85) + (0.32 if key else 0.15) * (1 - (1 - u) ** 3)
     x, y = W / 2, H * (0.70 if vertical else 0.84)
     cr.save(); cr.translate(x, y); cr.scale(pop, pop)
     cr.move_to(-ext.x_advance / 2, ext.height / 2); cr.text_path(txt)
     cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.set_source_rgba(0, 0, 0, 0.95); cr.set_line_width(size * 0.16); cr.stroke_preserve()
-    cr.set_source_rgba(1, 1, 1, 1); cr.fill(); cr.restore()
+    cr.set_source_rgba(*((1, 0.84, 0.1, 1) if key else (1, 1, 1, 1))); cr.fill(); cr.restore()
 
 # ------------------------------------------------------------------ main
 def main():
@@ -132,8 +158,19 @@ def main():
     random.Random(seed0).shuffle(moves)
     surfs = {k: load_surface(os.path.join(work, 'images', f'{k:03d}.jpg')) for k, _, _ in spans}
     XF = 0.35
+    fx = [(0.0, 'flash')]   # every video opens with a flash and a hit
+    for i, s_ in enumerate(lines):
+        for f in ((s_.get('fx') or '').split(',') if isinstance(s_, dict) else []):
+            if f.strip(): fx.append((sent_t.get(i, 0.0), f.strip()))
+    first_word = set()
+    for w in words:
+        if w['sent'] not in first_word: first_word.add(w['sent']); w['_first'] = True
+    hook = P.get('hook_title', '')
     def frame(t):
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(s); cr.set_source_rgb(0, 0, 0); cr.paint()
+        sh = sum(math.exp(-(t - ft) * 6) for ft, f in fx if f == 'shake' and 0 <= t - ft < 0.7)
+        if sh: cr.translate(math.sin(t * 73) * W * 0.012 * sh, math.cos(t * 61) * W * 0.012 * sh)
+        if t < 1.2: cr.translate(W / 2, H / 2); z = 1 + 0.18 * (1 - t / 1.2) ** 2; cr.scale(z, z); cr.translate(-W / 2, -H / 2)   # punch-in
         j = max([i for i, (_, t0, _) in enumerate(spans) if t0 <= t] or [0]); k, t0, t1 = spans[j]
         u = min(1.0, (t - t0) / max(0.5, t1 - t0))
         if j > 0 and t < t0 + XF:   # cross-fade from the previous picture
@@ -145,8 +182,39 @@ def main():
         cur = None
         for w in words:
             if w['s'] - 0.03 <= t < max(w['e'], w['s'] + 0.18) + 0.08: cur = w
-        if cur and P.get('captions', True): draw_word(cr, cur['w'], cur['s'], t, W, H, vertical)
+        if cur and P.get('captions', True): draw_word(cr, cur['w'], cur['s'], t, W, H, vertical, is_key(cur['w'], cur.get('_first')))
+        cr.identity_matrix()
+        draw_hook(cr, hook, t, W, H, vertical)
+        for ft, f in fx:   # white flash
+            if f == 'flash' and 0 <= t - ft < 0.18: cr.set_source_rgba(1, 1, 1, 0.85 * (1 - (t - ft) / 0.18)); cr.paint()
         return s
+    # thumbnail: the strongest picture + 2-4 big words (thumb_text, else the hook title)
+    def thumbnail(path):
+        tw_, th_ = (1080, 1920) if vertical else (1280, 720)
+        k = int(P.get('thumb_image', 0)); k = k if k in surfs else spans[0][0]
+        ts = cairo.ImageSurface(cairo.FORMAT_RGB24, tw_, th_); c = cairo.Context(ts)
+        draw_picture(c, surfs[k], tw_, th_, 0.85, 'in')
+        g = cairo.LinearGradient(0, 0, 0, th_); g.add_color_stop_rgba(0, 0, 0, 0, 0.55); g.add_color_stop_rgba(0.45, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.45)
+        c.rectangle(0, 0, tw_, th_); c.set_source(g); c.fill()
+        text = (P.get('thumb_text') or hook or '').upper()
+        if text:
+            size = tw_ * (0.14 if vertical else 0.11); c.select_font_face('Anton', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+            words_ = text.split(); lines_, cur_ = [], ''
+            c.set_font_size(size)
+            for w in words_:
+                trial = (cur_ + ' ' + w).strip()
+                if c.text_extents(trial).x_advance > tw_ * 0.9 and cur_: lines_.append(cur_); cur_ = w
+                else: cur_ = trial
+            lines_.append(cur_)
+            y = th_ * (0.2 if vertical else 0.3)
+            for i, ln in enumerate(lines_):
+                ext = c.text_extents(ln); c.move_to(tw_ / 2 - ext.x_advance / 2, y + i * size * 1.05); c.text_path(ln)
+                c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(0, 0, 0, 1); c.set_line_width(size * 0.18); c.stroke_preserve()
+                c.set_source_rgba(*((1, 0.84, 0.1, 1) if i == len(lines_) - 1 else (1, 1, 1, 1))); c.fill()
+        ts.write_to_png(path + '.png')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path + '.png', '-q:v', '2', path], check=True); os.remove(path + '.png')
+        print('thumbnail ->', path)
+    if not arg('--preview'): thumbnail(out[:-4] + '_thumb.jpg')
     if arg('--preview'):
         ts = [sp[1] + 0.8 for sp in spans[:8]]
         tiles = [frame(t) for t in ts]; tw = W // 4; th = H // 4; cols = min(4, len(tiles)); rows = math.ceil(len(tiles) / cols)
@@ -178,6 +246,11 @@ def main():
     for j, (k, t0, t1) in enumerate(spans[1:], 1):
         x = sfx_lib.render('whoosh_soft', None, seed=j).astype(np.float32); i0 = int(max(0, t0 - 0.2) * SR); m = min(x.shape[1], n - i0)
         if m > 0: mix[:, i0:i0 + m] += x[:, :m] * 0.12
+    def put(name, t0, g):
+        x = sfx_lib.render(name, None, seed=int(t0 * 10)).astype(np.float32); i0 = int(max(0, t0) * SR); m = min(x.shape[1], n - i0)
+        if m > 0: mix[:, i0:i0 + m] += x[:, :m] * g
+    for ft, f in fx:
+        if f in ('flash', 'shake', 'boom'): put('thud', ft, 0.55); put('whoosh', max(0, ft - 0.25), 0.18)
     aud = out + '.audio.wav'
     R.write_wav_st(aud, mix) if hasattr(R, 'write_wav_st') else _write(aud, mix, SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, '-i', aud, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',

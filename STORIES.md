@@ -21,9 +21,14 @@ GitHub renders the video and sends it to the owner's Telegram.
     "Leo": "young man in his 20s, messy dark brown hair, thin face, brown wool coat, dark vest, white shirt, grey trousers"
   },
   "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed background, expressive faces, no text, no letters, no watermark",
-  "mood": "night"
+  "mood": "night",
+  "hook_title": "She survived 3 sinking ships",
+  "thumb_text": "UNSINKABLE?",
+  "thumb_image": 0
 }
 ```
+- `hook_title` (REQUIRED, max 6 words): a shocking promise shown big in red at the top for the first 3 seconds. Not the same words as the first sentence.
+- `thumb_text` (2-4 words): text on the thumbnail (sent to Telegram with the video). `thumb_image`: which picture (0 = first) is the thumbnail background; pick the most dramatic one.
 - `format`: `short` = vertical 1080x1920 (TikTok, Reels, Shorts, 45-90 s), `long` = 1920x1080 (YouTube, 3-10 min).
 - `characters`: describe every recurring character ONCE, very concretely (age, hair, face, clothes, colours). Whenever the name
   appears in an image prompt, this description is added, so the character looks the same in every picture. Use the names in prompts.
@@ -39,7 +44,17 @@ A list of narration sentences. A sentence with `"image"` starts a new picture; t
   {"text": "Years later, Leo was drifting alone in the middle of the ocean.", "image": "Leo standing in a small wooden rowing boat in the middle of a calm blue ocean, exhausted, looking down"}
 ]
 ```
-Rules for a good video:
+Effects: add `"fx": "shake"` (camera shake + hit), `"flash"` (white flash + hit) or `"boom"` (hit only) to the sentence of a twist or shock.
+Use 2-4 per Short, never two in a row. Every video already opens with a flash, a hit and a punch-in zoom.
+Numbers and names in the captions are highlighted automatically, so write numbers as digits (3, 1912) and use names.
+
+Rules for a good video (the first 3 seconds decide everything):
+- Sentence 1 (max 12 words) = the hook. Use one of: an impossible-sounding fact ("This woman survived three sinking ships."),
+  a direct challenge ("You've never heard of the man who..."), a shocking number, or the ending first ("He died rich. He started with nothing.").
+  Never start with background, dates alone or "This is the story of".
+- Sentence 2 opens a loop: promise what is coming ("But the third time was the strangest of all.").
+- First 3 sentences each get their own picture (fast cuts), close-ups of faces for emotion.
+- Middle: rising tension, one surprising turn marked with fx. End: the payoff of the hook + a one-line twist or lesson.
 - First sentence = the hook (a surprising promise or question). Short sentences, spoken style, past tense, a clear ending or twist.
 - A new picture every 1-2 sentences (every 3-5 seconds). Shorts: 12-25 pictures. Long videos: 40-120 pictures.
 - Image prompts: describe only what is visible (who, where, action, emotion, light, camera angle). No text in pictures.

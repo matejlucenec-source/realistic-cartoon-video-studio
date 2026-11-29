@@ -90,7 +90,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: videos-${{ github.run_number }}
-          path: out/**/*.mp4
+          path: |
+            out/**/*.mp4
+            out/**/*.jpg
           if-no-files-found: error
           retention-days: 30
 
@@ -106,6 +108,13 @@ jobs:
             if [ -z "$TG_CHAT" ]; then echo "::warning::Open your bot in Telegram, press Start and send it any message, then run again."; exit 0; fi
           fi
           mkdir -p tg
+          for f in out/*/*_thumb.jpg; do   # thumbnails first, as photos
+            [ -f "$f" ] || continue
+            curl -sS -f -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendPhoto" --form-string chat_id="$TG_CHAT" \
+              --form-string caption="🖼 thumbnail: $(basename "$f" _thumb.jpg)" -F photo=@"$f" > /dev/null || echo "::warning::Telegram did not accept $f"
+            curl -sS -f -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendDocument" --form-string chat_id="$TG_CHAT" \
+              --form-string caption="full-size thumbnail file" -F document=@"$f" > /dev/null || true
+          done
           for f in out/*/*.mp4; do
             name=$(basename "$f" .mp4); send="$f"
             # Telegram bots can send at most 50 MB: shrink a copy if needed (720p / 1280 tall, still sharp on a phone)
