@@ -12,6 +12,10 @@ name: Make video
       project:
         description: "Project folder name under projects/ (e.g. example_tickle_en)"
         required: true
+      publish:
+        description: "Also publish to YouTube + Instagram (story videos only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -132,4 +136,20 @@ jobs:
               --form-string width="$vw" --form-string height="$vh" --form-string duration="$dur" \
               -F thumbnail=@"tg/$name.thumb.jpg" \
               -F video=@"$send" > /dev/null || echo "::warning::Telegram did not accept $name"
+          done
+
+      - name: Publish to YouTube + Instagram (story videos)
+        if: steps.pick.outputs.projects != '' && (github.event_name == 'push' || github.event.inputs.publish == 'true')
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: "111"
+        run: |
+          for p in ${{ steps.pick.outputs.projects }}; do
+            if python3 -c "import json,sys; sys.exit(0 if json.load(open('projects/$p/project.json')).get('mode')=='story' else 1)"; then
+              python3 kreslene/publish.py "projects/$p" "out/$p" || echo "::warning::Publishing $p failed"
+              if [ -n "${{ secrets.TELEGRAM_BOT_TOKEN }}" ] && [ -f "out/$p/published.txt" ]; then
+                curl -sS -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" --form-string chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+                  --form-string text="✅ $p: naplánované na YouTube + Instagram ($(head -1 out/$p/published.txt)). Zrušiť sa dá v app.upload-post.com." > /dev/null || true
+              fi
+            fi
           done
