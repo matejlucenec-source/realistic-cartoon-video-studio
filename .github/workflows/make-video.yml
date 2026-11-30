@@ -70,6 +70,14 @@ jobs:
         run: |
           [ -d kreslene/assets/twemoji/assets/svg ] || (cd kreslene/assets && git clone --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji.git && cd twemoji && git sparse-checkout set assets/svg)
 
+      - name: Keep AI pictures between runs (saves the free Cloudflare quota)
+        if: steps.pick.outputs.projects != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: kreslene/videos/*/images
+          key: story-images-${{ github.run_id }}
+          restore-keys: story-images-
+
       - name: Google voice key
         if: steps.pick.outputs.projects != ''
         env:
@@ -86,8 +94,17 @@ jobs:
           KRESLENE_CRF: "24"   # smaller files (about half), no visible difference on phones or after YouTube re-encodes
         run: |
           for p in ${{ steps.pick.outputs.projects }}; do
-            python3 kreslene/make_project.py "projects/$p" --out out
+            python3 kreslene/make_project.py "projects/$p" --out out 2>&1 | tee -a render.log; st=${PIPESTATUS[0]}
+            grep -q CLOUDFLARE_DAILY_LIMIT render.log && touch /tmp/cf_limit
+            [ "$st" = 0 ] || exit "$st"
           done
+
+      - name: Save AI pictures (also when the render failed half-way)
+        if: always() && steps.pick.outputs.projects != ''
+        uses: actions/cache/save@v4
+        with:
+          path: kreslene/videos/*/images
+          key: story-images-${{ github.run_id }}
 
       - name: Upload videos
         if: steps.pick.outputs.projects != ''
@@ -153,3 +170,15 @@ jobs:
               fi
             fi
           done
+
+      - name: Tell Telegram when something failed
+        if: failure() && steps.pick.outputs.projects != ''
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] || exit 0
+          msg="❌ Video ${{ steps.pick.outputs.projects }} sa nevyrobilo."
+          if grep -rqs CLOUDFLARE_DAILY_LIMIT out kreslene/videos 2>/dev/null || [ -f /tmp/cf_limit ]; then msg="$msg Dnešný bezplatný limit obrázkov (Cloudflare) je minutý, spusti ho znova po 1:00."; fi
+          curl -sS -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --form-string chat_id="$TG_CHAT" \
+            --form-string text="$msg Detail: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || true

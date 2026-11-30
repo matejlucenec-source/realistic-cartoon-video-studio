@@ -34,7 +34,7 @@ def generate(prompt, path, seed):
     acc = (os.environ.get('CLOUDFLARE_ACCOUNT_ID') or '').strip(); tok = (os.environ.get('CLOUDFLARE_API_TOKEN') or '').strip()
     if not acc or not tok: raise SystemExit('Missing CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN')
     url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}'
-    bodies = [{'prompt': prompt, 'steps': 6, 'seed': seed}, {'prompt': prompt, 'steps': 4}, {'prompt': prompt[:1000]}]
+    bodies = [{'prompt': prompt, 'steps': 4}, {'prompt': prompt, 'steps': 4}, {'prompt': prompt[:1000], 'steps': 4}]
     for attempt in range(5):
         body = bodies[min(attempt, len(bodies) - 1)]
         try:
@@ -46,6 +46,8 @@ def generate(prompt, path, seed):
         except urllib.error.HTTPError as e:
             detail = e.read().decode('utf8', 'replace')[:600]
             print(f'  picture failed ({attempt + 1}/5): HTTP {e.code}: {detail}', flush=True)
+            if e.code == 429 or 'daily free allocation' in detail:
+                raise SystemExit('CLOUDFLARE_DAILY_LIMIT: the free daily picture quota is used up; it resets at 00:00 UTC (01:00 Bratislava). Run the video again after that.')
             if e.code in (401, 403): raise SystemExit('Cloudflare refused the token: check CLOUDFLARE_API_TOKEN (Workers AI permission) and CLOUDFLARE_ACCOUNT_ID')
             time.sleep(3 + 8 * attempt)
         except Exception as e:
