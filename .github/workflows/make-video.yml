@@ -45,7 +45,7 @@ jobs:
             list=$(git diff --name-only "$before" "${{ github.sha }}" -- projects | cut -d/ -f2 | sort -u | tr '\n' ' ')
           fi
           keep=""
-          for p in $list; do [ -f "projects/$p/project.json" ] && keep="$keep $p"; done
+          for p in $list; do [ -f "projects/$p/project.json" ] && { [ -f "projects/$p/script.json" ] || [ -f "projects/$p/scenes.json" ] || [ -f "projects/$p/make_scenes.py" ]; } && keep="$keep $p"; done
           echo "projects=$keep" >> "$GITHUB_OUTPUT"
           echo "Projects to render:$keep"
 
