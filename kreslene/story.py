@@ -193,9 +193,20 @@ def main():
     # thumbnail: the strongest picture + 2-4 big words (thumb_text, else the hook title)
     def thumbnail(path):
         tw_, th_ = (1080, 1920) if vertical else (1280, 720)
-        k = int(P.get('thumb_image', 0)); k = k if k in surfs else spans[0][0]
         ts = cairo.ImageSurface(cairo.FORMAT_RGB24, tw_, th_); c = cairo.Context(ts)
-        draw_picture(c, surfs[k], tw_, th_, 0.85, 'in')
+        thumb_prompt = (P.get('thumb_prompt') or '').strip()
+        if thumb_prompt:
+            # A dedicated cover image keeps the thumbnail visually distinct from the story frames.
+            thumb_path = os.path.join(work, 'images', 'thumbnail.jpg')
+            if not os.path.exists(thumb_path):
+                print('generating dedicated thumbnail', flush=True)
+                generate(full_prompt(thumb_prompt, P, True), thumb_path, seed0 + 99999)
+            thumb_surface = load_surface(thumb_path)
+            draw_picture(c, thumb_surface, tw_, th_, 0.5, 'in')
+        else:
+            # Backwards-compatible fallback for older projects.
+            k = int(P.get('thumb_image', 0)); k = k if k in surfs else spans[0][0]
+            draw_picture(c, surfs[k], tw_, th_, 0.85, 'in')
         g = cairo.LinearGradient(0, 0, 0, th_); g.add_color_stop_rgba(0, 0, 0, 0, 0.55); g.add_color_stop_rgba(0.45, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.45)
         c.rectangle(0, 0, tw_, th_); c.set_source(g); c.fill()
         text = (P.get('thumb_text') or hook or '').upper()
