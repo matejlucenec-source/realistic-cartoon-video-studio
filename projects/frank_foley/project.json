@@ -1,0 +1,35 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Foley": "Frank Foley, a British intelligence officer in his early 50s in late-1930s Berlin, average build, balding head, round spectacles, reserved face, conservative dark three-piece suit, white shirt and tie"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed period background, expressive faces, no text, no letters, no watermark",
+  "mood": "rain",
+  "hook_title": "He Had No Immunity, Yet He Went In",
+  "thumb_text": "VISAS OF HOPE",
+  "thumb_image": 11,
+  "publish": {
+    "youtube_title": "Frank Foley: The Spy Who Saved Thousands",
+    "youtube_description": "A British passport officer in Nazi Berlin quietly helped Jewish families escape, even entering camps to present visas. Frank Foley risked arrest because he had no diplomatic immunity.\n\n#shorts #FrankFoley #HolocaustHistory",
+    "youtube_tags": [
+      "Frank Foley",
+      "Francis Foley",
+      "Frank Foley Berlin",
+      "British passport officer",
+      "Holocaust rescuer",
+      "Righteous Among the Nations",
+      "Nazi Germany",
+      "Berlin 1938",
+      "Kristallnacht",
+      "Jewish refugees",
+      "true story",
+      "history shorts",
+      "untold history",
+      "WW2 rescue stories"
+    ],
+    "instagram_caption": "He looked like an ordinary passport clerk, but his quiet actions helped thousands escape Nazi persecution. Had you heard of Frank Foley?\n\n#history #WW2 #HolocaustHistory #FrankFoley #RighteousAmongTheNations",
+    "enabled": true
+  }
+}
