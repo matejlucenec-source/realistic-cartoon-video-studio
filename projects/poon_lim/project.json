@@ -1,0 +1,34 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Poon": "Poon Lim, a 25-year-old Chinese merchant seaman in 1942, lean, short black hair, clean-shaven, simple light shirt, dark trousers, later sunburned and gaunt in a worn life jacket"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed period background, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "hook_title": "133 Days With No Ship",
+  "thumb_text": "133 DAYS ALONE",
+  "thumb_image": 12,
+  "publish": {
+    "youtube_title": "Poon Lim: 133 Days Alone at Sea",
+    "youtube_description": "After a German U-boat sank his ship, Poon Lim survived alone on a tiny raft for 133 days. His ingenuity kept him alive until Brazilian fishermen found him.\n\n#shorts #PoonLim #Survival",
+    "youtube_tags": [
+      "Poon Lim",
+      "Poon Lim survival",
+      "Benlomond sinking",
+      "133 days at sea",
+      "World War 2",
+      "Atlantic Ocean",
+      "Brazil",
+      "true story",
+      "history shorts",
+      "untold history",
+      "shipwreck survival",
+      "merchant navy",
+      "WWII survival story"
+    ],
+    "instagram_caption": "A shipwreck left Poon Lim alone on a tiny raft for 133 days. What would you have done to survive?\n\n#history #WW2 #survivalstory #PoonLim #133Days",
+    "enabled": true
+  }
+}
