@@ -1,0 +1,35 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Rejewski": "Marian Rejewski, a Polish mathematician in his late 20s in 1932, slim, neat dark hair parted to the side, clean-shaven thoughtful face, dark 1930s suit, white shirt and narrow tie"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed period background, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "hook_title": "He Cracked Enigma Before Britain",
+  "thumb_text": "ENIGMA BROKEN",
+  "thumb_image": 9,
+  "publish": {
+    "youtube_title": "Marian Rejewski: The Man Who Cracked Enigma",
+    "youtube_description": "Before Bletchley Park became famous, Polish mathematician Marian Rejewski had already reconstructed Enigma's secrets. His breakthrough was shared with French and British allies in 1939.\n\n#shorts #Enigma #WW2",
+    "youtube_tags": [
+      "Marian Rejewski",
+      "Enigma code",
+      "Enigma machine",
+      "Polish codebreakers",
+      "Jerzy Rozycki",
+      "Henryk Zygalski",
+      "Polish Cipher Bureau",
+      "World War 2 codebreaking",
+      "1932",
+      "Poznan Poland",
+      "true story",
+      "history shorts",
+      "untold history",
+      "Bletchley Park"
+    ],
+    "instagram_caption": "The Enigma breakthrough began with a Polish mathematician working in secret. Had you heard his name before?\n\n#history #WW2 #Enigma #MarianRejewski #Codebreaking",
+    "enabled": true
+  }
+}
