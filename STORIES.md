@@ -22,7 +22,8 @@ GitHub renders the video and sends it to the owner's Telegram.
   },
   "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed background, expressive faces, no text, no letters, no watermark",
   "mood": "night",
-  "hook_title": "She survived 3 sinking ships",
+  "hook_auto": true,
+  "hook_title": "AUTO: selected from the strongest sentence in script.json",
   "thumb_text": "UNSINKABLE?",
   "thumb_prompt": "A dramatic cinematic close-up portrait of the main character, showing the defining danger or object of the story in the same frame, expressive face, intense but historically grounded atmosphere, strong directional lighting, dark uncluttered background, clear focal point, vertical poster composition, leave clean negative space in the upper third for a short headline, no text, no letters, no watermark"
 }
@@ -39,7 +40,9 @@ GitHub renders the video and sends it to the owner's Telegram.
   ```
   Hashtags: 1 big (#history), 2 topic (#titanic), 1-2 exact (#violetjessop). Never #fyp/#viral/#foryou. YouTube tags: max 450 chars total.
   `"enabled": false` inside publish = render only, do not post.
-- `hook_title` (REQUIRED, max 6 words): a shocking promise shown big in red at the top for the first 3 seconds. Not the same words as the first sentence.
+- `hook_auto`: set to `true` for every new story. The renderer scores the narration sentences and automatically selects the strongest short line (danger, surprising number, decisive action, stakes, or twist), then displays a concise version of up to 6 words as the opening hook.
+- The FIRST spoken sentence in `script.json` must itself be the strongest fast hook from the story. Put that exact sentence first, then use sentence 2 to open a curiosity loop. Do not start with dates, background, or "This is the story of".
+- `hook_title` is a manual override only when `hook_auto` is false or omitted. When automatic mode is on, the renderer derives the on-screen hook from the story text.
 - `thumb_text` (2-4 words): text on the thumbnail (sent to Telegram with the video).
 - `thumb_prompt` (recommended): a separate image-generation prompt for a cinematic vertical thumbnail. The image is generated independently and cached as `images/thumbnail.jpg`; it is not reused from a story scene. Compose for one expressive face + one unmistakable story object/moment, high contrast, simple background, and leave clear space in the upper third for the headline. Do not ask the image model to draw text. If omitted, the renderer keeps using `thumb_image` as a backwards-compatible fallback.
 - `format`: `short` = vertical 1080x1920 (TikTok, Reels, Shorts, 45-90 s), `long` = 1920x1080 (YouTube, 3-10 min).

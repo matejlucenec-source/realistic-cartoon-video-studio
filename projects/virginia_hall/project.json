@@ -31,5 +31,6 @@
     "instagram_caption": "The Gestapo hunted her, but Virginia Hall went back into occupied France. Would you have dared to return?\n\n#history #WW2 #FrenchResistance #VirginiaHall #WomenInWW2",
     "enabled": true
   },
-  "voice": "en-US-Chirp3-HD-Charon"
+  "voice": "en-US-Chirp3-HD-Charon",
+  "hook_auto": true
 }

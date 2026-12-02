@@ -30,5 +30,6 @@
     "instagram_caption": "One decision inside a submarine could have changed the world. Would you have had the courage to say no?\n\n#history #ColdWar #CubanMissileCrisis #VasiliArkhipov #B59",
     "enabled": true
   },
-  "voice": "en-US-Chirp3-HD-Charon"
+  "voice": "en-US-Chirp3-HD-Charon",
+  "hook_auto": true
 }

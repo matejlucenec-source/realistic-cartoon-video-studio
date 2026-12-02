@@ -23,6 +23,43 @@ DEFAULT_STYLE = ('semi-realistic 2D graphic novel illustration, clean ink outlin
 def arg(n, d=None):
     a = sys.argv; return a[a.index(n) + 1] if n in a else d
 
+def derive_hook(lines):
+    """Choose the strongest short narration sentence and turn it into a <=6-word hook."""
+    candidates = []
+    for index, item in enumerate(lines):
+        raw = item.get('text', '') if isinstance(item, dict) else str(item)
+        raw = re.sub(r'\\s+', ' ', raw).strip()
+        if not raw or raw.lower().startswith('follow for '):
+            continue
+        words = re.findall(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?", raw)
+        if len(words) < 3:
+            continue
+        lower = raw.lower()
+        score = 0.0
+        # Concrete stakes, surprise, danger, numbers and decisive actions make strong hooks.
+        for term, points in {
+            'survived': 3, 'alone': 2, 'refused': 3, 'nuclear': 4, 'saved': 3,
+            'risked': 3, 'arrest': 2, 'gestapo': 3, 'secret': 2, 'cracked': 3,
+            'broken': 2, 'never': 2, 'only': 2, 'first': 2, 'last': 2,
+            'days': 2, 'ship': 1, 'spy': 2, 'escape': 2, 'escaped': 2,
+            'kill': 2, 'death': 2, 'war': 2, 'camp': 2, 'torpedo': 3,
+            'limp': 1, 'wooden': 1, 'enigma': 3, 'thousands': 2
+        }.items():
+            if term in lower:
+                score += points
+        if re.search(r'\\d+', raw): score += 2
+        if len(words) <= 9: score += 2
+        elif len(words) <= 12: score += 1
+        else: score -= min(4, (len(words) - 12) * 0.5)
+        if index == 0: score += 1.5
+        if raw.endswith('?'): score += 1
+        if len(words) > 6:
+            hook = ' '.join(words[:6])
+        else:
+            hook = ' '.join(words)
+        candidates.append((score, -index, hook))
+    return max(candidates)[2] if candidates else ''
+
 # ------------------------------------------------------------------ pictures
 def full_prompt(p, P, vertical):
     for name, desc in (P.get('characters') or {}).items():
@@ -167,7 +204,8 @@ def main():
     first_word = set()
     for w in words:
         if w['sent'] not in first_word: first_word.add(w['sent']); w['_first'] = True
-    hook = P.get('hook_title', '')
+    hook = derive_hook(lines) if P.get('hook_auto', False) else P.get('hook_title', '')
+    hook = hook or P.get('hook_title', '')
     def frame(t):
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(s); cr.set_source_rgb(0, 0, 0); cr.paint()
         sh = sum(math.exp(-(t - ft) * 6) for ft, f in fx if f == 'shake' and 0 <= t - ft < 0.7)

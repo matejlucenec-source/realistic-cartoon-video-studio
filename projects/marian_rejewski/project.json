@@ -32,5 +32,6 @@
     "instagram_caption": "The Enigma breakthrough began with a Polish mathematician working in secret. Had you heard his name before?\n\n#history #WW2 #Enigma #MarianRejewski #Codebreaking",
     "enabled": true
   },
-  "voice": "en-US-Chirp3-HD-Charon"
+  "voice": "en-US-Chirp3-HD-Charon",
+  "hook_auto": true
 }

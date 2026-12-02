@@ -31,5 +31,6 @@
     "instagram_caption": "A shipwreck left Poon Lim alone on a tiny raft for 133 days. What would you have done to survive?\n\n#history #WW2 #survivalstory #PoonLim #133Days",
     "enabled": true
   },
-  "voice": "en-US-Chirp3-HD-Charon"
+  "voice": "en-US-Chirp3-HD-Charon",
+  "hook_auto": true
 }
