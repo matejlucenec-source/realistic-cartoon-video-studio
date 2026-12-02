@@ -1,0 +1,33 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Arkhipov": "Vasili Arkhipov, a Soviet naval officer in his mid-30s in 1962, average build, short dark hair, clean-shaven serious face, dark naval uniform without visible insignia"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed period background, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "hook_title": "One No Stopped A Nuclear Launch",
+  "thumb_text": "HE SAID NO",
+  "thumb_image": 11,
+  "publish": {
+    "youtube_title": "Vasili Arkhipov: The Man Who Said No",
+    "youtube_description": "Inside a hot Soviet submarine during the Cuban Missile Crisis, a nuclear torpedo was nearly launched. Vasili Arkhipov helped stop the decision and B-59 surfaced instead.\n\n#shorts #VasiliArkhipov #ColdWar",
+    "youtube_tags": [
+      "Vasili Arkhipov",
+      "B-59 submarine",
+      "Cuban Missile Crisis",
+      "nuclear torpedo",
+      "October 27 1962",
+      "Cold War history",
+      "Soviet submarine",
+      "near nuclear war",
+      "true story",
+      "history shorts",
+      "untold history",
+      "1962 Cuba"
+    ],
+    "instagram_caption": "One decision inside a submarine could have changed the world. Would you have had the courage to say no?\n\n#history #ColdWar #CubanMissileCrisis #VasiliArkhipov #B59",
+    "enabled": true
+  }
+}
