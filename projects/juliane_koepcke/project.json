@@ -1,0 +1,27 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "hook_auto": true,
+  "characters": {
+    "Juliane": "17-year-old German girl in 1971, slim build, shoulder-length dark blonde hair, youthful oval face, simple pale sleeveless 1970s travel dress, one flat sandal, no jewelry"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed historically grounded 1971 Peruvian Amazon and aircraft interiors, expressive faces, no text, no letters, no watermark",
+  "mood": "rain",
+  "thumb_text": "ALONE IN AMAZON",
+  "thumb_prompt": "A dramatic cinematic close-up of a determined 17-year-old German girl in a simple 1971 travel dress, wet dark-green Amazon rainforest and a narrow jungle stream visible behind her, exhausted but alert expression, strong directional light breaking through leaves, historically grounded, high contrast, vertical poster composition, clear negative space in upper third for headline, no text, no letters, no watermark",
+  "publish": {
+    "youtube_title": "Juliane Koepcke: The Teenager Who Walked Out of the Amazon",
+    "youtube_description": "After surviving a 1971 plane crash in Peru, Juliane Koepcke faced the rainforest alone. Her knowledge of the jungle helped guide her toward help.\n\n#shorts #history #amazon #julianekoepcke",
+    "youtube_tags": [
+      "Juliane Koepcke",
+      "LANSA Flight 508",
+      "Amazon survival",
+      "true survival story",
+      "Peru history",
+      "untold history",
+      "history shorts"
+    ],
+    "instagram_caption": "A plane crash left Juliane Koepcke alone in the Amazon. What would you remember from home that could help you survive?\n\n#history #amazon #julianekoepcke #truestory #survival"
+  }
+}
