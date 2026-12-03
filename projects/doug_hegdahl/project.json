@@ -1,0 +1,30 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Doug": "young American Navy sailor in his early 20s, short light brown hair, clean-shaven youthful face, plain dark navy work uniform, slim build"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed background, expressive faces, no text, no letters, no watermark",
+  "mood": "night",
+  "hook_auto": true,
+  "hook_title": "AUTO: selected from the strongest sentence in script.json",
+  "thumb_text": "THE DUMBEST POW?",
+  "thumb_prompt": "Dramatic cinematic close-up of a young American sailor in a plain dark navy uniform, calm clever expression, blank memory notebook and shadowy prison bars in frame, historically grounded late-1960s atmosphere, strong directional lighting, dark uncluttered background, vertical poster composition, clean negative space in upper third, no text, no letters, no watermark",
+  "publish": {
+    "youtube_title": "The POW They Thought Was Stupid — Doug Hegdahl",
+    "youtube_description": "A young sailor played the fool in a prison camp, while secretly memorizing vital information. His memory helped expose what was happening inside.\n\n#shorts #history #vietnamwar #pow #doughegdahl",
+    "youtube_tags": [
+      "Doug Hegdahl",
+      "Vietnam War",
+      "Hanoi Hilton",
+      "American POW",
+      "prisoner of war",
+      "true history",
+      "forgotten heroes",
+      "military history",
+      "history shorts"
+    ],
+    "instagram_caption": "They underestimated the youngest sailor in the prison camp. His memory carried information the outside world needed. What would you have done?\n\n#history #vietnamwar #doughegdahl #pow #truestory"
+  }
+}
