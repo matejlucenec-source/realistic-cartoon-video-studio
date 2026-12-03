@@ -28,6 +28,10 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
 ```
 
 ## Rules
+- **ONLY eating or drinking topics**: "What if you ate / drank / swallowed X?" (1 kg of ketchup, 10 coffees, a whole lemon,
+  50 chili peppers, a bucket of popcorn...). The animation can only show eating, swallowing, the x-ray stomach, feeling sick,
+  the toilet, the doctor and the hospital. Topics like wearing, sleeping, running or touching things CANNOT be shown: never pick them.
+- `main_draw` is the FOOD or DRINK itself, never a person: "a big pile of white fluffy marshmallows", "a big glass bottle of ketchup".
 - **Beat 1 is ALWAYS the title as a question**: "What happens if you eat 1 kg of marshmallows?" / "Čo sa stane, ak zješ kilo marshmallow?"
   (no other words). It is read faster than the rest; the object slams in huge and rains down, `hook_en`/`hook_sk` (2-4 words, CAPS)
   is a yellow banner. Beat 2 goes straight into the story (no "let's rewind").

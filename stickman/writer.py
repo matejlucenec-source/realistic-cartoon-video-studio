@@ -36,7 +36,8 @@ Rules:
 - 12 to 15 beats; each beat is ONE short spoken sentence, max 14 words (EN). Total about 40-55 seconds.
 - Beat 1 is ALWAYS just the title as a question, e.g. "What happens if you eat 1 kg of marshmallows?" (sk: "Čo sa stane, ak zješ kilo marshmallow?").
   Beat 2 goes straight into the story.
-- "main_draw": an English description of the main object to draw (e.g. "a big pile of white fluffy marshmallows").
+- Topics are ONLY about eating or drinking something.
+- "main_draw": an English description of the FOOD/DRINK itself, never a person (e.g. "a big pile of white fluffy marshmallows").
   Any beat may have "draw": a different concrete object to show in that beat (e.g. "a glass of water", "a toothbrush"). Max 4 different draws. The last beat asks viewers to follow for more crazy what-ifs (action outro).
 - Each beat has an "action" from this list: ACTIONS, and a single emoji "prop" that shows the thing (the food/object).
   "stat" also needs "count" (how many props to show, 3-30). Use a varied sequence: intro, think, eat, gulp, xray ... warning, outro.
@@ -66,7 +67,7 @@ def main():
         json.dump(s, open(out, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('script (ready) ->', out); return
     done = done_topics()
     if not topic:
-        ask = ('Invent ONE new, extremely clickable, absurd but safe-to-watch topic for the channel, in the style of "What if you ate aluminium foil?", '
+        ask = ('Invent ONE new, extremely clickable, absurd but safe-to-watch EATING or DRINKING topic for the channel (only 'What if you ate/drank/swallowed X?'), in the style of "What if you ate aluminium foil?", '
                '"What if you ate 1 kg of ketchup?", "What if you drank 10 coffees?", "What if you never slept?". '
                'It must NOT be any of these already made topics: ' + ('; '.join(done[-200:]) or 'none') + '. Return ONLY JSON {"topic": "..."}')
         topic = parse_json(llm([{'role': 'user', 'content': ask}], 200))['topic']

@@ -8,7 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'prop_cache')
 MODEL = '@cf/black-forest-labs/flux-1-schnell'
 STYLE = ('single object, cute flat 2D cartoon sticker illustration, thick clean black outline, bright saturated colors, simple cel shading, '
-         'centered, whole object visible, isolated on a pure plain white background, no text, no letters, no people, no hands')
+         'centered, whole object visible, isolated on a pure plain white background, no text, no letters, '
+         'object only: absolutely no person, no character, no human, no face, no body, no hands, no mascot')
 
 def _flux(prompt):
     acc = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(); tok = os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()
