@@ -34,8 +34,8 @@ Rules:
 - Never give instructions how to do something dangerous. Include one clear "don't try this" beat near the end.
 - No gore, no suicide, no drugs, no sexual content, nothing that mocks real people. Family friendly humour.
 - 12 to 15 beats; each beat is ONE short spoken sentence, max 14 words (EN). Total about 40-55 seconds.
-- Beat 1 is the COLD OPEN: the most extreme consequence first, as a shocking statement (e.g. "This guy ate 1 kg of marshmallows. Look at his stomach!").
-  Beat 2 starts with "Let's rewind." and the story goes from the start.
+- Beat 1 is ALWAYS just the title as a question, e.g. "What happens if you eat 1 kg of marshmallows?" (sk: "Čo sa stane, ak zješ kilo marshmallow?").
+  Beat 2 goes straight into the story.
 - "main_draw": an English description of the main object to draw (e.g. "a big pile of white fluffy marshmallows").
   Any beat may have "draw": a different concrete object to show in that beat (e.g. "a glass of water", "a toothbrush"). Max 4 different draws. The last beat asks viewers to follow for more crazy what-ifs (action outro).
 - Each beat has an "action" from this list: ACTIONS, and a single emoji "prop" that shows the thing (the food/object).

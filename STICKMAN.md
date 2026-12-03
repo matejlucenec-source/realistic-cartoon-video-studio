@@ -18,8 +18,8 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
  "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
  "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
  "beats": [
-  {"en": "This guy just ate 1 kg of marshmallows. Look at his stomach!", "sk": "Tento chlap práve zjedol kilo marshmallow. Pozri na jeho žalúdok!", "action": "xray", "prop": "😳"},
-  {"en": "Let's rewind. You open a huge bag of marshmallows.", "sk": "Vráťme sa späť. Otvoríš obrovské vrecko marshmallow.", "action": "think", "prop": "🛍️", "draw": "a huge open plastic bag full of marshmallows"},
+  {"en": "What happens if you eat 1 kg of marshmallows?", "sk": "Čo sa stane, ak zješ kilo marshmallow?", "action": "intro", "prop": "😳"},
+  {"en": "You open a huge bag, and it smells amazing.", "sk": "Otvoríš obrovské vrecko a vonia úžasne.", "action": "think", "prop": "🛍️", "draw": "a huge open plastic bag full of marshmallows"},
   {"en": "...", "sk": "...", "action": "eat", "prop": "😋"},
   {"en": "Don't try this at home!", "sk": "Neskúšaj to doma!", "action": "warning", "prop": "⚠️"},
   {"en": "Follow for more crazy what ifs!", "sk": "Sleduj ma pre ďalšie šialené čo-keby!", "action": "outro", "prop": "👍"}
@@ -28,9 +28,9 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
 ```
 
 ## Rules
-- **The first 3 seconds decide everything.** Beat 1 = COLD OPEN: the most extreme consequence first, as a shocking statement
-  ("This guy ate 1 kg of X. Look at his stomach!"). The picture automatically shows a swollen x-ray belly full of the object,
-  objects raining, red alarm, and `hook_en`/`hook_sk` (2-4 words, CAPS) as a yellow banner. Beat 2 starts with "Let's rewind."
+- **Beat 1 is ALWAYS the title as a question**: "What happens if you eat 1 kg of marshmallows?" / "Čo sa stane, ak zješ kilo marshmallow?"
+  (no other words). It is read faster than the rest; the object slams in huge and rains down, `hook_en`/`hook_sk` (2-4 words, CAPS)
+  is a yellow banner. Beat 2 goes straight into the story (no "let's rewind").
 - `main_draw` (REQUIRED): plain English description of the main object. It is drawn as a real cartoon picture and shown in the
   belly, in the hand while eating, in thought bubbles, in piles. Without it only emoji appear.
 - `draw` (optional, per beat, max 4 different in the whole video): another concrete object for that beat ("a glass of water",

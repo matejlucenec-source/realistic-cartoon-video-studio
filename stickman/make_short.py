@@ -16,11 +16,11 @@ VOICES = {'en': ('en-US-Chirp3-HD-Puck', 'en-US-AndrewNeural'), 'sk': ('sk-SK-Ch
 PALETTE = ['#ffe8a3', '#c8e7ff', '#ffd6e0', '#d8f3dc', '#e9d5ff', '#ffdcc2', '#cdeffd', '#fff1c1']
 
 # ------------------------------------------------------------------ voice
-def tts(text, lang, path):
+def tts(text, lang, path, rate=1.08):
     key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
     if key:
         body = {'input': {'text': text}, 'voice': {'languageCode': VOICES[lang][0][:5], 'name': VOICES[lang][0]},
-                'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': 1.08}}
+                'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': rate}}
         for attempt in range(3):
             try:
                 req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + key, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
@@ -29,7 +29,7 @@ def tts(text, lang, path):
                 print('google tts retry', e, flush=True); time.sleep(3)
     import asyncio, edge_tts   # free fallback
     mp3 = path + '.mp3'
-    asyncio.run(edge_tts.Communicate(text, VOICES[lang][1], rate='+8%').save(mp3))
+    asyncio.run(edge_tts.Communicate(text, VOICES[lang][1], rate=f'+{int(round((rate - 1) * 100))}%').save(mp3))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ar', str(SR), '-ac', '1', path], check=True); os.remove(mp3)
 
 def read_wav(path):
@@ -150,17 +150,14 @@ def pile(cr, prop, n, cx, base, size, shown):
         row += 1
 
 def cold_open(cr, b, t, u, speaking, prop):
-    """the first 3 seconds: the most extreme moment first (stuffed x-ray belly, alarm, props raining), then we rewind"""
-    room(cr, 'xray', t)
-    for k in range(10):   # props raining down
-        rs = random.Random(k); x = rs.uniform(60, W - 60); y = (rs.uniform(-H, 0) + t * 900) % (H + 200) - 100
-        K.emoji(cr, prop, x, y, rs.uniform(90, 150), t * rs.uniform(-3, 3), 0.85)
+    """first seconds: the title question. The object slams in huge, more of it rains down, the stickman stares at it"""
+    room(cr, 'kitchen', t)
+    for k in range(12):
+        rs = random.Random(k); x = rs.uniform(60, W - 60); y = (rs.uniform(-H, 0) + t * 1100) % (H + 200) - 100
+        K.emoji(cr, prop, x, y, rs.uniform(90, 150), t * rs.uniform(-3, 3), 0.9)
+    sc = K.back(min(1.0, t / 0.35)); K.emoji(cr, prop, W * 0.5, H * 0.4, 520 * max(0.02, sc) * (1 + 0.04 * math.sin(t * 9)), math.sin(t * 4) * 0.08)
     mouth = (0.5 + 0.5 * math.sin(t * 22)) * 0.8 if speaking else 0.3
-    sw = 1.0 + 0.55 * K.ease(t / 1.2) + 0.05 * math.sin(t * 14)
-    K.draw_stickman(cr, W / 2, FY, H * 0.46, K.animate_pose('shock', t), 'scared', t, mouth, (1, 0.8, 0.75, 1),
-                    {'prop': prop, 'n': 9, 'bubbles': True, 'swell': sw}, False, ['sweat'])
-    a = 0.35 + 0.25 * math.sin(t * 12)   # red alarm pulse
-    cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 0, 0, max(0, a) * 0.35); cr.fill()
+    K.draw_stickman(cr, W * 0.5, FY + 40, H * 0.36, K.animate_pose('shock', t), 'wide', t, mouth)
 
 def draw_beat(cr, b, t, u, dur, speaking, idx):
     act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or '❓'
@@ -168,7 +165,7 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
     mouth = (0.5 + 0.5 * math.sin(t * 22)) * 0.8 if speaking else 0.0
     t0 = b['_t0']; zoom, cx, cy, shake = 1.0, W / 2, H / 2, 0.0
     if idx == 0:
-        zoom, cy, shake = 1.4 - 0.3 * K.ease(t / 0.9), H * 0.4, 16 * max(0.0, 1 - t / 1.5)
+        zoom, cy, shake = 1.25 - 0.2 * K.ease(t / 0.6), H * 0.45, 14 * max(0.0, 1 - t / 0.8)
     else:
         if act == 'xray': zoom, cy = 1.0 + 0.5 * K.ease(u * 3), H * 0.6
         if act in ('shock', 'warning', 'explode'): shake = 12 * max(0.0, 1 - u * 2)
@@ -256,7 +253,7 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
         cr.arc(px, ly, 30, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 1); cr.fill_preserve(); K.stroke(cr, 7)
         K.emoji(cr, prop, px, ly, 56)
     cr.restore()
-    if idx == 1 and t - t0 < 0.4:   # rewind effect after the cold open
+    if False:
         v = (t - t0) / 0.4
         for k in range(9):
             y = (k * 230 + t * 3000) % H; cr.rectangle(0, y, W, 26); cr.set_source_rgba(1, 1, 1, 0.5 * (1 - v)); cr.fill()
@@ -294,7 +291,7 @@ def main():
     voice = {l: [] for l in langs}
     for i, b in enumerate(beats):
         for l in langs:
-            p = os.path.join(tmp, f'{l}_{i:02d}.wav'); tts(b[l], l, p); voice[l].append(read_wav(p))
+            p = os.path.join(tmp, f'{l}_{i:02d}.wav'); tts(b[l], l, p, 1.3 if i == 0 else 1.08); voice[l].append(read_wav(p))
     durs = {l: [len(x) / SR for x in voice[l]] for l in langs}
     # --- concrete props: AI-drawn stickers (main object + up to 5 more), emoji as fallback
     import props
@@ -348,7 +345,6 @@ def main():
             for k in range(1, min(4, int(L / 0.6))): put('chomp', s0 + k * 0.6, 0.10)
         if act == 'hospital':
             for k in range(1, int(L / 0.8)): put('camera_beep', s0 + k * 0.8, 0.05)
-    put('whoosh', starts[1] - 0.05 if len(starts) > 1 else 1.0, 0.12)   # rewind after the cold open
     put('pop', 0.02, 0.14)
     outs = {}
     for l in langs:
