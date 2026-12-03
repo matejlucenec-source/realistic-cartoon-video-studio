@@ -67,7 +67,44 @@ def full_prompt(p, P, vertical):
     frame = 'vertical composition, subject in the centre of the frame' if vertical else 'wide cinematic composition'
     return f"{p}. {frame}. {P.get('style', DEFAULT_STYLE)}"[:2000]
 
-def generate(prompt, path, seed):
+IMAGEN_MODEL = os.environ.get('IMAGEN_MODEL', 'imagen-4.0-generate-001')
+_IMAGEN = {'off': False}
+
+def imagen(prompt, path, aspect):
+    """Google Imagen on Vertex AI (paid from the Google Cloud credit). Returns True on success, False = use Cloudflare.
+    Auth: GOOGLE_IMAGEN_KEY (Vertex AI API key) or GOOGLE_SA_JSON (service account key JSON)."""
+    key = (os.environ.get('GOOGLE_IMAGEN_KEY') or '').strip(); sa = (os.environ.get('GOOGLE_SA_JSON') or '').strip()
+    if _IMAGEN['off'] or not (key or sa): return False
+    body = {'instances': [{'prompt': prompt[:1900]}],
+            'parameters': {'sampleCount': 1, 'aspectRatio': aspect, 'personGeneration': 'allow_all', 'safetySetting': 'block_only_high',
+                           'outputOptions': {'mimeType': 'image/jpeg', 'compressionQuality': 92}}}
+    try:
+        if key:
+            url = f'https://aiplatform.googleapis.com/v1/publishers/google/models/{IMAGEN_MODEL}:predict?key={key}'; hdr = {}
+        else:
+            from google.oauth2 import service_account; import google.auth.transport.requests as gr
+            info = json.loads(sa); cred = service_account.Credentials.from_service_account_info(info, scopes=['https://www.googleapis.com/auth/cloud-platform'])
+            cred.refresh(gr.Request()); hdr = {'Authorization': 'Bearer ' + cred.token}
+            url = f"https://us-central1-aiplatform.googleapis.com/v1/projects/{info['project_id']}/locations/us-central1/publishers/google/models/{IMAGEN_MODEL}:predict"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **hdr})
+                preds = json.load(urllib.request.urlopen(req, timeout=120)).get('predictions') or []
+                img = next((x.get('bytesBase64Encoded') for x in preds if x.get('bytesBase64Encoded')), None)
+                if not img:
+                    print('  imagen: picture filtered, using Cloudflare for this one', flush=True); return False
+                open(path, 'wb').write(base64.b64decode(img)); print('  picture: Google Imagen', flush=True); return True
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode('utf8', 'replace')[:300]; print(f'  imagen HTTP {e.code}: {detail}', flush=True)
+                if e.code in (400, 401, 403, 404) or 'billing' in detail.lower():
+                    _IMAGEN['off'] = True; print('  imagen off for this run (credit over or key problem) -> Cloudflare', flush=True); return False
+                time.sleep(5 + 10 * attempt)
+    except Exception as e:
+        print('  imagen error:', e, flush=True)
+    return False
+
+def generate(prompt, path, seed, aspect='1:1'):
+    if imagen(prompt, path, aspect): return
     acc = (os.environ.get('CLOUDFLARE_ACCOUNT_ID') or '').strip(); tok = (os.environ.get('CLOUDFLARE_API_TOKEN') or '').strip()
     if not acc or not tok: raise SystemExit('Missing CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN')
     url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}'
@@ -174,7 +211,7 @@ def main():
         if os.path.exists(path): continue
         print(f'picture {k + 1}/{len(prompts)}', flush=True)
         if os.environ.get('STORY_OFFLINE'): placeholder(path, k)
-        else: generate(full_prompt(p, P, vertical), path, seed0 + k)
+        else: generate(full_prompt(p, P, vertical), path, seed0 + k, '9:16' if vertical else '16:9')
     # 2. voice (voice.py reads script.json as a list of strings or {text, voice, pitch})
     json.dump([({'text': s['text'], **({'voice': s['voice']} if s.get('voice') else {}), **({'pitch': s['pitch']} if s.get('pitch') else {})} if isinstance(s, dict) else s) for s in lines],
               open(os.path.join(work, 'script.json'), 'w'), ensure_ascii=False)
@@ -238,7 +275,7 @@ def main():
             thumb_path = os.path.join(work, 'images', 'thumbnail.jpg')
             if not os.path.exists(thumb_path):
                 print('generating dedicated thumbnail', flush=True)
-                generate(full_prompt(thumb_prompt, P, True), thumb_path, seed0 + 99999)
+                generate(full_prompt(thumb_prompt, P, True), thumb_path, seed0 + 99999, '9:16' if vertical else '16:9')
             thumb_surface = load_surface(thumb_path)
             draw_picture(c, thumb_surface, tw_, th_, 0.5, 'in')
         else:

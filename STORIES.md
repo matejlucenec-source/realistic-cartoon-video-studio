@@ -6,7 +6,8 @@
 
 
 Style: semi-realistic graphic-novel illustrations, one AI picture per scene, slow camera moves, a narrator,
-one big word at a time on screen (like popular "story of ..." Shorts). Pictures are made by Cloudflare Workers AI (free daily quota).
+one big word at a time on screen (like popular "story of ..." Shorts). Pictures are made by Google Imagen (Google Cloud credit) when the secret GOOGLE_IMAGEN_KEY is set, otherwise (or when the credit is over) by Cloudflare Workers AI (free daily quota).
+Image prompts: describe plainly what is visible; avoid violence/gore words, Google may refuse them (that picture then falls back to Cloudflare).
 
 Create `projects/<name>/` (lowercase, digits, underscores) with two files and commit them to `main`.
 GitHub renders the video and sends it to the owner's Telegram.
