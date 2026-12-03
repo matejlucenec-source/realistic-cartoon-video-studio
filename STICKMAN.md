@@ -31,6 +31,8 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
 - **Beat 1 is ALWAYS the title as a question**: "What happens if you eat 1 kg of marshmallows?" / "Čo sa stane, ak zješ kilo marshmallow?"
   (no other words). It is read faster than the rest; the object slams in huge and rains down, `hook_en`/`hook_sk` (2-4 words, CAPS)
   is a yellow banner. Beat 2 goes straight into the story (no "let's rewind").
+- `title_en` / `title_sk` = the same question as beat 1, short (max 7 words + 1 emoji). The WHOLE title is printed big on the
+  thumbnail (number and object in yellow), so keep it short and punchy, e.g. "What If You Ate 1 KG of Marshmallows? 😳".
 - `main_draw` (REQUIRED): plain English description of the main object. It is drawn as a real cartoon picture and shown in the
   belly, in the hand while eating, in thought bubbles, in piles. Without it only emoji appear.
 - `draw` (optional, per beat, max 4 different in the whole video): another concrete object for that beat ("a glass of water",

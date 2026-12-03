@@ -360,17 +360,30 @@ def main():
                         '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
         outs[l] = out; print('video ->', out, flush=True)
-        # thumbnail per language: the most dramatic frame + 2-4 big words
+        # thumbnail per language: the title-open frame (object huge, shocked stickman) + the WHOLE title, big and punchy
         ts = cairo.ImageSurface.create_from_png(os.path.join(tmp, 'thumb_base.png')); c = cairo.Context(ts)
-        words = (script.get(f'thumb_{l}') or script.get(f'hook_{l}', '')).upper().split()
-        lines = [' '.join(words[i:i + 2]) for i in range(0, len(words), 2)][:3]
+        title = script.get(f'title_{l}') or script.get(f'hook_{l}', '')
+        title = re.sub(r'[^\w\s?!.,:%-]', '', title).strip().upper()
+        words = title.split()
+        hot = {i for i, w in enumerate(words) if re.search(r'\d', w)} | {len(words) - 1, len(words) - 2}   # number + the object in yellow
+        g = cairo.LinearGradient(0, 0, 0, H * 0.5); g.add_color_stop_rgba(0, 0, 0, 0, 0.75); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        c.rectangle(0, 0, W, H * 0.5); c.set_source(g); c.fill()
         c.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        for size in range(190, 60, -6):   # largest size where the title fits in max 4 lines
+            c.set_font_size(size); sp = c.text_extents(' ').x_advance; lines, cur, cw = [], [], 0
+            for i, w in enumerate(words):
+                ww = c.text_extents(w).x_advance
+                if cur and cw + sp + ww > W * 0.9: lines.append(cur); cur, cw = [], 0
+                cw += (sp if cur else 0) + ww; cur.append(i)
+            if cur: lines.append(cur)
+            if len(lines) <= 4 and max(c.text_extents(w).x_advance for w in words) <= W * 0.9: break
+        c.save(); c.translate(W / 2, 120); c.rotate(-0.035); c.set_line_join(cairo.LINE_JOIN_ROUND)
         for k, ln in enumerate(lines):
-            size = 150; c.set_font_size(size); e = c.text_extents(ln)
-            if e.x_advance > W * 0.9: size *= W * 0.9 / e.x_advance; c.set_font_size(size); e = c.text_extents(ln)
-            c.move_to(W / 2 - e.x_advance / 2, 260 + k * size * 1.1); c.text_path(ln)
-            c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(0.06, 0.06, 0.06, 1); c.set_line_width(size * 0.2); c.stroke_preserve()
-            c.set_source_rgba(*((1, 0.84, 0.0, 1) if k == len(lines) - 1 else (1, 1, 1, 1))); c.fill()
+            lw_ = sum(c.text_extents(words[i]).x_advance for i in ln) + sp * (len(ln) - 1); x = -lw_ / 2; y = size * (0.95 + k * 1.08)
+            for i in ln:
+                c.move_to(x, y); c.text_path(words[i]); c.set_source_rgba(0.05, 0.05, 0.05, 1); c.set_line_width(size * 0.22); c.stroke_preserve()
+                c.set_source_rgba(*((1, 0.84, 0.0, 1) if i in hot else (1, 1, 1, 1))); c.fill(); x += c.text_extents(words[i]).x_advance + sp
+        c.restore()
         ts.write_to_png(os.path.join(tmp, f'thumb_{l}.png'))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(tmp, f'thumb_{l}.png'), '-q:v', '2', os.path.join(od, f"{script.get('slug', 'short')}_{l}_thumb.jpg")], check=True)
     json.dump({'duration': round(END, 1), 'videos': outs}, open(os.path.join(od, 'result.json'), 'w'))
