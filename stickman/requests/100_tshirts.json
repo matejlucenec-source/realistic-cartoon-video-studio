@@ -1,0 +1,96 @@
+{
+  "topic": "What if you wore 100 T-shirts at once?",
+  "main_draw": "a huge colourful pile of folded T-shirts and a stickman wearing many layered T-shirts",
+  "slug": "100_tshirts",
+  "title_en": "What If You Wore 100 T-Shirts? 😳",
+  "title_sk": "Čo ak si oblečieš 100 tričiek? 😳",
+  "hook_en": "100 T-SHIRTS",
+  "hook_sk": "100 TRIČIEK",
+  "thumb_en": "100 layers?!",
+  "thumb_sk": "100 vrstiev?!",
+  "desc_en": "You try to wear one hundred T-shirts at once, and movement becomes a ridiculous challenge. Too many layers can trap heat, so don't try this at home.",
+  "desc_sk": "Skúsiš si naraz obliecť sto tričiek a zrazu sa ledva hýbeš. Priveľa vrstiev môže zadržiavať teplo, preto to doma neskúšaj.",
+  "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+  "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+  "beats": [
+    {
+      "en": "You can barely move, buried inside a mountain of one hundred T-shirts!",
+      "sk": "Ledva sa pohneš, pretože ťa obklopuje sto vrstiev tričiek!",
+      "action": "shock",
+      "prop": "👕"
+    },
+    {
+      "en": "Let's rewind. You decide one T-shirt is never enough.",
+      "sk": "Vráťme sa na začiatok. Jedno tričko ti zjavne nestačí.",
+      "action": "think",
+      "prop": "🤔"
+    },
+    {
+      "en": "You pull on another shirt, then another, feeling unstoppable.",
+      "sk": "Navlečieš si ďalšie tričko a potom ďalšie. Zatiaľ sa cítiš neporaziteľne.",
+      "action": "eat",
+      "prop": "👕"
+    },
+    {
+      "en": "Soon your arms look like two overstuffed pillows.",
+      "sk": "Čoskoro tvoje ruky pripomínajú dva poriadne napchaté vankúše.",
+      "action": "shock",
+      "prop": "🛏️"
+    },
+    {
+      "en": "You try to bend your elbows, but the layers resist.",
+      "sk": "Skúsiš ohnúť lakte, no vrstvy látky ti v tom bránia.",
+      "action": "run",
+      "prop": "💪"
+    },
+    {
+      "en": "Walking becomes a slow-motion penguin performance.",
+      "sk": "Chôdza sa zmení na spomalený tučniací pochod.",
+      "action": "run",
+      "prop": "🐧"
+    },
+    {
+      "en": "Your body starts feeling warmer as the layers trap heat.",
+      "sk": "Začne ti byť teplejšie, pretože vrstvy zadržiavajú telesné teplo.",
+      "action": "hot",
+      "prop": "🥵"
+    },
+    {
+      "en": "You reach for a fan, but your sleeves barely let you.",
+      "sk": "Siahneš po ventilátore, no rukávy ťa takmer nepustia.",
+      "action": "think",
+      "prop": "🪭"
+    },
+    {
+      "en": "The mirror reveals a walking laundry mountain.",
+      "sk": "V zrkadle vidíš chodiacu kopu bielizne.",
+      "action": "shock",
+      "prop": "🪞"
+    },
+    {
+      "en": "You carefully peel the layers off and finally move freely.",
+      "sk": "Opatrne zo seba zhodíš vrstvy a konečne sa voľne hýbeš.",
+      "action": "happy",
+      "prop": "✨"
+    },
+    {
+      "en": "Too many layers can make overheating more likely.",
+      "sk": "Priveľa vrstiev môže zvýšiť riziko prehriatia.",
+      "action": "stat",
+      "prop": "🌡️",
+      "count": 3
+    },
+    {
+      "en": "Don't try this at home!",
+      "sk": "Neskúšaj to doma!",
+      "action": "warning",
+      "prop": "⚠️"
+    },
+    {
+      "en": "Follow for more crazy what ifs!",
+      "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+      "action": "outro",
+      "prop": "👕"
+    }
+  ]
+}
