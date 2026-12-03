@@ -1,0 +1,31 @@
+{
+  "topic": "What if you ate only pizza for 30 days?",
+  "main_draw": "a large cheesy pepperoni pizza with golden crust",
+  "slug": "pizza_30_days",
+  "title_en": "What If You Ate Only Pizza? 🍕",
+  "title_sk": "Čo ak ješ iba pizzu? 🍕",
+  "hook_en": "ONLY PIZZA FOR 30 DAYS?!",
+  "hook_sk": "30 DNÍ IBA PIZZA?!",
+  "thumb_en": "30 Days of Pizza",
+  "thumb_sk": "30 dní na pizzi",
+  "desc_en": "What happens if you eat nothing but pizza for 30 days? Your body needs more than one favourite food. Don't try this at home.",
+  "desc_sk": "Čo sa stane, ak budeš 30 dní jesť iba pizzu? Tvoje telo potrebuje viac než jedno obľúbené jedlo. Neskúšaj to doma.",
+  "hashtags_en": "#whatif #stickman #pizza #food #science #shorts #animation",
+  "hashtags_sk": "#cobybolo #panacik #pizza #jedlo #veda #shorts #animacia",
+  "beats": [
+    {"en": "What if you ate only pizza for 30 days?", "sk": "Čo ak budeš 30 dní jesť iba pizzu?", "action": "intro", "prop": "🍕"},
+    {"en": "Day one: cheesy slices for breakfast, lunch, and dinner. Perfect!", "sk": "Prvý deň: syrová pizza na raňajky, obed aj večeru. Paráda!", "action": "eat"},
+    {"en": "By day three, you’re already dreaming about pizza.", "sk": "Na tretí deň sa ti už sníva iba o pizzi.", "action": "happy", "prop": "😍"},
+    {"en": "But your meals are missing variety your body needs.", "sk": "Lenže tvojmu jedálničku chýba pestrosť, ktorú telo potrebuje.", "action": "think", "prop": "🤔"},
+    {"en": "Depending on the toppings, you may get lots of salt and saturated fat.", "sk": "Podľa oblohy môžeš prijímať veľa soli a nasýtených tukov.", "action": "xray"},
+    {"en": "And where are the fruits, vegetables, and all that fibre?", "sk": "A kde je ovocie, zelenina a všetka tá vláknina?", "action": "shock", "prop": "🥦"},
+    {"en": "Your stomach might not be thrilled with the lack of variety.", "sk": "Tvojmu tráveniu sa takáto jednotvárnosť nemusí páčiť.", "action": "sick", "prop": "🤢"},
+    {"en": "Day ten: even your favourite pizza starts getting boring.", "sk": "Desiaty deň: aj tvoja obľúbená pizza začína nudiť.", "action": "think", "prop": "😩"},
+    {"en": "You crave an apple, a salad, anything different!", "sk": "Túžiš po jablku, šaláte, po čomkoľvek inom!", "action": "run", "prop": "🍎"},
+    {"en": "By day thirty, one food still hasn’t given you a balanced diet.", "sk": "Po tridsiatich dňoch ti jedno jedlo stále nezabezpečilo vyváženú stravu.", "action": "stat", "count": 5},
+    {"en": "Pizza can be part of a balanced diet, just not the whole menu.", "sk": "Pizza môže byť súčasťou vyváženej stravy, nie však celým jedálničkom.", "action": "doctor", "prop": "🩺"},
+    {"en": "Add variety: vegetables, fruit, whole grains, and different protein sources.", "sk": "Jedz pestro: zeleninu, ovocie, celozrnné potraviny aj rôzne zdroje bielkovín.", "action": "happy", "prop": "🥗"},
+    {"en": "So, thirty days of pizza? Delicious idea, terrible meal plan!", "sk": "Takže tridsať dní pizze? Chutný nápad, hrozný jedálniček!", "action": "warning", "prop": "⚠️"},
+    {"en": "Don't try this at home! Follow for more crazy what-ifs!", "sk": "Neskúšaj to doma! Sleduj ma pre ďalšie šialené čo-keby!", "action": "outro", "prop": "👍"}
+  ]
+}
