@@ -113,6 +113,13 @@ def room(cr, kind, t, u=0.0):
             K.stroke(cr, 40, K.hx('#8ecae6')); 
         rect(cr, 0, 30, W, 14, '#9aa5ab')
         floor(cr, '#a9bcc2')
+    elif kind == 'studio':
+        g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.55, 0.82, 1.0); g.add_color_stop_rgb(1, 0.98, 0.86, 0.6)
+        cr.rectangle(0, 0, W, H); cr.set_source(g); cr.fill()
+        for k in range(40):
+            rs = random.Random(k); cr.arc(rs.uniform(0, W), (rs.uniform(0, H) - t * 20 * rs.uniform(0.5, 1.5)) % H, rs.uniform(6, 18), 0, 2 * math.pi)
+            cr.set_source_rgba(1, 1, 1, 0.35); cr.fill()
+        floor(cr, '#f4b860', False)
     elif kind == 'xray':
         g = cairo.RadialGradient(W / 2, H * 0.45, 50, W / 2, H * 0.5, W); g.add_color_stop_rgb(0, 0.05, 0.22, 0.42); g.add_color_stop_rgb(1, 0.01, 0.04, 0.12)
         cr.rectangle(0, 0, W, H); cr.set_source(g); cr.fill()
@@ -149,6 +156,21 @@ def pile(cr, prop, n, cx, base, size, shown):
             K.emoji(cr, prop, x, y, size, math.sin(k * 1.7) * 0.3); k += 1
         row += 1
 
+SCENES = {}   # beat index -> cairo surface of an AI-drawn situation picture
+MOODS = {'happy': ('happy', 'happy'), 'shock': ('shock', 'scared'), 'sad': ('sick', 'sick'), 'angry': ('idle', 'angry'), 'think': ('think', 'normal'),
+         'sick': ('sick', 'sick'), 'wow': ('shock', 'wide'), 'point': ('point', 'happy'), 'talk': ('talk', 'normal')}
+
+def scene_card(cr, surf, t, u):
+    """the situation picture as a big tilted card that pops in and slowly zooms (Ken Burns)"""
+    x0, y0, w, h = W * 0.06, H * 0.06, W * 0.88, H * 0.39; sc = K.back(min(1.0, u * 5))
+    cr.save(); cr.translate(W / 2, y0 + h / 2); cr.rotate(-0.025 + 0.01 * math.sin(t)); cr.scale(sc, sc); cr.translate(-W / 2, -(y0 + h / 2))
+    rrect(cr, x0 - 16, y0 - 16, w + 32, h + 32, 30, '#ffffff', 8)
+    cr.save(); cr.rectangle(x0, y0, w, h); cr.clip()
+    iw, ih = surf.get_width(), surf.get_height(); z = max(w / iw, h / ih) * (1.04 + 0.08 * u)
+    cr.translate(x0 + w / 2, y0 + h / 2); cr.scale(z, z); cr.translate(-iw / 2, -ih / 2 - ih * 0.03 * u)
+    cr.set_source_surface(surf, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint(); cr.restore()
+    cr.restore()
+
 def cold_open(cr, b, t, u, speaking, prop):
     """first seconds: the title question. The object slams in huge, more of it rains down, the stickman stares at it"""
     room(cr, 'kitchen', t)
@@ -175,6 +197,12 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
         cold_open(cr, b, t, u, speaking, prop); cr.restore()
         if t < 0.15: cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 1, 1, 1 - t / 0.15); cr.fill()
         return
+    if idx in SCENES:   # any topic: the AI picture shows the situation, the stickman reacts below it
+        room(cr, 'studio', t, u); scene_card(cr, SCENES[idx], t, u)
+        pose, face = MOODS.get(b.get('mood') or 'talk', MOODS['talk'])
+        if speaking and pose in ('idle',): pose = 'talk'
+        K.draw_stickman(cr, W * (0.5 + 0.08 * math.sin(idx * 1.3)), FY, H * 0.25, K.animate_pose(pose, t), face, t, mouth)
+        cr.restore(); return
     room(cr, ROOM_OF.get(act, 'kitchen'), t, u)
     pose, face, tint, extras, xray, flip = 'talk' if speaking else 'idle', 'normal', (1, 1, 1, 1), [], None, False
     px = gx
@@ -299,7 +327,7 @@ def main():
     def key_for(desc):
         if not desc: return None
         d = desc.strip().lower()
-        if d not in keys and len(keys) < 6:
+        if d not in keys and len(keys) + len(SCENES) < 8:
             surf_ = props.sticker(desc)
             keys[d] = None
             if surf_ is not None: keys[d] = f'img:{len(keys)}'; K.STICKERS[keys[d]] = surf_
@@ -309,7 +337,11 @@ def main():
     for i, b in enumerate(beats):
         k_ = key_for(b.get('draw'))
         b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or '❓'
-    print('props:', {d: k for d, k in keys.items()}, flush=True)
+    for i, b in enumerate(beats):
+        if i > 0 and b.get('scene') and len(keys) + len(SCENES) < 8:
+            sf = props.scene(b['scene'])
+            if sf is not None: SCENES[i] = sf
+    print('props:', {d: k for d, k in keys.items()}, 'scenes:', sorted(SCENES), flush=True)
     starts, beat_len = [], []; t = 0.1
     for i in range(len(beats)):
         L = max(durs['en'][i], durs['sk'][i]) + 0.3; starts.append(t); beat_len.append(L); beats[i]['_t0'] = t; t += L

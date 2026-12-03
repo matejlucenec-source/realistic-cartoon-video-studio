@@ -60,3 +60,18 @@ def sticker(desc):
         if not cut: return None
         open(path, 'wb').write(cut); print('  prop drawn:', desc, flush=True)
     return cairo.ImageSurface.create_from_png(path)
+
+SCENE_STYLE = ('simple funny flat 2D cartoon illustration in the style of stick figure explainer videos, stick figure people with round white heads, '
+               'clean thick black outlines, bright flat colors, clear simple composition, one clear action, no text, no letters, no numbers, no watermark')
+
+def scene(desc):
+    """a whole little picture of the situation (shown as a card), e.g. 'a stick figure pouring water into a car fuel tank'"""
+    if not desc: return None
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, 'scene_' + hashlib.sha1(desc.lower().strip().encode()).hexdigest()[:16] + '.png')
+    if not os.path.exists(path):
+        raw = _flux(f'{desc}. {SCENE_STYLE}')
+        if not raw: return None
+        from PIL import Image
+        Image.open(io.BytesIO(raw)).convert('RGB').save(path, 'PNG'); print('  scene drawn:', desc, flush=True)
+    return cairo.ImageSurface.create_from_png(path)

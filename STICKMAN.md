@@ -28,13 +28,16 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
 ```
 
 ## Rules
-- **ONLY eating or drinking topics**: "What if you ate / drank / swallowed X?" (1 kg of ketchup, 10 coffees, a whole lemon,
-  50 chili peppers, a bucket of popcorn...). The animation can only show eating, swallowing, the x-ray stomach, feeling sick,
-  the toilet, the doctor and the hospital. Topics like wearing, sleeping, running or touching things CANNOT be shown: never pick them.
-- `main_draw` is the FOOD or DRINK itself, never a person: "a big pile of white fluffy marshmallows", "a big glass bottle of ketchup".
-- **Beat 1 is ALWAYS the title as a question**: "What happens if you eat 1 kg of marshmallows?" / "Čo sa stane, ak zješ kilo marshmallow?"
-  (no other words). It is read faster than the rest; the object slams in huge and rains down, `hook_en`/`hook_sk` (2-4 words, CAPS)
-  is a yellow banner. Beat 2 goes straight into the story (no "let's rewind").
+- **Any interesting topic**: "What if you ate 1 kg of ketchup?", "What if you won the lottery (10,000 €)?",
+  "What if you put water in a car's fuel tank?", "What if you never slept?"...
+- **Eating / drinking topics**: use the built-in animations (eat, gulp, xray, sick, toilet, doctor, hospital...).
+- **Every other topic** (and any beat that needs a concrete situation): give the beat a `"scene"` = an English description of ONE
+  simple picture showing exactly what happens, with a stick figure if a person is needed:
+  "a stick figure pouring a bottle of water into a car fuel tank", "a stick figure holding a giant lottery check, money flying",
+  "a broken car engine with white smoke at the side of a road". The picture is drawn by AI as a big card; the stickman reacts
+  below it. Add `"mood"`: happy, shock, wow, sad, angry, think, sick, point or talk.
+  Max 6 beats with a scene per video (each picture costs part of the free daily picture quota). The other beats use the animations.
+- `main_draw` is ONE object (never a person): the food, the lottery ticket, the fuel pump... It slams in at the start and is on the thumbnail.
 - `title_en` / `title_sk` = the same question as beat 1, short (max 7 words + 1 emoji). The WHOLE title is printed big on the
   thumbnail (number and object in yellow), so keep it short and punchy, e.g. "What If You Ate 1 KG of Marshmallows? 😳".
 - `main_draw` (REQUIRED): plain English description of the main object. It is drawn as a real cartoon picture and shown in the
