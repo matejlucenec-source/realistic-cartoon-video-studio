@@ -1,0 +1,28 @@
+{
+  "mode": "story",
+  "lang": "en",
+  "format": "short",
+  "characters": {
+    "Mauro": "39-year-old Italian male endurance runner in 1994, lean athletic build, short dark hair, tanned narrow face, lightweight pale running shirt, dark running shorts, worn running shoes, small race backpack"
+  },
+  "style": "semi-realistic 2D graphic novel illustration, clean ink outlines, soft cel shading, muted natural colors, cinematic lighting, detailed historically grounded Sahara desert in 1994, expressive faces, no text, no letters, no watermark",
+  "mood": "day",
+  "hook_auto": true,
+  "hook_title": "AUTO: selected from the strongest sentence in script.json",
+  "thumb_text": "LOST IN SAHARA",
+  "thumb_prompt": "A dramatic cinematic close-up of Mauro, a 39-year-old Italian endurance runner in a pale 1994 running shirt, face dusty and exhausted, endless golden Sahara dunes and a towering wall of windblown sand behind him, intense sunlight, historically grounded, high contrast, vertical poster composition, clear negative space in upper third for headline, no text, no letters, no watermark",
+  "publish": {
+    "youtube_title": "Mauro Prosperi: Lost in the Sahara for Nine Days",
+    "youtube_description": "A sandstorm swept Italian runner Mauro Prosperi away from the 1994 Marathon des Sables route. Alone in the Sahara, he kept moving until he found help.\n\n#shorts #history #sahara #survival #mauroprosperi",
+    "youtube_tags": [
+      "Mauro Prosperi",
+      "Sahara survival",
+      "Marathon des Sables",
+      "1994 desert survival",
+      "true survival story",
+      "untold history",
+      "history shorts"
+    ],
+    "instagram_caption": "A sandstorm erased Mauro Prosperi's route during a desert race, leaving him alone in the Sahara. Could you keep going when every landmark disappeared?\n\n#history #sahara #mauroprosperi #truestory #survival"
+  }
+}
