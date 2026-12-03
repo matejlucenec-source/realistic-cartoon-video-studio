@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ["stickman/requests/**.json"]   # ChatGPT adds stickman/requests/<name>.json -> one Short
   schedule:
-    - cron: "17 4 * * *"                    # 1x daily, AI picks the topic itself
+    - cron: "17 8 * * *"                    # 9:17 Bratislava (winter): fallback, AI picks the topic itself only if ChatGPT sent no request since yesterday
   workflow_dispatch:
     inputs:
       topic:
@@ -15,7 +15,21 @@ permissions:
   contents: write
 concurrency: make-stickman
 jobs:
+  check:   # the daily cron is only a fallback: skip it when ChatGPT (DAILY_CHATGPT.md, 5:12) already added a request in the last 20 h
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: c
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$(git log --since='20 hours ago' --diff-filter=A --format=%h -- stickman/requests)" ]; then
+            echo "ChatGPT already sent today's request: skip the fallback"; echo run=0 >> $GITHUB_OUTPUT
+          else echo run=1 >> $GITHUB_OUTPUT; fi
   make:
+    needs: check
+    if: needs.check.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
