@@ -1,0 +1,113 @@
+{
+  "topic": "What if your backpack weighed 100 kg?",
+  "main_draw": "an enormous overloaded hiking backpack",
+  "slug": "backpack_100kg",
+  "title_en": "What If Your Bag Weighed 100 KG? 🎒",
+  "title_sk": "Čo ak tvoj batoh váži 100 kg? 🎒",
+  "hook_en": "A 100 KG BACKPACK",
+  "hook_sk": "100-KILOVÝ BATOH",
+  "thumb_en": "Too heavy to move",
+  "thumb_sk": "Ani sa nepohneš",
+  "desc_en": "You think carrying a heavy backpack is easy? Wait until every step feels like a workout.",
+  "desc_sk": "Myslíš si, že ťažký batoh zvládneš ľavou zadnou? Počkaj, kým bude každý krok makačka.",
+  "hashtags_en": "#whatif #stickman #shorts #funny #backpack #animation",
+  "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #batoh #animacia",
+  "beats": [
+    {
+      "en": "What if your backpack weighed 100 kg?",
+      "sk": "Čo ak by tvoj batoh vážil 100 kg?",
+      "action": "intro",
+      "prop": "🎒"
+    },
+    {
+      "en": "You lift it once, and your knees immediately complain.",
+      "sk": "Zdvihneš ho a kolená sa okamžite ozvú.",
+      "action": "shock",
+      "prop": "😳",
+      "scene": "a stick figure struggling to lift an enormous overloaded hiking backpack",
+      "mood": "shock"
+    },
+    {
+      "en": "Your shoulders feel like they are carrying a refrigerator.",
+      "sk": "Máš pocit, akoby si na pleciach niesol chladničku.",
+      "action": "hot",
+      "prop": "🥵"
+    },
+    {
+      "en": "You take one step, then wobble like a baby giraffe.",
+      "sk": "Urobíš krok a tackáš sa ako čerstvo narodená žirafa.",
+      "action": "run",
+      "prop": "🦒",
+      "scene": "a stick figure wobbling forward under a huge hiking backpack",
+      "mood": "wow"
+    },
+    {
+      "en": "Stairs become your greatest enemy.",
+      "sk": "Schody sa zmenia na tvojho najväčšieho nepriateľa.",
+      "action": "shock",
+      "prop": "🪜"
+    },
+    {
+      "en": "Your walking speed drops to an embarrassing shuffle.",
+      "sk": "Tvoje tempo sa zmení na trápne pomalé cupitanie.",
+      "action": "think",
+      "prop": "🐢",
+      "scene": "a stick figure taking tiny slow steps beside a staircase with a huge backpack",
+      "mood": "sad"
+    },
+    {
+      "en": "You sit down, but getting up becomes a whole mission.",
+      "sk": "Sadneš si, no postaviť sa je zrazu celá výprava.",
+      "action": "faint",
+      "prop": "😵"
+    },
+    {
+      "en": "Your friends reach the hilltop while you are still below.",
+      "sk": "Kamaráti sú už na kopci, zatiaľ čo ty si stále dole.",
+      "action": "shock",
+      "prop": "⛰️",
+      "scene": "a stick figure far below a hilltop where two tiny friends wait",
+      "mood": "sad"
+    },
+    {
+      "en": "Even turning around feels like parking a truck.",
+      "sk": "Aj otočiť sa je ako parkovať kamión.",
+      "action": "think",
+      "prop": "🚚"
+    },
+    {
+      "en": "Your legs beg for a break after every few steps.",
+      "sk": "Po pár krokoch ťa nohy prosia o prestávku.",
+      "action": "sick",
+      "prop": "🦵",
+      "scene": "a stick figure leaning on a walking stick beside an enormous backpack",
+      "mood": "sick"
+    },
+    {
+      "en": "You finally drop the bag, and the ground seems to bounce.",
+      "sk": "Konečne zhodíš batoh a zem sa akoby rozhojdá.",
+      "action": "explode",
+      "prop": "💥"
+    },
+    {
+      "en": "A normal backpack suddenly feels like carrying a feather.",
+      "sk": "Obyčajný batoh ti zrazu pripadá ľahký ako pierko.",
+      "action": "happy",
+      "prop": "🪶",
+      "scene": "a tiny ordinary backpack beside a stick figure celebrating",
+      "mood": "happy"
+    },
+    {
+      "en": "Don't try this with an overloaded bag; protect your back.",
+      "sk": "Neskúšaj nosiť preťažený batoh; chráň si chrbát.",
+      "action": "warning",
+      "prop": "⚠️"
+    },
+    {
+      "en": "Follow for more crazy what ifs!",
+      "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+      "action": "outro",
+      "prop": "👍"
+    }
+  ]
+}
