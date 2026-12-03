@@ -1,0 +1,112 @@
+{
+ "topic": "What if you never slept?",
+ "main_draw": "a big round ticking alarm clock with two bells",
+ "slug": "never_slept",
+ "title_en": "What If You Never Slept? 😵",
+ "title_sk": "Čo ak by si nikdy nespal? 😵",
+ "hook_en": "NO SLEEP. 11 DAYS.",
+ "hook_sk": "BEZ SPÁNKU. 11 DNÍ.",
+ "thumb_en": "11 Days Awake",
+ "thumb_sk": "11 dní bez spánku",
+ "desc_en": "A 17-year-old stayed awake for 264 hours for a science fair. Here's what happened to him. Don't try this at home.",
+ "desc_sk": "Sedemnásťročný chalan nespal 264 hodín kvôli školskej súťaži. Toto sa mu stalo. Neskúšaj to doma.",
+ "hashtags_en": "#whatif #stickman #sleep #science #shorts #animation",
+ "hashtags_sk": "#cobybolo #panacik #spanok #veda #shorts #animacia",
+ "sources": [
+  "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+  "https://pubmed.ncbi.nlm.nih.gov/10984335/"
+ ],
+ "beats": [
+  {
+   "en": "What happens if you just stop sleeping?",
+   "sk": "Čo sa stane, ak jednoducho prestaneš spať?",
+   "action": "intro",
+   "prop": "⏰"
+  },
+  {
+   "en": "In 1963, a seventeen-year-old actually tried it, for a science fair.",
+   "sk": "V roku 1963 to sedemnásťročný chalan naozaj skúsil. Kvôli školskej súťaži.",
+   "action": "think",
+   "prop": "🧪",
+   "scene": "a teenage stick figure at a 1960s school science fair table next to a big clock, eyes wide open",
+   "mood": "happy"
+  },
+  {
+   "en": "His name was Randy Gardner, and his friends watched him day and night.",
+   "sk": "Volal sa Randy Gardner a kamaráti ho strážili vo dne v noci.",
+   "action": "happy",
+   "prop": "👀",
+   "scene": "two stick figure friends with notebooks watching a third stick figure who yawns",
+   "mood": "point"
+  },
+  {
+   "en": "Hour seventeen: on some tests, people do as badly as someone who's been drinking.",
+   "sk": "Sedemnásta hodina: v niektorých testoch dopadnú ľudia ako po alkohole.",
+   "action": "clock",
+   "prop": "🍺"
+  },
+  {
+   "en": "Day three: Randy felt sick and started forgetting things.",
+   "sk": "Tretí deň: Randymu bolo zle a začal zabúdať.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "Your brain fights back with microsleeps: secret naps just a few seconds long.",
+   "sk": "Mozog sa bráni mikrospánkom: tajnými zdriemnutiami na pár sekúnd.",
+   "action": "faint",
+   "prop": "💤"
+  },
+  {
+   "en": "A famous sleep scientist played pinball with him to keep him awake.",
+   "sk": "Slávny vedec, ktorý skúma spánok, s ním hral pinball, aby nezaspal.",
+   "action": "happy",
+   "prop": "🕹️",
+   "scene": "two stick figures playing a pinball machine at night, one with a lab coat",
+   "mood": "wow"
+  },
+  {
+   "en": "Plot twist: the sleepless teenager kept winning.",
+   "sk": "Zvrat: nevyspatý tínedžer stále vyhrával.",
+   "action": "shock",
+   "prop": "🏆"
+  },
+  {
+   "en": "But he got crankier every day. By day eleven he called himself a brat.",
+   "sk": "Ale bol čoraz mrzutejší. Jedenásty deň sa sám nazval protivným fakanom.",
+   "action": "hot",
+   "prop": "😤"
+  },
+  {
+   "en": "Two hundred sixty-four hours. Eleven days. A world record.",
+   "sk": "Dvestošesťdesiatštyri hodín. Jedenásť dní. Svetový rekord.",
+   "action": "stat",
+   "prop": "⏰",
+   "count": 11
+  },
+  {
+   "en": "Then he slept fourteen hours straight and woke up groggy, but fine.",
+   "sk": "Potom spal štrnásť hodín v kuse a zobudil sa rozospatý, ale v poriadku.",
+   "action": "happy",
+   "prop": "😴"
+  },
+  {
+   "en": "Guinness later stopped tracking these records, calling them harmful.",
+   "sk": "Guinness neskôr takéto rekordy prestal evidovať, lebo sú škodlivé.",
+   "action": "warning",
+   "prop": "🚫"
+  },
+  {
+   "en": "So don't try this! Sleep is not optional.",
+   "sk": "Tak to neskúšaj! Spánok nie je dobrovoľný.",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what-ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

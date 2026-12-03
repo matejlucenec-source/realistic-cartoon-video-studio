@@ -29,6 +29,12 @@ def done_topics():
 
 SYSTEM = """You write scripts for a viral animated stickman YouTube Shorts channel "What If?" (like the big stickman 'What happens if...' channels).
 Style: fast, funny, dramatic, second person ("you"). The stickman does the crazy thing and we watch the consequences step by step, with an x-ray of his belly.
+What makes it worth watching (the owner rejected a boring "30 days of pizza" script that was a vague nutrition lecture):
+- The viewer must say "wait, WHAT?" at least 3 times. Every beat adds ONE new concrete thing: a consequence, a fact, an escalation or a joke.
+- Escalating timeline with concrete markers (second 10, minute 5, hour 17, day 3, day 30...), each step worse or weirder than the last.
+- One surprising twist near the end (an unexpected outcome or real-world detail), then the "don't try this" beat and the outro.
+- BANNED filler: "may", "might", "depending on", "balanced diet", "your body needs variety", advice lectures, repeating the question,
+  beats that only describe a feeling without new information.
 Rules:
 - Only well-known, generally accepted facts. NO invented numbers, studies or quotes. If unsure, stay general ("your stomach can't digest it").
 - Never give instructions how to do something dangerous. Include one clear "don't try this" beat near the end.
@@ -68,7 +74,8 @@ def main():
     done = done_topics()
     if not topic:
         ask = ('Invent ONE new, extremely clickable, absurd but safe-to-watch topic for the channel, in the style of "What if you ate aluminium foil?", '
-               '"What if you ate 1 kg of ketchup?", "What if you drank 10 coffees?", "What if you never slept?". '
+               '"What if you swallowed chewing gum?", "What if you drank 10 coffees?", "What if you never slept?", "What if you sneezed with your eyes open?". '
+               'It must have a SURPRISING, dramatic, well-known answer with clear stages (not just "it is unhealthy, eat a balanced diet"). '
                'It must NOT be any of these already made topics: ' + ('; '.join(done[-200:]) or 'none') + '. Return ONLY JSON {"topic": "..."}')
         topic = parse_json(llm([{'role': 'user', 'content': ask}], 200))['topic']
     print('topic:', topic, flush=True)
@@ -83,6 +90,23 @@ def main():
                 b['count'] = int(b.get('count') or 0)
             beats[0]['action'] = 'intro'; beats[-1]['action'] = 'outro'
             s['beats'] = beats; s['topic'] = topic
+            try:   # second pass: a strict editor rewrites boring or vague beats (keeps facts general, same JSON shape)
+                crit = ('You are a strict editor of viral "What if?" Shorts. Rewrite the script below so it is NOT boring: every beat must add one '
+                        'concrete new consequence, escalation, surprising well-known fact or joke; use an escalating timeline; add one twist near the end; '
+                        'remove filler ("may", "might", "depending", "balanced diet", "variety", advice lectures). Do NOT invent numbers, studies or quotes; '
+                        'keep only well-known facts. Keep the same JSON keys, 12-15 beats, max 14 words per EN beat, natural Slovak, beat 1 = the title '
+                        'question, last beat = outro, one "don\'t try this" beat before it. Return ONLY the JSON.\n\n' + json.dumps(s, ensure_ascii=False))
+                s2 = parse_json(llm([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': crit}], 3000))
+                b2 = [b for b in s2.get('beats', []) if b.get('en') and b.get('sk')]
+                if 10 <= len(b2) <= 18:
+                    for b in b2:
+                        if b.get('action') not in ACTIONS: b['action'] = 'think'
+                        b['prop'] = (b.get('prop') or '❓').strip()[:4]; b['count'] = int(b.get('count') or 0)
+                    b2[0]['action'] = 'intro'; b2[-1]['action'] = 'outro'
+                    s = {**s, **{k: v for k, v in s2.items() if k in s and k not in ('topic', 'slug')}}; s['beats'] = b2
+                    print('editor pass: rewritten', flush=True)
+            except Exception as e:
+                print('editor pass skipped:', e, flush=True)
             s['slug'] = re.sub(r'[^a-z0-9_]+', '_', (s.get('slug') or topic).lower()).strip('_')[:40] or 'what_if'
             json.dump(s, open(out, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
             print('script ->', out, len(beats), 'beats'); return

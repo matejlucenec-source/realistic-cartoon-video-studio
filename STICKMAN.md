@@ -3,7 +3,35 @@
 > **Never delete or change anything.** Only ADD one new file: `stickman/requests/<name>.json` (lowercase, digits, underscores).
 > One "create or update file contents" call, straight to `main`. GitHub renders it, makes an English AND a Slovak video and sends both to Telegram.
 
-Before writing: read `stickman/topics_done.txt` and the file names in `stickman/requests/` and never repeat a topic.
+Before writing: read the quality section below, `stickman/topics_done.txt` and the file names in `stickman/requests/` and never repeat a topic.
+
+## ⭐ What makes a Stickman Short worth watching (owner, 2026-12-04: "the pizza video said nothing interesting")
+The pizza script failed because it was a vague nutrition lecture: "may", "depending on the toppings", "your body needs variety",
+"eat vegetables". Nobody shares that. Every Short must make the viewer say "wait, WHAT?" at least three times.
+
+**1. Pick a topic with a surprising answer.** Before writing, list 3 concrete, surprising, verified facts or a real person/event
+the story can follow. If you can't, pick another topic. Good: a real record or experiment (someone actually did it), a hard limit
+of the body or physics, an unexpected twist ending. Bad: anything whose answer is "it's unhealthy, eat a balanced diet".
+
+**2. Structure (12-15 beats, 40-55 s):**
+- Beat 1: the title question, said fast.
+- Beat 2: immediate stakes or a real person who tried it ("One teenager actually did this.").
+- Beats 3-10: an ESCALATING timeline with concrete markers (minute 1 → hour 17 → day 3 → day 11), each step worse or weirder,
+  each beat = one concrete fact, number, consequence or joke. Use `clock`, `stat`, `xray`, scenes.
+- One twist near the end (what nobody expects: the record was banned, it got better instead of worse, the real reason...).
+- Then "Don't try this!" and the outro.
+
+**3. Banned filler:** "may", "might", "depending on", "can be part of a balanced diet", "your body needs variety", advice
+lectures, repeating the question, beats that only say how someone feels without new information.
+
+**4. Facts:** ChatGPT must check every number, record, name and date with web search (2+ reliable sources) and put the links in
+`"sources": ["https://...", "https://..."]`. Use specific numbers ONLY when a source states them exactly; otherwise leave the beat out.
+
+**5. Self-check before saving:** (a) at least 3 beats a friend would repeat out loud, (b) no banned filler, (c) every beat adds
+something new, (d) the twist is real and sourced. If any fails, rewrite.
+
+Good example (shape and tone, do not submit it as-is): `stickman/example_good.json` ("What if you never slept?": a real teenager,
+264 hours, hour 17 = like alcohol in the blood, pinball with a sleep scientist, microsleeps, Guinness stopped the record).
 
 ## Format (valid JSON, check commas and quotes)
 ```json
@@ -49,5 +77,5 @@ Before writing: read `stickman/topics_done.txt` and the file names in `stickman/
   warning, explode, outro. Vary them. `stat` needs `"count"` 3-30 (a pile of that many objects is shown).
 - 12-15 beats, each max 14 words, funny and dramatic, talk to "you". Total 40-55 s.
 - `sk` = natural, grammatically correct Slovak, informal "ty" (not word by word). Same meaning as `en`.
-- Facts: only well-known, general facts. No invented numbers, studies or quotes. Family friendly: no drugs, weapons, suicide, blood.
+- Facts: verified (see "What makes a Stickman Short worth watching"): specific numbers only with sources in `sources`. No invented numbers, studies or quotes. Family friendly: no drugs, weapons, suicide, blood.
   Never explain how to do anything dangerous. Always one "Don't try this!" beat before the outro.

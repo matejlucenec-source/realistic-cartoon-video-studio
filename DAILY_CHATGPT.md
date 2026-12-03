@@ -26,9 +26,13 @@ videos to the owner's Telegram. You never render anything yourself.
 ## 2. Stickman: one "What if?" Short (English + Slovak)
 1. Read `STICKMAN.md` completely: it is the exact format of `stickman/requests/<name>.json`.
 2. Read `stickman/topics_done.txt` and the file names in `stickman/requests/`; never repeat a topic.
-3. Pick a fresh, funny, family-friendly "What if...?" topic that people would actually search or share (vary: food, money, sleep,
-   sport, school, technology, animals, weather...). Never explain how to do anything dangerous; always a "Don't try this!" beat.
-4. Write 12-15 beats in English and natural, correct Slovak (informal "ty"), with `main_draw`, scenes/draws as STICKMAN.md says.
+3. Follow the section "What makes a Stickman Short worth watching" in STICKMAN.md exactly (the owner called the pizza video
+   boring). Pick a fresh, family-friendly "What if...?" topic with a SURPRISING answer: best when a real person actually tried it,
+   a real record or experiment exists, or it hits a hard limit of the body or physics. Before writing, find 3 surprising facts with
+   web search (2+ reliable sources each) and put the links in `"sources"`. Never explain how to do anything dangerous.
+4. Write 12-15 beats in English and natural, correct Slovak (informal "ty"): escalating timeline, one concrete new thing per beat,
+   one real twist, no filler ("may", "balanced diet"...), then "Don't try this!" and the outro. Look at `stickman/example_good.json`
+   for the tone. Run the self-check from STICKMAN.md before saving.
 5. Save it as ONE new file `stickman/requests/<name>.json`.
    (If no request arrives by 9:17, GitHub makes a Stickman Short on its own with an AI-picked topic, so there is always one a day.)
 
