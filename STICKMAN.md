@@ -66,8 +66,13 @@ Good example (shape and tone, do not submit it as-is): `stickman/example_good.js
   below it. Add `"mood"`: happy, shock, wow, sad, angry, think, sick, point or talk.
   Max 6 beats with a scene per video (each picture costs part of the free daily picture quota). The other beats use the animations.
 - `main_draw` is ONE object (never a person): the food, the lottery ticket, the fuel pump... It slams in at the start and is on the thumbnail.
-- `title_en` / `title_sk` = the same question as beat 1, short (max 7 words + 1 emoji). The WHOLE title is printed big on the
-  thumbnail (number and object in yellow), so keep it short and punchy, e.g. "What If You Ate 1 KG of Marshmallows? 😳".
+- `title_en` / `title_sk` = the same question as beat 1, short (max 7 words + 1 emoji), e.g. "What If You Ate 1 KG of Marshmallows? 😳".
+- **Thumbnail** (made automatically, like our best educational Shorts): `thumb_en` / `thumb_sk` = 2-4 SHOCKING words, NOT the title
+  (first half white, second half yellow): "1 KG OF SUGAR?!", "11 DAYS AWAKE", "WATER IN THE TANK?!". Under it the `main_draw`
+  object huge, and the shocked stickman with a red arrow pointing at it. So `main_draw` must be the most striking object of the topic.
+- Optional per beat: `"punch"`: 1-3 words slammed on top of the screen for the biggest moments ("DAY 3", "PLOT TWIST", "BOOM!"),
+  max 4 per video; `"number"`: `{"to": 10000, "suffix": " €"}` = a counter that counts up (use it for the key number of the topic).
+  Never both in one beat.
 - `main_draw` (REQUIRED): plain English description of the main object. It is drawn as a real cartoon picture and shown in the
   belly, in the hand while eating, in thought bubbles, in piles. Without it only emoji appear.
 - `draw` (optional, per beat, max 4 different in the whole video): another concrete object for that beat ("a glass of water",

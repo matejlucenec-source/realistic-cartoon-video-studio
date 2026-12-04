@@ -415,6 +415,12 @@ def draw_tadpole(cr, x, y, R, t, seed=0):
 def float_off(t, x, amt):
     return math.sin(t * 1.7 + x * 9.1) * amt, math.sin(t * 1.3 + x * 5.3) * 0.03
 
+_SK = []
+def _stick_mod():   # stickman drawing code lives in ../stickman/stick.py (loaded only when a video uses it)
+    if not _SK:
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'stickman')); import stick; _SK.append(stick)
+    return _SK[0]
+
 def draw_item(cr, it, t, ctx):
     W, H = ctx['W'], ctx['H']
     t_in, t_out = it['_in'], it['_out']
@@ -540,6 +546,34 @@ def draw_item(cr, it, t, ctx):
             spec['skin'] = '#%02x%02x%02x' % (int(255 * (r0 + (1.0 - r0) * k_ * 0.9)), int(255 * g0 * (1 - 0.55 * k_)), int(255 * b0 * (1 - 0.55 * k_)))
         if it.get('flip'): cr.translate(x, 0); cr.scale(-1, 1); cr.translate(-x, 0)
         draw_mascot(cr, x, y - R * 3.55, R, spec, t, mo, expr, pose, it.get('look', 0.0), seed=sum(map(ord, it.get('who', 'host'))) % 7, pop=ep)
+    elif k == 'stick':   # the stickman (stickman/stick.py): y = feet, h = body height (fraction of H)
+        SK = _stick_mod()
+        hgt = it.get('h', 0.34) * H
+        sents = it.get('talk_sents'); speaking = it.get('talk', True) and (sents is None or ctx['cur_sent'](t) in sents)
+        mo = ctx['mouth'](t) if speaking else 0.0
+        pose, face = it.get('pose', 'idle'), it.get('expr', 'normal')
+        if isinstance(pose, list):
+            past = [(tt, p) for (tt, p) in it['_poses'] if tt <= t]; pose = past[-1][1] if past else it['_poses'][0][1]
+        if isinstance(face, list):
+            past = [(tt, e) for (tt, e) in it['_exprs'] if tt <= t]; face = past[-1][1] if past else it['_exprs'][0][1]
+        if pose == 'talk' and not speaking: pose = 'idle'
+        xr = it.get('xray')
+        if xr:
+            xr = dict(xr); p_ = xr.get('prop', '')
+            if p_.endswith('.png'):
+                if p_ not in SK.STICKERS: SK.STICKERS[p_] = cairo.ImageSurface.create_from_png(p_)
+            if xr.get('swell_to'): xr['swell'] = 1 + (xr['swell_to'] - 1) * smooth((t - t_in) / 2.5)
+        for st_ in it.get('set', []):   # props of the room drawn by stick.py
+            if st_ == 'toilet': SK.toilet(cr, x + hgt * 0.75, y, hgt * 1.05)
+            elif st_ == 'toilet_under': SK.toilet(cr, x, y, hgt * 1.25)
+            elif st_ == 'bed': SK.bed(cr, x, y, hgt * 1.7)
+            elif st_ == 'monitor': SK.heart_monitor(cr, x + hgt * 0.55, y - hgt * 1.25, hgt * 0.6, hgt * 0.36, t, fast=True)
+            elif st_ == 'clock': SK.clock(cr, x, y - hgt * 1.55, hgt * 0.3, t * 3)
+        if it.get('fall') is not None:   # faints: rotates around the feet
+            a = -math.pi / 2 * smooth((t - t_in - it['fall']) / 0.6); cr.translate(x, y); cr.rotate(a); cr.translate(-x, -y)
+        if it.get('lie'): cr.translate(x, y); cr.rotate(-math.pi / 2); cr.translate(-x, -y)
+        tint = tuple(it.get('tint', (1, 1, 1, 1)))
+        SK.draw_stickman(cr, x, y, hgt, SK.animate_pose(pose, t), face, t, mo, tint, xr, it.get('flip', False), tuple(it.get('extras', ())))
     elif k == 'car':   # white hatchback, side view, nose to the left; door: 0 closed .. 1 open
         L = s; lw2 = L * 0.012; col = it.get('color', '#f4f4f2'); door = it.get('_door', it.get('door', 0))
         if it.get('_kf'):
@@ -818,7 +852,7 @@ def main():
             if it['type'] == 'confetti': events.append((it['_in'], 'cash_burst' if False else 'paper_burst'))
             if it['type'] == 'punch': punches.append(it['_in']); events.append((it['_in'], 'thud'))
             elif it['type'] == 'counter': events.append((it['_in'] + it.get('dur', 1.2), 'ding'))
-            elif it['type'] not in ('mascot', 'list', 'critter', 'newsmic', 'car', 'block', 'shape', 'steamburst', 'halo', 'policecap', 'tumbleweed', 'bottle') and it.get('sfx', True) and it['_in'] > sc['_t'] + 0.05: events.append((it['_in'], 'pop'))
+            elif it['type'] not in ('mascot', 'stick', 'list', 'critter', 'newsmic', 'car', 'block', 'shape', 'steamburst', 'halo', 'policecap', 'tumbleweed', 'bottle') and it.get('sfx', True) and it['_in'] > sc['_t'] + 0.05: events.append((it['_in'], 'pop'))
             if it.get('sound'): events.append((it['_in'], it['sound']))
     sent_bounds = sorted(tm.sent_start.items()) or [(0, 0.0)]
     def cur_sent(t):

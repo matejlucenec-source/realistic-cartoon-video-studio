@@ -52,7 +52,7 @@ def main():
             import urllib.request, base64
             key = open(GKEY).read().strip()
             body = json.dumps({'input': {'text': spoken}, 'voice': {'languageCode': v[:5], 'name': v},
-                               'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000, 'speakingRate': float(arg('--grate', '1.05'))}}).encode()
+                               'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000, 'speakingRate': float((s.get('rate') if isinstance(s, dict) else None) or arg('--grate', '1.05'))}}).encode()
             req = urllib.request.Request(f'https://texttospeech.googleapis.com/v1/text:synthesize?key={key}', data=body, headers={'Content-Type': 'application/json'})
             open(part, 'wb').write(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=120))['audioContent']))
             studio_ok = False

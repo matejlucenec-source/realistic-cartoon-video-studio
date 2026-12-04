@@ -75,3 +75,12 @@ def scene(desc):
         from PIL import Image
         Image.open(io.BytesIO(raw)).convert('RGB').save(path, 'PNG'); print('  scene drawn:', desc, flush=True)
     return cairo.ImageSurface.create_from_png(path)
+
+def sticker_path(desc):
+    """like sticker(), but returns the PNG path (for the kreslene renderer) or None"""
+    if not desc or sticker(desc) is None: return None
+    return os.path.join(CACHE, hashlib.sha1(desc.lower().strip().encode()).hexdigest()[:16] + '.png')
+
+def scene_path(desc):
+    if not desc or scene(desc) is None: return None
+    return os.path.join(CACHE, 'scene_' + hashlib.sha1(desc.lower().strip().encode()).hexdigest()[:16] + '.png')

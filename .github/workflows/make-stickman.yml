@@ -33,7 +33,7 @@ jobs:
     needs: check
     if: needs.check.outputs.run == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70
     env:
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -48,8 +48,10 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
-          pip install -q pycairo cairosvg numpy scipy pillow edge-tts
-          mkdir -p ~/.local/share/fonts && cp stickman/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          pip install -q pycairo cairosvg "numpy>=2.0.2" scipy pillow soundfile edge-tts
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
+          mkdir -p ~/.local/share/fonts && cp stickman/fonts/*.ttf kreslene/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key
       - name: Twemoji cache
         uses: actions/cache@v4
         with: { path: kreslene/assets/twemoji, key: twemoji-v1 }
@@ -90,7 +92,7 @@ jobs:
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")
           echo "SLUG=$SLUG" >> $GITHUB_ENV
-          set +e; python3 stickman/make_short.py script.json out; code=$?; set -e
+          set +e; python3 stickman/director.py script.json out; code=$?; set -e
           if [ $code -eq 3 ]; then   # pictures missing (free Cloudflare quota used up): no garbage video, postpone to the next morning
             echo "POSTPONED=1" >> $GITHUB_ENV
             mkdir -p stickman/pending; cp script.json stickman/pending/${SLUG}.json
