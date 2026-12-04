@@ -61,9 +61,11 @@ def main():
     if '--fill' in sys.argv:   # a ready script (e.g. written by ChatGPT): just clean it up, no AI call
         s = json.load(open(sys.argv[sys.argv.index('--fill') + 1], encoding='utf8'))
         beats = [b for b in s['beats'] if b.get('en')]
+        ALIAS = {'wow': 'shock', 'sad': 'sick', 'angry': 'hot', 'surprise': 'shock', 'scared': 'shock', 'tired': 'faint', 'sleep': 'faint',
+                 'money': 'stat', 'count': 'stat', 'talk': 'think', 'point': 'think', 'cheer': 'happy', 'danger': 'warning'}
         for b in beats:
             b.setdefault('sk', b['en'])
-            if b.get('action') not in ACTIONS: b['action'] = 'think'
+            if b.get('action') not in ACTIONS: b['action'] = ALIAS.get(b.get('action'), 'think')
             b['prop'] = (b.get('prop') or '❓').strip()[:4]; b['count'] = int(b.get('count') or 0)
         beats[0]['action'] = 'intro'; beats[-1]['action'] = 'outro'; s['beats'] = beats
         s.setdefault('topic', s.get('title_en', 'What if?'))

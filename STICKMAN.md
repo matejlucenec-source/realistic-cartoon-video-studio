@@ -73,9 +73,14 @@ Good example (shape and tone, do not submit it as-is): `stickman/example_good.js
 - `draw` (optional, per beat, max 4 different in the whole video): another concrete object for that beat ("a glass of water",
   "a red hot chili pepper", "a toothbrush"). One object, no people, no text.
 - `prop`: one emoji, only a fallback when no picture can be drawn.
-- `action` ONLY from: intro, think, eat, gulp, xray, sick, hot, shock, run, toilet, doctor, hospital, faint, clock, stat, happy,
+- `action` ONLY from (never "wow", "sad" or a mood name; moods go into `mood` of a scene beat): intro, think, eat, gulp, xray, sick, hot, shock, run, toilet, doctor, hospital, faint, clock, stat, happy,
   warning, explode, outro. Vary them. `stat` needs `"count"` 3-30 (a pile of that many objects is shown).
 - 12-15 beats, each max 14 words, funny and dramatic, talk to "you". Total 40-55 s.
 - `sk` = natural, grammatically correct Slovak, informal "ty" (not word by word). Same meaning as `en`.
 - Facts: verified (see "What makes a Stickman Short worth watching"): specific numbers only with sources in `sources`. No invented numbers, studies or quotes. Family friendly: no drugs, weapons, suicide, blood.
   Never explain how to do anything dangerous. Always one "Don't try this!" beat before the outro.
+
+## Pictures are required (owner, 2026-12-04)
+A Short without its AI pictures (a stickman surrounded by question marks) is never sent. If the free daily Cloudflare picture quota
+(10,000 neurons, resets 01:00 Bratislava) is used up, the run stops, the script waits in `stickman/pending/`, the owner gets a
+Telegram note, and the next morning's 9:17 run renders it with pictures. Keep scenes + draws to max 8 per video.

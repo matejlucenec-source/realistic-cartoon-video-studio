@@ -24,7 +24,9 @@ jobs:
         with: { fetch-depth: 0 }
       - id: c
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$(git log --since='20 hours ago' --diff-filter=A --format=%h -- stickman/requests)" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && ls stickman/pending/*.json >/dev/null 2>&1; then
+            echo "a postponed Short is waiting: render it"; echo run=1 >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ -n "$(git log --since='20 hours ago' --diff-filter=A --format=%h -- stickman/requests)" ]; then
             echo "ChatGPT already sent today's request: skip the fallback"; echo run=0 >> $GITHUB_OUTPUT
           else echo run=1 >> $GITHUB_OUTPUT; fi
   make:
@@ -69,7 +71,11 @@ jobs:
             B="${{ github.event.before }}"; git cat-file -e "$B" 2>/dev/null || B=HEAD~1
             REQ=$(git diff --name-only --diff-filter=AM "$B" HEAD -- stickman/requests | grep -E '\.json$' | tail -1 || true)
           fi
-          if [ -n "$REQ" ]; then
+          PEND=$(ls stickman/pending/*.json 2>/dev/null | head -1 || true)
+          if [ -z "$REQ" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "$PEND" ]; then
+            echo "postponed Short: $PEND"; echo "PEND=$PEND" >> $GITHUB_ENV
+            python3 stickman/writer.py script.json --fill "$PEND"
+          elif [ -n "$REQ" ]; then
             echo "request: $REQ"
             if python3 -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d.get('beats') else 1)" "$REQ"; then
               python3 stickman/writer.py script.json --fill "$REQ"
@@ -84,20 +90,32 @@ jobs:
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")
           echo "SLUG=$SLUG" >> $GITHUB_ENV
-          python3 stickman/make_short.py script.json out
+          set +e; python3 stickman/make_short.py script.json out; code=$?; set -e
+          if [ $code -eq 3 ]; then   # pictures missing (free Cloudflare quota used up): no garbage video, postpone to the next morning
+            echo "POSTPONED=1" >> $GITHUB_ENV
+            mkdir -p stickman/pending; cp script.json stickman/pending/${SLUG}.json
+            git config user.name "stickman-bot" && git config user.email "bot@users.noreply.github.com"
+            git add stickman/pending && git commit -qm "stickman postponed (no pictures): ${SLUG}" && (git push -q || (git pull -q --rebase && git push -q))
+            if [ -n "$TG_TOKEN" ]; then curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode chat_id="$TG_CHAT" --data-urlencode text="⏸ Stickman „${SLUG}“ som odložil: obrázky sa nevygenerovali (denný bezplatný limit Cloudflare je vyčerpaný). Video bez obrázkov neposielam. Vyrobí sa samo zajtra ráno o 9:17." >/dev/null; fi
+            exit 0
+          fi
+          [ $code -eq 0 ] || exit $code
           cp script.json out/${SLUG}_script.json
       - name: Upload artifact
+        if: env.POSTPONED != '1'
         uses: actions/upload-artifact@v4
         with:
           name: stickman-${{ env.SLUG }}
           path: out/*.*
           retention-days: 14
       - name: Send to Telegram
-        if: env.TG_TOKEN != ''
+        if: env.TG_TOKEN != '' && env.POSTPONED != '1'
         continue-on-error: true
         run: python3 stickman/telegram.py script.json out
       - name: Remember topic
+        if: env.POSTPONED != '1'
         run: |
+          [ -n "$PEND" ] && git rm -q "$PEND" || true
           python3 -c "import json;print(json.load(open('script.json'))['topic'])" >> stickman/topics_done.txt
           git config user.name "stickman-bot" && git config user.email "bot@users.noreply.github.com"
           git add stickman/topics_done.txt && git commit -qm "stickman topic done: ${{ env.SLUG }}" && (git push -q || (git pull -q --rebase && git push -q))

@@ -182,7 +182,7 @@ def cold_open(cr, b, t, u, speaking, prop):
     K.draw_stickman(cr, W * 0.5, FY + 40, H * 0.36, K.animate_pose('shock', t), 'wide', t, mouth)
 
 def draw_beat(cr, b, t, u, dur, speaking, idx):
-    act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or '❓'
+    act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or beats[0].get('prop') or '🤔'
     gx, gy, S = W * 0.5, FY, H * 0.42
     mouth = (0.5 + 0.5 * math.sin(t * 22)) * 0.8 if speaking else 0.0
     t0 = b['_t0']; zoom, cx, cy, shake = 1.0, W / 2, H / 2, 0.0
@@ -336,12 +336,18 @@ def main():
     FOOD = {'intro', 'think', 'eat', 'gulp', 'xray', 'stat', 'outro', 'shock', 'warning'}
     for i, b in enumerate(beats):
         k_ = key_for(b.get('draw'))
-        b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or '❓'
+        b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or beats[0].get('prop') or '🤔'
+    asked = 0
     for i, b in enumerate(beats):
         if i > 0 and b.get('scene') and len(keys) + len(SCENES) < 8:
-            sf = props.scene(b['scene'])
+            asked += 1; sf = props.scene(b['scene'])
             if sf is not None: SCENES[i] = sf
     print('props:', {d: k for d, k in keys.items()}, 'scenes:', sorted(SCENES), flush=True)
+    # picture gate (owner, 2026-12-04: a Short with a stickman and only question marks is unwatchable): without the main picture or
+    # with fewer than half of the scene pictures (e.g. the free Cloudflare quota is used up), do NOT render; the workflow postpones it
+    got_pics = sum(1 for v in keys.values() if v) + len(SCENES)
+    if (script.get('main_draw') and not main_key) or (asked and len(SCENES) < (asked + 1) // 2) or got_pics == 0:
+        print(f'PICTURES MISSING: main={bool(main_key)} scenes {len(SCENES)}/{asked} -> postpone', flush=True); sys.exit(3)
     starts, beat_len = [], []; t = 0.1
     for i in range(len(beats)):
         L = max(durs['en'][i], durs['sk'][i]) + 0.3; starts.append(t); beat_len.append(L); beats[i]['_t0'] = t; t += L
