@@ -1,0 +1,37 @@
+{
+  "topic": "What if the ocean suddenly disappeared?",
+  "main_draw": "a miniature blue planet with the oceans peeled away, exposing the seafloor",
+  "slug": "ocean_disappeared",
+  "title_en": "What If the Ocean Disappeared? 🌊",
+  "title_sk": "Čo ak zmizne oceán? 🌊",
+  "hook_en": "THE OCEAN JUST VANISHED!",
+  "hook_sk": "OCEÁN PRÁVE ZMIZOL!",
+  "thumb_en": "No More Ocean",
+  "thumb_sk": "Bez oceánu",
+  "desc_en": "Imagine every ocean suddenly vanishing. The exposed seafloor would reveal a hidden world — and Earth would lose the biggest store of its water.",
+  "desc_sk": "Predstav si, že všetky oceány zrazu zmiznú. Odhalené morské dno ukáže skrytý svet — a Zem príde o najväčšiu zásobáreň vody.",
+  "hashtags_en": "#whatif #ocean #earth #science #stickman #shorts #animation",
+  "hashtags_sk": "#cobybolo #ocean #zem #veda #panacik #shorts #animacia",
+  "sources": [
+    "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+    "https://oceanservice.noaa.gov/facts/wherewater.html",
+    "https://oceanservice.noaa.gov/facts/pressure.html",
+    "https://public.wmo.int/themes/ocean"
+  ],
+  "beats": [
+    {"en": "What if the entire ocean suddenly disappeared?", "sk": "Čo ak by celý oceán zrazu zmizol?", "action": "intro", "prop": "🌊"},
+    {"en": "Seventy-one percent of Earth's surface would be exposed.", "sk": "Odhalilo by sa 71 percent zemského povrchu.", "action": "shock", "scene": "Earth viewed from space with all ocean water gone and huge exposed seabeds", "mood": "shock"},
+    {"en": "You'd see underwater mountains, valleys, and enormous canyons.", "sk": "Uvidel by si podmorské hory, údolia a obrovské kaňony.", "action": "wow", "scene": "vast exposed ocean floor with underwater mountain ranges and deep canyons", "mood": "wow"},
+    {"en": "The ocean floor averages 3,682 metres below the surface.", "sk": "Morské dno leží priemerne 3 682 metrov pod hladinou.", "action": "stat", "count": 4},
+    {"en": "The Mariana Trench drops almost 11 kilometres down.", "sk": "Mariánska priekopa klesá takmer 11 kilometrov hlboko.", "action": "shock", "scene": "the exposed Mariana Trench as an immense dark chasm beside a tiny stick figure", "mood": "shock"},
+    {"en": "And all those deep-sea creatures lose their watery home instantly.", "sk": "A všetky hlbokomorské tvory okamžite prídu o svoj vodný domov.", "action": "sad", "prop": "🐙"},
+    {"en": "No more whales, coral reefs, or schools of fish swimming there.", "sk": "Žiadne veľryby, koralové útesy ani húfy rýb plávajúce v oceáne.", "action": "sad", "scene": "empty exposed coral reef and stranded marine life on dry seabed", "mood": "sad"},
+    {"en": "Here's the wild part: oceans hold about 97 percent of Earth's water.", "sk": "A teraz šok: oceány obsahujú asi 97 percent všetkej vody na Zemi.", "action": "stat", "count": 7},
+    {"en": "The planet's biggest water storehouse would be gone.", "sk": "Najväčšia zásobáreň vody na planéte by bola preč.", "action": "shock", "prop": "💧"},
+    {"en": "The water cycle would be thrown into chaos.", "sk": "Kolobeh vody by sa úplne narušil.", "action": "explode", "scene": "sun over dry ocean basin with empty clouds and a cracked landscape", "mood": "shock"},
+    {"en": "Ocean currents that help shape climate would vanish too.", "sk": "Zmizli by aj morské prúdy, ktoré ovplyvňujú klímu.", "action": "think", "prop": "🌡️"},
+    {"en": "And the exposed seabed? Much of it is still barely mapped.", "sk": "A odhalené morské dno? Veľká časť je stále len slabo zmapovaná.", "action": "wow", "prop": "🗺️"},
+    {"en": "This isn't a beach holiday. It's a planetary catastrophe.", "sk": "Toto nie je dovolenka na pláži. Je to katastrofa pre planétu.", "action": "warning", "prop": "⚠️"},
+    {"en": "Don't try this. Follow for more wild what-ifs!", "sk": "Neskúšaj to. Sleduj ma pre ďalšie šialené čo-keby!", "action": "outro", "prop": "👍"}
+  ]
+}
