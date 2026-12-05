@@ -1,0 +1,135 @@
+{
+  "topic": "What if you fell through Earth?",
+  "main_draw": "a cutaway planet Earth with a perfectly straight tunnel through its centre and a tiny falling stick figure",
+  "slug": "earth_tunnel_fall",
+  "title_en": "What If You Fell Through Earth? 🌍",
+  "title_sk": "Čo ak prepadneš cez Zem? 🌍",
+  "hook_en": "38 MINUTES THROUGH EARTH",
+  "hook_sk": "38 MINÚT CEZ ZEM",
+  "thumb_en": "FALL THROUGH EARTH?!",
+  "thumb_sk": "PREPADNEŠ ZEMOU?!",
+  "desc_en": "A tunnel through Earth sounds like instant death — but physics has a wild answer. In an imaginary vacuum tunnel, you could cross the planet in about 38 minutes.",
+  "desc_sk": "Tunelom cez Zem by si podľa predstáv neprežil ani sekundu — no fyzika má šialenú odpoveď. V dokonale prázdnom hypotetickom tuneli by si preletel planétou asi za 38 minút.",
+  "hashtags_en": "#whatif #earth #gravity #physics #science #space #stickman #shorts #animation",
+  "hashtags_sk": "#cobybolo #zem #gravitacia #fyzika #veda #vesmir #panacik #shorts #animacia",
+  "sources": [
+    "https://www.nsf.gov/news/how-deep-have-we-drilled-earth",
+    "https://www.nature.com/articles/s43247-026-03246-z",
+    "https://www.scientificamerican.com/article/would-you-fall-all-the-wa/",
+    "https://arxiv.org/abs/1308.1342",
+    "https://www.livescience.com/50312-how-long-to-fall-through-earth.html",
+    "https://www.abc.net.au/science/archive/articles/2015/05/19/4236492.htm",
+    "https://pubs.usgs.gov/gip/dynamic/inside.html",
+    "https://hyperphysics.phy-astr.gsu.edu/hbase/Mechanics/earthole.html"
+  ],
+  "beats": [
+    {
+      "en": "What If You Fell Through Earth?",
+      "sk": "Čo ak prepadneš cez Zem?",
+      "action": "intro",
+      "prop": "🌍"
+    },
+    {
+      "en": "The deepest hole humans ever drilled reaches just 12.262 kilometres.",
+      "sk": "Najhlbšia diera, akú ľudia vyvŕtali, siaha iba 12,262 kilometra.",
+      "action": "stat",
+      "number": {
+        "to": 12.262,
+        "suffix": " km"
+      },
+      "scene": "the tiny Kola Superdeep Borehole drilling tower beside a huge cutaway Earth showing its tiny depth",
+      "mood": "shock",
+      "punch": "THAT'S IT?!"
+    },
+    {
+      "en": "At its bottom, the rock hit 212 degrees Celsius and began deforming.",
+      "sk": "Dole dosiahla hornina 212 stupňov Celzia a začala sa deformovať.",
+      "action": "hot",
+      "prop": "🥵"
+    },
+    {
+      "en": "And that's barely a scratch: Earth's mantle is about 2,900 kilometres thick.",
+      "sk": "A to je len škrabanec: zemský plášť má hrúbku asi 2 900 kilometrov.",
+      "action": "think",
+      "scene": "a dramatic Earth cross-section with its enormous mantle highlighted beneath a thin crust",
+      "mood": "wow"
+    },
+    {
+      "en": "Now imagine a perfectly straight, empty tunnel through the entire planet.",
+      "sk": "Teraz si predstav dokonale rovný, prázdny tunel cez celú planétu.",
+      "action": "shock",
+      "scene": "a clean straight tunnel passing through a cutaway Earth from one surface to the opposite side",
+      "mood": "shock"
+    },
+    {
+      "en": "You jump in. Gravity pulls you faster and faster toward the centre.",
+      "sk": "Skočíš dnu. Gravitácia ťa ťahá čoraz rýchlejšie k stredu.",
+      "action": "run",
+      "prop": "⬇️"
+    },
+    {
+      "en": "Here's the twist: at Earth's exact centre, gravity is zero.",
+      "sk": "A teraz zvrat: presne v strede Zeme je gravitácia nulová.",
+      "action": "shock",
+      "prop": "😳",
+      "punch": "ZERO GRAVITY"
+    },
+    {
+      "en": "Every direction pulls equally — but you keep flying through.",
+      "sk": "Každý smer ťa priťahuje rovnako — no ty letíš ďalej.",
+      "action": "explode",
+      "scene": "a tiny stick figure speeding through the exact centre of a glowing Earth cross-section",
+      "mood": "shock"
+    },
+    {
+      "en": "You are moving fastest at the centre, not floating there.",
+      "sk": "V strede sa pohybuješ najrýchlejšie, nie že tam len tak plávaš.",
+      "action": "shock",
+      "prop": "💨"
+    },
+    {
+      "en": "Past the centre, gravity becomes your brake and slows you down.",
+      "sk": "Za stredom sa gravitácia zmení na brzdu a spomaľuje ťa.",
+      "action": "clock",
+      "prop": "🛑"
+    },
+    {
+      "en": "The old textbook answer was 42 minutes for the whole trip.",
+      "sk": "Staré učebnicové riešenie hovorilo, že cesta trvá 42 minút.",
+      "action": "stat",
+      "number": {
+        "to": 42,
+        "suffix": " MINUTES"
+      },
+      "prop": "📚"
+    },
+    {
+      "en": "But Earth's real density changes the answer: about 38 minutes.",
+      "sk": "Lenže hustota Zeme sa mení: správnejší výpočet dáva asi 38 minút.",
+      "action": "shock",
+      "number": {
+        "to": 38,
+        "suffix": " MINUTES"
+      },
+      "punch": "38 MINUTES"
+    },
+    {
+      "en": "You reach the opposite surface with almost zero speed.",
+      "sk": "Na opačný povrch dorazíš takmer bez rýchlosti.",
+      "action": "happy",
+      "prop": "🌎"
+    },
+    {
+      "en": "With no air or friction, you'd fall back and swing through again.",
+      "sk": "Bez vzduchu a trenia by si spadol späť a prelietaval tam znova.",
+      "action": "think",
+      "prop": "↔️"
+    },
+    {
+      "en": "Real life? The heat, pressure and air destroy this fantasy. Follow for more!",
+      "sk": "V skutočnosti to zničí teplo, tlak aj vzduch. Sleduj ďalšie šialené čo-keby!",
+      "action": "outro",
+      "prop": "👋"
+    }
+  ]
+}
