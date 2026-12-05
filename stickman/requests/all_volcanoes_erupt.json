@@ -1,0 +1,127 @@
+{
+  "topic": "What if every volcano on Earth erupted at once?",
+  "main_draw": "a gigantic jagged volcanic mountain exploding upward with a glowing lava crater and an enormous ash-and-gas plume",
+  "slug": "all_volcanoes_erupt",
+  "title_en": "What If Every Volcano Erupted At Once? 🌋",
+  "title_sk": "Čo ak vybuchnú všetky sopky naraz? 🌋",
+  "hook_en": "1,350 VOLCANOES. ONE PLANET.",
+  "hook_sk": "1 350 SÔPOK. JEDNA PLANÉTA.",
+  "thumb_en": "PLANET ON FIRE?!",
+  "thumb_sk": "PLANÉTA V PLAMEŇOCH?!",
+  "desc_en": "Imagine every potentially active volcano erupting at once. The real nightmare isn't just lava — history shows what volcanic gases can do to the world's climate.",
+  "desc_sk": "Predstav si, že naraz vybuchnú všetky potenciálne aktívne sopky. Skutočná hrôza nie je iba láva — história ukazuje, čo so svetovou klímou dokážu sopečné plyny.",
+  "hashtags_en": "#whatif #volcano #volcaniceruption #earth #science #geology #stickman #shorts #animation",
+  "hashtags_sk": "#cobybolo #sopka #vybuch #zem #veda #geologia #panacik #shorts #animacia",
+  "sources": [
+    "https://www.usgs.gov/faqs/how-many-active-volcanoes-are-there-earth?page=0",
+    "https://www.usgs.gov/programs/vhp/about-volcanoes",
+    "https://volcano.si.edu/volcanolist_holocene.cfm",
+    "https://www.ipcc.ch/site/assets/uploads/2018/03/WG1AR5_SummaryVolume_FINAL.pdf#page=181",
+    "https://pubs.usgs.gov/fs//1997/fs113-97/",
+    "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/",
+    "https://www.repository.library.noaa.gov/view/noaa/22105",
+    "https://www.nature.com/articles/ngeo222")
+
+  ],
+  "beats": [
+    {
+      "en": "What if every volcano erupted at once?",
+      "sk": "Čo ak by naraz vybuchli všetky sopky?",
+      "action": "intro",
+      "prop": "🌋"
+    },
+    {
+      "en": "The USGS counts about 1,350 potentially active volcanoes worldwide.",
+      "sk": "Americká geologická služba eviduje na svete približne 1 350 potenciálne aktívnych sopiek.",
+      "action": "stat",
+      "number": { "to": 1350, "suffix": " VOLCANOES" },
+      "scene": "a globe covered with hundreds of glowing volcanic icons, with a few erupting",
+      "mood": "shock",
+      "punch": "ALL AT ONCE"
+    },
+    {
+      "en": "But forget one giant lava wave: volcanoes erupt in very different ways.",
+      "sk": "Ale zabudni na jednu obrovskú vlnu lávy: sopky vybuchujú rôznymi spôsobmi.",
+      "action": "think",
+      "prop": "🌋"
+    },
+    {
+      "en": "Near each eruption, hot ash, fast flows and mudflows become deadly hazards.",
+      "sk": "V okolí erupcií zabíja horúci popol, rýchle prúdy aj bahenné lavíny.",
+      "action": "shock",
+      "scene": "a volcanic mountainside with a towering ash cloud and a fast muddy lahar rushing down a valley",
+      "mood": "shock"
+    },
+    {
+      "en": "Then comes the threat you can't see: sulfur dioxide blasted skyward.",
+      "sk": "Potom príde hrozba, ktorú nevidíš: oxid siričitý vystrelený vysoko do atmosféry.",
+      "action": "xray",
+      "prop": "☁️"
+    },
+    {
+      "en": "High above the clouds, it forms tiny particles that reflect sunlight.",
+      "sk": "Vysoko nad oblakmi vytvorí drobné častice, ktoré odrážajú slnečné svetlo.",
+      "action": "think",
+      "scene": "Earth's curved horizon beneath a high thin veil of volcanic aerosols reflecting sunlight into space",
+      "mood": "wow"
+    },
+    {
+      "en": "That means less sunlight reaches the ground — and temperatures fall.",
+      "sk": "Na zem tak dorazí menej slnečného žiarenia — a teploty klesnú.",
+      "action": "hot",
+      "prop": "🌡️",
+      "punch": "SUNLIGHT CUT"
+    },
+    {
+      "en": "This isn't theory: Mount Pinatubo erupted in 1991.",
+      "sk": "Toto nie je teória: sopka Pinatubo vybuchla v roku 1991.",
+      "action": "clock",
+      "scene": "Mount Pinatubo in the Philippines erupting with a colossal umbrella-shaped ash and gas plume",
+      "mood": "shock"
+    },
+    {
+      "en": "It injected roughly 20 million tonnes of sulfur dioxide into the stratosphere.",
+      "sk": "Do stratosféry vypustila približne 20 miliónov ton oxidu siričitého.",
+      "action": "stat",
+      "number": { "to": 20, "suffix": " MILLION TONNES" }
+    },
+    {
+      "en": "Global temperatures dropped about half a degree Celsius temporarily.",
+      "sk": "Priemerná globálna teplota dočasne klesla približne o pol stupňa Celzia.",
+      "action": "shock",
+      "prop": "🥶"
+    },
+    {
+      "en": "Now rewind to 1815: Tambora erupted in Indonesia.",
+      "sk": "Vráťme sa do roku 1815: v Indonézii vybuchla sopka Tambora.",
+      "action": "clock",
+      "prop": "📅"
+    },
+    {
+      "en": "The following year became famous as the Year Without a Summer.",
+      "sk": "Nasledujúci rok vošiel do dejín ako rok bez leta.",
+      "action": "shock",
+      "scene": "a nineteenth-century European farm under a bleak summer sky with frost covering crops",
+      "mood": "sad",
+      "punch": "NO SUMMER"
+    },
+    {
+      "en": "Here's the twist: ash falls out quickly; stratospheric sulfur aerosols drive the longer cooling.",
+      "sk": "Zvrat: popol rýchlo spadne; dlhšie ochladzovanie spôsobujú sírne aerosóly v stratosfére.",
+      "action": "think",
+      "prop": "🌫️"
+    },
+    {
+      "en": "A worldwide eruption would be catastrophic, but its exact climate impact isn't predictable.",
+      "sk": "Celosvetové erupcie by boli katastrofou, no ich presný vplyv na klímu nevieme predpovedať.",
+      "action": "warning",
+      "prop": "⚠️"
+    },
+    {
+      "en": "Don't try this! Follow for more mind-blowing what-ifs.",
+      "sk": "Toto neskúšaj! Sleduj ma pre ďalšie šialené čo-keby.",
+      "action": "outro",
+      "prop": "👍"
+    }
+  ]
+}
