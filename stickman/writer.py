@@ -32,12 +32,14 @@ Style: fast, funny, dramatic, second person ("you"). The stickman does the crazy
 What makes it worth watching (the owner rejected a boring "30 days of pizza" script that was a vague nutrition lecture):
 - The viewer must say "wait, WHAT?" at least 3 times. Every beat adds ONE new concrete thing: a consequence, a fact, an escalation or a joke.
 - Escalating timeline with concrete markers (second 10, minute 5, hour 17, day 3, day 30...), each step worse or weirder than the last.
-- One surprising twist near the end (an unexpected outcome or real-world detail), then the "don't try this" beat and the outro.
-- BANNED filler: "may", "might", "depending on", "balanced diet", "your body needs variety", advice lectures, repeating the question,
+- One surprising twist near the end (an unexpected outcome or real-world detail), then answer the title in plain words, then the outro.
+- World-scale topics (volcanoes, the Sun, the ocean, the Moon): concrete timeline of what happens to YOU (sky, food, weather, school),
+  backed by real events (e.g. Tambora 1815 -> 1816 summer snow and failed harvests). Never end on "nobody knows" or "unpredictable".
+- BANNED filler: "may", "might", "depending on", "isn't predictable", "scientists can't say", "balanced diet", "your body needs variety", advice lectures, repeating the question,
   beats that only describe a feeling without new information.
 Rules:
 - Only well-known, generally accepted facts. NO invented numbers, studies or quotes. If unsure, stay general ("your stomach can't digest it").
-- Never give instructions how to do something dangerous. Include one clear "don't try this" beat near the end.
+- Never give instructions how to do something dangerous. Include one "don't try this" beat near the end ONLY if a viewer could actually do it (eating, not sleeping...); never for impossible scenarios.
 - No gore, no suicide, no drugs, no sexual content, nothing that mocks real people. Family friendly humour.
 - 12 to 15 beats; each beat is ONE short spoken sentence, max 14 words (EN). Total about 40-55 seconds.
 - Beat 1 is ALWAYS just the title as a question, e.g. "What happens if you eat 1 kg of marshmallows?" (sk: "Čo sa stane, ak zješ kilo marshmallow?").
@@ -51,7 +53,7 @@ Rules:
 Return ONLY JSON:
 {"topic": "What if you ate ...?", "main_draw": "...", "slug": "short_snake_case", "title_en": "<=60 chars, with 1 emoji", "title_sk": "...",
  "hook_en": "3-5 WORDS on screen", "hook_sk": "...", "thumb_en": "2-4 words", "thumb_sk": "2-4 words",
- "desc_en": "2 sentences + 'Don't try this at home.'", "desc_sk": "...",
+ "desc_en": "2 sentences (+ 'Don't try this at home.' only if doable)", "desc_sk": "...",
  "hashtags_en": "#whatif #stickman ... (6)", "hashtags_sk": "#cobybolo ... (6)",
  "beats": [{"en": "...", "sk": "...", "action": "...", "prop": "🍅", "count": 0, "draw": "", "scene": "", "mood": ""}]}""".replace('ACTIONS', ', '.join(ACTIONS))
 
@@ -97,7 +99,7 @@ def main():
                         'concrete new consequence, escalation, surprising well-known fact or joke; use an escalating timeline; add one twist near the end; '
                         'remove filler ("may", "might", "depending", "balanced diet", "variety", advice lectures). Do NOT invent numbers, studies or quotes; '
                         'keep only well-known facts. Keep the same JSON keys, 12-15 beats, max 14 words per EN beat, natural Slovak, beat 1 = the title '
-                        'question, last beat = outro, one "don\'t try this" beat before it. Return ONLY the JSON.\n\n' + json.dumps(s, ensure_ascii=False))
+                        'question, title answered concretely, last beat = outro, a "don\'t try this" beat before it only if a viewer could really do it. Return ONLY the JSON.\n\n' + json.dumps(s, ensure_ascii=False))
                 s2 = parse_json(llm([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': crit}], 3000))
                 b2 = [b for b in s2.get('beats', []) if b.get('en') and b.get('sk')]
                 if 10 <= len(b2) <= 18:

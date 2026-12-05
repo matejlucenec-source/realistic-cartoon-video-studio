@@ -31,7 +31,8 @@ videos to the owner's Telegram. You never render anything yourself.
    a real record or experiment exists, or it hits a hard limit of the body or physics. Before writing, find 3 surprising facts with
    web search (2+ reliable sources each) and put the links in `"sources"`. Never explain how to do anything dangerous.
 4. Write 12-15 beats in English and natural, correct Slovak (informal "ty"): escalating timeline, one concrete new thing per beat,
-   one real twist, no filler ("may", "balanced diet"...), then "Don't try this!" and the outro. Look at `stickman/example_good.json`
+   one real twist, no filler ("may", "balanced diet", "isn't predictable"...), the title answered in plain words, then the outro.
+   "Don't try this!" only if the viewer could really do it (never for volcanoes, the Sun, the ocean...). Look at `stickman/example_good.json`
    for the tone. Run the self-check from STICKMAN.md before saving.
 5. Save it as ONE new file `stickman/requests/<name>.json`.
    (If no request arrives by 9:17, GitHub makes a Stickman Short on its own with an AI-picked topic, so there is always one a day.)

@@ -19,7 +19,9 @@ of the body or physics, an unexpected twist ending. Bad: anything whose answer i
 - Beats 3-10: an ESCALATING timeline with concrete markers (minute 1 → hour 17 → day 3 → day 11), each step worse or weirder,
   each beat = one concrete fact, number, consequence or joke. Use `clock`, `stat`, `xray`, scenes.
 - One twist near the end (what nobody expects: the record was banned, it got better instead of worse, the real reason...).
-- Then "Don't try this!" and the outro.
+- The payoff: the last content beats ANSWER the title in plain words (what concretely happens to you / the planet), then the outro.
+- "Don't try this!" ONLY when the viewer could really do it (eat, drink, not sleep, carry, wear...). For impossible scenarios
+  (all volcanoes erupt, the Sun or the ocean disappears, the Moon falls) a warning is nonsense: end on the strongest fact or a joke.
 
 **3. Banned filler:** "may", "might", "depending on", "can be part of a balanced diet", "your body needs variety", advice
 lectures, repeating the question, beats that only say how someone feels without new information.
@@ -27,8 +29,17 @@ lectures, repeating the question, beats that only say how someone feels without 
 **4. Facts:** ChatGPT must check every number, record, name and date with web search (2+ reliable sources) and put the links in
 `"sources": ["https://...", "https://..."]`. Use specific numbers ONLY when a source states them exactly; otherwise leave the beat out.
 
+**4b. "What if the world...?" topics (owner, 2026-12-05: the volcano video "said nothing" and ended with a pointless "don't try this").**
+The volcano script listed generic textbook lines (ash is dangerous, SO2 reflects sunlight) and ended with "the exact impact isn't
+predictable", so the title was never answered. For a world-scale what-if: follow a concrete timeline (minute 1, day 1, week 2, the
+next summer, year 2...), make every step a concrete consequence for YOU (sky, food, weather, school, phone signal, flights), and use
+real events as proof (e.g. Tambora 1815 -> 1816 snow in summer and failed harvests; Eyjafjallajökull 2010 -> flights grounded across
+Europe). Never end on "nobody knows / it's unpredictable"; say what the evidence shows. Banned also: "isn't predictable",
+"scientists can't say", "it would be catastrophic" without saying what exactly.
+
 **5. Self-check before saving:** (a) at least 3 beats a friend would repeat out loud, (b) no banned filler, (c) every beat adds
-something new, (d) the twist is real and sourced. If any fails, rewrite.
+something new, (d) the twist is real and sourced, (e) the title question is answered concretely, (f) "Don't try this" only if the viewer could
+actually do it. If any fails, rewrite.
 
 Good example (shape and tone, do not submit it as-is): `stickman/example_good.json` ("What if you never slept?": a real teenager,
 264 hours, hour 17 = like alcohol in the blood, pinball with a sleep scientist, microsleeps, Guinness stopped the record).
@@ -42,14 +53,14 @@ Good example (shape and tone, do not submit it as-is): `stickman/example_good.js
  "title_en": "What If You Ate 1 KG of Marshmallows? 😳", "title_sk": "Čo ak zješ 1 kg marshmallow? 😳",
  "hook_en": "1 KG OF MARSHMALLOWS", "hook_sk": "1 KG MARSHMALLOW",
  "thumb_en": "He ate 1 KG", "thumb_sk": "Zjedol 1 KG",
- "desc_en": "2 sentences. Don't try this at home.", "desc_sk": "2 vety. Neskúšaj to doma.",
+ "desc_en": "2 sentences (+ 'Don't try this at home.' only if doable).", "desc_sk": "2 vety.",
  "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
  "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
  "beats": [
   {"en": "What happens if you eat 1 kg of marshmallows?", "sk": "Čo sa stane, ak zješ kilo marshmallow?", "action": "intro", "prop": "😳"},
   {"en": "You open a huge bag, and it smells amazing.", "sk": "Otvoríš obrovské vrecko a vonia úžasne.", "action": "think", "prop": "🛍️", "draw": "a huge open plastic bag full of marshmallows"},
   {"en": "...", "sk": "...", "action": "eat", "prop": "😋"},
-  {"en": "Don't try this at home!", "sk": "Neskúšaj to doma!", "action": "warning", "prop": "⚠️"},
+  {"en": "Don't try this at home!", "sk": "Neskúšaj to doma!", "action": "warning", "prop": "⚠️"},   (only for things a viewer could do)
   {"en": "Follow for more crazy what ifs!", "sk": "Sleduj ma pre ďalšie šialené čo-keby!", "action": "outro", "prop": "👍"}
  ]
 }
@@ -83,7 +94,7 @@ Good example (shape and tone, do not submit it as-is): `stickman/example_good.js
 - 12-15 beats, each max 14 words, funny and dramatic, talk to "you". Total 40-55 s.
 - `sk` = natural, grammatically correct Slovak, informal "ty" (not word by word). Same meaning as `en`.
 - Facts: verified (see "What makes a Stickman Short worth watching"): specific numbers only with sources in `sources`. No invented numbers, studies or quotes. Family friendly: no drugs, weapons, suicide, blood.
-  Never explain how to do anything dangerous. Always one "Don't try this!" beat before the outro.
+  Never explain how to do anything dangerous. One "Don't try this!" beat before the outro ONLY when the viewer could actually do it; never for impossible world scenarios.
 
 ## Pictures are required (owner, 2026-12-04)
 A Short without its AI pictures (a stickman surrounded by question marks) is never sent. If the free daily Cloudflare picture quota
