@@ -1,0 +1,110 @@
+{
+ "topic": "What if you stayed awake for 11 days?",
+ "main_draw": "a tired cartoon eye with red veins next to an alarm clock",
+ "slug": "stay_awake_11_days",
+ "title_en": "What If You Stayed Awake for 11 Days? 😵",
+ "title_sk": "Čo ak by si nespal 11 dní? 😵",
+ "hook_en": "264 HOURS AWAKE",
+ "hook_sk": "264 HODÍN BEZ SPÁNKU",
+ "thumb_en": "NO SLEEP 11 DAYS?!",
+ "thumb_sk": "11 DNÍ BEZ SPÁNKU?!",
+ "desc_en": "In 1964 a teenager stayed awake for 264 hours for a science fair. Here is what happened to his brain. Don't try this at home.",
+ "desc_sk": "V roku 1964 nespal tínedžer kvôli vedeckej súťaži 264 hodín. Toto sa dialo s jeho mozgom. Neskúšaj to doma.",
+ "hashtags_en": "#whatif #sleep #brain #science #shorts",
+ "hashtags_sk": "#cobybolo #spanok #mozog #veda #shorts",
+ "sources": [
+  "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+  "https://www.scientificamerican.com/article/how-long-can-humans-stay/",
+  "https://en.wikipedia.org/wiki/Randy_Gardner_(record_holder)"
+ ],
+ "beats": [
+  {
+   "en": "What if you stayed awake for 11 days?",
+   "sk": "Čo ak by si nespal 11 dní?",
+   "action": "intro",
+   "prop": "😵"
+  },
+  {
+   "en": "In 1963, 17-year-old Randy Gardner tried it for a science fair.",
+   "sk": "V roku 1963 to kvôli vedeckej súťaži skúsil 17-ročný Randy Gardner.",
+   "action": "think",
+   "scene": "a teenage stick figure next to a science fair poster with a big clock",
+   "mood": "happy"
+  },
+  {
+   "en": "Two friends took turns watching him so he couldn't nod off.",
+   "sk": "Dvaja kamaráti ho na striedačku strážili, aby nezaspal.",
+   "action": "think",
+   "scene": "two stick figures poking a sleepy stick figure to keep him awake",
+   "mood": "talk"
+  },
+  {
+   "en": "Day three: he felt sick and started forgetting things.",
+   "sk": "Tretí deň: bolo mu zle a začal zabúdať.",
+   "action": "sick",
+   "prop": "🤢",
+   "punch": "DAY 3"
+  },
+  {
+   "en": "His brain started taking microsleeps: tiny naps of just a few seconds.",
+   "sk": "Mozog si začal brať mikrospánky, malé zdriemnutia na pár sekúnd.",
+   "action": "faint",
+   "scene": "a stick figure with eyes closed for a second while standing",
+   "mood": "sick"
+  },
+  {
+   "en": "Every extra day, his focus and memory got worse.",
+   "sk": "S každým ďalším dňom sa mu zhoršovalo sústredenie aj pamäť.",
+   "action": "warning",
+   "prop": "🧠"
+  },
+  {
+   "en": "By day eleven, he was snapping at reporters.",
+   "sk": "Na jedenásty deň už vyštekával na novinárov.",
+   "action": "hot",
+   "scene": "a grumpy stick figure shouting at reporters with microphones",
+   "mood": "angry",
+   "punch": "DAY 11"
+  },
+  {
+   "en": "Final time: 264 hours, about 11 days without sleep.",
+   "sk": "Konečný čas: 264 hodín, asi 11 dní bez spánku.",
+   "action": "stat",
+   "number": {
+    "to": 264,
+    "suffix": " h"
+   }
+  },
+  {
+   "en": "Then he slept for almost 15 hours straight.",
+   "sk": "Potom spal skoro 15 hodín v kuse.",
+   "action": "clock",
+   "prop": "😴"
+  },
+  {
+   "en": "Later, Guinness stopped accepting records like this, because sleeplessness is harmful.",
+   "sk": "Neskôr Guinness prestal takéto rekordy evidovať, lebo nedostatok spánku škodí.",
+   "action": "warning",
+   "prop": "🚫",
+   "punch": "NO MORE RECORDS"
+  },
+  {
+   "en": "Your brain uses sleep to save memories and clean itself up.",
+   "sk": "Mozog počas spánku ukladá spomienky a upratuje sa.",
+   "action": "xray",
+   "prop": "🧠"
+  },
+  {
+   "en": "So please, don't try this at home. Sleep is not optional.",
+   "sk": "Takže prosím, neskúšaj to doma. Spánok nie je voliteľný.",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Now go to bed. Follow for more what-ifs!",
+   "sk": "A teraz šup do postele. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "🛏️"
+  }
+ ]
+}

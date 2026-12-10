@@ -1,0 +1,110 @@
+{
+ "topic": "What if all insects disappeared?",
+ "main_draw": "a fuzzy yellow and black bumblebee on a pink flower",
+ "slug": "insects_disappeared",
+ "title_en": "What If All Insects Disappeared? 🐝",
+ "title_sk": "Čo ak zmizne všetok hmyz? 🐝",
+ "hook_en": "NO MORE BUGS",
+ "hook_sk": "ŽIADNY HMYZ",
+ "thumb_en": "BUGS: GONE?!",
+ "thumb_sk": "HMYZ ZMIZOL?!",
+ "desc_en": "No more mosquitoes sounds great. Until you look at your plate.",
+ "desc_sk": "Žiadne komáre znie skvele. Kým sa nepozrieš na tanier.",
+ "hashtags_en": "#whatif #insects #bees #nature #shorts",
+ "hashtags_sk": "#cobybolo #hmyz #vcely #priroda #shorts",
+ "sources": [
+  "https://ipbes.net/article/press-release-pollinators-vital-our-food-supply-under-threat",
+  "https://www.fao.org/pollination/about/en/"
+ ],
+ "beats": [
+  {
+   "en": "What if all insects disappeared?",
+   "sk": "Čo ak zmizne všetok hmyz?",
+   "action": "intro",
+   "prop": "🐝"
+  },
+  {
+   "en": "Day one: no mosquitoes, no flies, no wasps. Sounds perfect.",
+   "sk": "Prvý deň: žiadne komáre, muchy ani osy. Znie to dokonale.",
+   "action": "happy",
+   "scene": "a stick figure relaxing in a hammock in a garden with no bugs around",
+   "mood": "happy",
+   "punch": "PEACE"
+  },
+  {
+   "en": "But then the garden goes strangely quiet.",
+   "sk": "Potom však v záhrade zavládne zvláštne ticho.",
+   "action": "think",
+   "prop": "🤫"
+  },
+  {
+   "en": "Bees, butterflies and beetles carry pollen from flower to flower.",
+   "sk": "Včely, motýle a chrobáky prenášajú peľ z kvetu na kvet.",
+   "action": "think",
+   "scene": "a bee flying between two flowers with a dotted path of pollen",
+   "mood": "think"
+  },
+  {
+   "en": "Without that, many plants can't make fruit or seeds.",
+   "sk": "Bez toho mnohé rastliny nevytvoria plody ani semená.",
+   "action": "warning",
+   "prop": "🌸"
+  },
+  {
+   "en": "About three quarters of the world's food crops depend partly on pollinators.",
+   "sk": "Asi tri štvrtiny svetových plodín závisia aspoň čiastočne od opeľovačov.",
+   "action": "stat",
+   "number": {
+    "to": 75,
+    "suffix": " %"
+   },
+   "punch": "75 % OF CROPS"
+  },
+  {
+   "en": "Apples, cherries, almonds, coffee and chocolate get rare and expensive.",
+   "sk": "Jablká, čerešne, mandle, káva aj čokoláda by boli vzácne a drahé.",
+   "action": "shock",
+   "scene": "a supermarket shelf with only a few apples and huge price tags",
+   "mood": "shock"
+  },
+  {
+   "en": "Wheat and rice survive: the wind pollinates them.",
+   "sk": "Pšenica a ryža prežijú, opeľuje ich vietor.",
+   "action": "think",
+   "prop": "🌾"
+  },
+  {
+   "en": "Next problem: who eats the dead leaves, the poop and the rotting stuff?",
+   "sk": "Ďalší problém: kto zje odumreté lístie, trus a hnijúce zvyšky?",
+   "action": "sick",
+   "prop": "💩"
+  },
+  {
+   "en": "Insects are a big part of nature's clean-up crew.",
+   "sk": "Hmyz je veľká časť prírodnej upratovacej čaty.",
+   "action": "warning",
+   "scene": "a forest floor covered with piles of dead leaves and dung",
+   "mood": "sick"
+  },
+  {
+   "en": "Then the birds, frogs and bats that eat insects go hungry.",
+   "sk": "Potom hladujú vtáky, žaby a netopiere, ktoré sa hmyzom živia.",
+   "action": "sick",
+   "scene": "a sad bird sitting in an empty nest",
+   "mood": "sad"
+  },
+  {
+   "en": "The tiny things you swat turn out to hold the whole system together.",
+   "sk": "Malé tvory, ktoré odháňaš, celý systém držia pokope.",
+   "action": "shock",
+   "prop": "🧩",
+   "punch": "TINY BUT VITAL"
+  },
+  {
+   "en": "So maybe let that bee live. Follow for more what-ifs!",
+   "sk": "Tak tú včelu radšej nechaj žiť. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "🐝"
+  }
+ ]
+}

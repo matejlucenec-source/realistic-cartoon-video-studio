@@ -1,0 +1,110 @@
+{
+ "topic": "What if the Moon disappeared?",
+ "main_draw": "a big grey full Moon with craters glowing in a dark night sky",
+ "slug": "moon_disappeared",
+ "title_en": "What If the Moon Disappeared? 🌕",
+ "title_sk": "Čo ak zmizne Mesiac? 🌕",
+ "hook_en": "NO MORE MOON",
+ "hook_sk": "MESIAC JE PREČ",
+ "thumb_en": "MOON: GONE?!",
+ "thumb_sk": "MESIAC ZMIZOL?!",
+ "desc_en": "One night the Moon is simply gone. The darkness is only the start: the oceans notice too.",
+ "desc_sk": "Jednej noci Mesiac jednoducho zmizne. Tma je len začiatok, všimnú si to aj oceány.",
+ "hashtags_en": "#whatif #moon #space #science #shorts",
+ "hashtags_sk": "#cobybolo #mesiac #vesmir #veda #shorts",
+ "sources": [
+  "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+  "https://oceanservice.noaa.gov/education/tutorial_tides/media/supp_tide02.html",
+  "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+ ],
+ "beats": [
+  {
+   "en": "What if the Moon disappeared?",
+   "sk": "Čo ak zmizne Mesiac?",
+   "action": "intro",
+   "prop": "🌕"
+  },
+  {
+   "en": "You look up at night, and the sky is just empty.",
+   "sk": "V noci sa pozrieš hore a obloha je jednoducho prázdna.",
+   "action": "shock",
+   "scene": "a stick figure looking up at a dark night sky with stars but no Moon",
+   "mood": "shock",
+   "punch": "WHERE IS IT?"
+  },
+  {
+   "en": "No full moon ever again. Nights become much darker.",
+   "sk": "Už nikdy žiadny spln. Noci sú oveľa tmavšie.",
+   "action": "think",
+   "prop": "🌑"
+  },
+  {
+   "en": "Animals that hunt or travel by moonlight lose their night light.",
+   "sk": "Zvieratá, ktoré lovia alebo putujú pri mesačnom svetle, prídu o nočné svetlo.",
+   "action": "warning",
+   "scene": "an owl on a branch in a pitch dark forest",
+   "mood": "sad"
+  },
+  {
+   "en": "But the biggest change happens at the beach.",
+   "sk": "No najväčšia zmena prichádza na pláži.",
+   "action": "think",
+   "prop": "🏖️"
+  },
+  {
+   "en": "The Moon is the main reason the sea rises and falls.",
+   "sk": "Mesiac je hlavný dôvod, prečo more stúpa a klesá.",
+   "action": "think",
+   "scene": "a beach with the sea at high tide and a dashed line showing low tide",
+   "mood": "think",
+   "punch": "TIDES"
+  },
+  {
+   "en": "The Sun pulls on the oceans too, but only about half as strongly.",
+   "sk": "Aj Slnko ťahá oceány, ale len asi o polovicu slabšie.",
+   "action": "stat",
+   "number": {
+    "to": 46,
+    "suffix": " %"
+   }
+  },
+  {
+   "en": "So tides would not vanish, but they'd shrink to about a third.",
+   "sk": "Príliv a odliv by teda nezmizli, ale zmenšili by sa asi na tretinu.",
+   "action": "shock",
+   "prop": "🌊",
+   "punch": "ONLY 1/3"
+  },
+  {
+   "en": "Crabs, snails and seaweed live in the strip between high and low tide.",
+   "sk": "Kraby, slimáky a riasy žijú v pásme medzi prílivom a odlivom.",
+   "action": "warning",
+   "scene": "crabs and snails on wet rocks at the edge of the sea",
+   "mood": "sad"
+  },
+  {
+   "en": "That strip gets much narrower, and many of them lose their home.",
+   "sk": "Toto pásmo by sa výrazne zúžilo a mnohé z nich by prišli o domov.",
+   "action": "sick",
+   "prop": "🦀"
+  },
+  {
+   "en": "No more solar eclipses either. Nothing would block the Sun.",
+   "sk": "Skončili by aj zatmenia Slnka. Nič by ho už nezakrylo.",
+   "action": "think",
+   "prop": "🌞"
+  },
+  {
+   "en": "And every calendar based on the Moon would lose its clock.",
+   "sk": "A každý kalendár podľa Mesiaca by prišiel o svoje hodiny.",
+   "action": "clock",
+   "prop": "📅"
+  },
+  {
+   "en": "Relax, the Moon is not going anywhere. Follow for more what-ifs!",
+   "sk": "Neboj sa, Mesiac nikam nezmizne. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "topic": "What if you dove to the bottom of the Mariana Trench?",
+ "main_draw": "a small round deep-sea submarine with a glowing window in dark blue water",
+ "slug": "mariana_trench_dive",
+ "title_en": "What If You Dove to the Deepest Point on Earth? 🌊",
+ "title_sk": "Čo ak sa ponoríš na najhlbšie miesto Zeme? 🌊",
+ "hook_en": "11 KM DOWN",
+ "hook_sk": "11 KM POD HLADINOU",
+ "thumb_en": "11 KM DEEP?!",
+ "thumb_sk": "11 KM HĹBKA?!",
+ "desc_en": "A ride to the bottom of the Mariana Trench: total darkness, crushing pressure and Mount Everest would still be underwater.",
+ "desc_sk": "Cesta na dno Mariánskej priekopy: úplná tma, drvivý tlak a aj Mount Everest by tam bol stále pod vodou.",
+ "hashtags_en": "#whatif #ocean #marianatrench #science #shorts",
+ "hashtags_sk": "#cobybolo #ocean #more #veda #shorts",
+ "sources": [
+  "https://www.nationalgeographic.com/science/article/accidental-implosion-yields-new-measurement-for-oceans-deepest-point",
+  "https://www.livescience.com/29534-the-first-and-last-voyage-to-the-bottom-of-the-sea.html",
+  "https://www.guinnessworldrecords.com/news/2015/8/60/1960-deepest-manned-ocean-descent-393008",
+  "https://geology.com/records/bathyscaphe-trieste.shtml",
+  "https://en.wikipedia.org/wiki/Challenger_Deep"
+ ],
+ "beats": [
+  {
+   "en": "What if you dove to the deepest point on Earth?",
+   "sk": "Čo ak sa ponoríš na najhlbšie miesto Zeme?",
+   "action": "intro",
+   "prop": "🌊"
+  },
+  {
+   "en": "You climb into a tiny steel ball above the Mariana Trench.",
+   "sk": "Nasadneš do malej oceľovej gule nad Mariánskou priekopou.",
+   "action": "think",
+   "scene": "a stick figure climbing into a small round submarine floating on the ocean",
+   "mood": "happy"
+  },
+  {
+   "en": "The goal: Challenger Deep, almost 11 kilometres down.",
+   "sk": "Cieľ: Challengerova hlbina, takmer 11 kilometrov pod hladinou.",
+   "action": "stat",
+   "number": {
+    "to": 11,
+    "suffix": " km"
+   }
+  },
+  {
+   "en": "After a few hundred metres, the sunlight is gone. Pitch black.",
+   "sk": "Po pár stovkách metrov zmizne slnečné svetlo. Tma ako vo vreci.",
+   "action": "shock",
+   "scene": "a small submarine with headlights sinking into pitch black water",
+   "mood": "shock",
+   "punch": "NO LIGHT"
+  },
+  {
+   "en": "Glowing creatures flash outside your window.",
+   "sk": "Za oknom sa mihajú svietiace tvory.",
+   "action": "happy",
+   "prop": "🪼"
+  },
+  {
+   "en": "Every metre down, the water presses harder on your steel ball.",
+   "sk": "S každým metrom voda tlačí na tvoju guľu silnejšie.",
+   "action": "warning",
+   "prop": "⬇️"
+  },
+  {
+   "en": "At the bottom: about eight tons on every square inch.",
+   "sk": "Na dne: asi osem ton na každý štvorcový palec.",
+   "action": "stat",
+   "number": {
+    "to": 8,
+    "suffix": " t"
+   },
+   "punch": "8 TONS"
+  },
+  {
+   "en": "That's roughly a thousand times the pressure at the surface.",
+   "sk": "To je zhruba tisíckrát väčší tlak ako na hladine.",
+   "action": "shock",
+   "scene": "a giant pile of trucks stacked on top of a small submarine",
+   "mood": "shock",
+   "punch": "1000×"
+  },
+  {
+   "en": "Drop Mount Everest in here, and its peak would still be underwater.",
+   "sk": "Keby si sem hodil Mount Everest, jeho vrchol by bol stále pod vodou.",
+   "action": "think",
+   "scene": "Mount Everest standing on the ocean floor with water far above its peak",
+   "mood": "think"
+  },
+  {
+   "en": "The 1960 sub's steel walls were about 13 centimetres thick.",
+   "sk": "Ponorka z roku 1960 mala oceľové steny hrubé asi 13 centimetrov.",
+   "action": "think",
+   "prop": "🛡️"
+  },
+  {
+   "en": "In 1960, two men reached this bottom for the first time.",
+   "sk": "V roku 1960 sa na toto dno prvýkrát dostali dvaja muži.",
+   "action": "happy",
+   "scene": "two stick figures cheering inside a small submarine on the sea floor",
+   "mood": "happy"
+  },
+  {
+   "en": "By 2022, only 27 people had ever been down here.",
+   "sk": "Do roku 2022 tu bolo len 27 ľudí.",
+   "action": "stat",
+   "prop": "👤",
+   "count": 27
+  },
+  {
+   "en": "Deeper than anywhere else on the planet. Follow for more what-ifs!",
+   "sk": "Hlbšie sa na našej planéte nedá. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

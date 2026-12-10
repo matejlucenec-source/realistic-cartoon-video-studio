@@ -1,0 +1,113 @@
+{
+ "topic": "What if you stood on Mars without a spacesuit?",
+ "main_draw": "the red dusty surface of Mars with rocks and a pink sky",
+ "slug": "mars_without_suit",
+ "title_en": "What If You Stood on Mars Without a Suit? 🔴",
+ "title_sk": "Čo ak by si stál na Marse bez skafandra? 🔴",
+ "hook_en": "15 SECONDS ON MARS",
+ "hook_sk": "15 SEKÚND NA MARSE",
+ "thumb_en": "NO SUIT ON MARS?!",
+ "thumb_sk": "MARS BEZ SKAFANDRA?!",
+ "desc_en": "You step onto Mars in a T-shirt. The cold is not your biggest problem: the air is.",
+ "desc_sk": "Vystúpiš na Mars v tričku. Najväčší problém nie je zima, ale vzduch.",
+ "hashtags_en": "#whatif #mars #space #science #shorts",
+ "hashtags_sk": "#cobybolo #mars #vesmir #veda #shorts",
+ "sources": [
+  "https://www.space.com/36800-five-ways-to-die-on-mars.html",
+  "https://www.space.com/27202-living-on-mars-conditions-infographic.html",
+  "https://www.skyatnightmagazine.com/space-missions/things-on-mars-that-would-instantly-kill-you"
+ ],
+ "beats": [
+  {
+   "en": "What if you stood on Mars without a spacesuit?",
+   "sk": "Čo ak by si stál na Marse bez skafandra?",
+   "action": "intro",
+   "prop": "🔴"
+  },
+  {
+   "en": "The hatch opens. You step out in jeans and a T-shirt.",
+   "sk": "Poklop sa otvorí. Vystúpiš v rifliach a tričku.",
+   "action": "think",
+   "scene": "a stick figure in a T-shirt stepping out of a lander onto red Martian ground",
+   "mood": "happy"
+  },
+  {
+   "en": "First surprise: there is almost no air to push against you.",
+   "sk": "Prvé prekvapenie: takmer žiadny vzduch na teba netlačí.",
+   "action": "shock",
+   "prop": "💨"
+  },
+  {
+   "en": "The air pressure on Mars is less than one percent of Earth's.",
+   "sk": "Tlak vzduchu na Marse je menej ako jedno percento pozemského.",
+   "action": "stat",
+   "number": {
+    "to": 1,
+    "suffix": " %"
+   },
+   "punch": "UNDER 1 %"
+  },
+  {
+   "en": "And the little air there is? About 95 percent carbon dioxide.",
+   "sk": "A ten trochu vzduchu, čo tam je? Asi z 95 percent oxid uhličitý.",
+   "action": "warning",
+   "prop": "☁️"
+  },
+  {
+   "en": "Your breath rushes out. Your lungs find nothing to breathe.",
+   "sk": "Dych ti unikne. Pľúca nemajú čo dýchať.",
+   "action": "sick",
+   "scene": "a stick figure on Mars with puffed cheeks and an empty speech bubble",
+   "mood": "sick"
+  },
+  {
+   "en": "The water on your tongue starts to bubble, like opening a fizzy drink.",
+   "sk": "Voda na jazyku začne bublať, ako keď otvoríš perlivý nápoj.",
+   "action": "shock",
+   "prop": "🫧"
+  },
+  {
+   "en": "No, you don't explode. That's just a movie myth.",
+   "sk": "Nie, nevybuchneš. To je len mýtus z filmov.",
+   "action": "think",
+   "prop": "🎬",
+   "punch": "NO BOOM"
+  },
+  {
+   "en": "But after about 15 seconds, you pass out.",
+   "sk": "Ale asi po 15 sekundách stratíš vedomie.",
+   "action": "faint",
+   "scene": "a stick figure lying down on red sand with a big clock next to him",
+   "mood": "sick"
+  },
+  {
+   "en": "And it's freezing: on average around minus 60 degrees Celsius.",
+   "sk": "A je tam mráz: v priemere okolo mínus 60 stupňov Celzia.",
+   "action": "stat",
+   "number": {
+    "to": -60,
+    "suffix": " °C"
+   }
+  },
+  {
+   "en": "Plus no thick air or magnetic shield to stop the Sun's radiation.",
+   "sk": "A žiadny hustý vzduch ani magnetický štít, čo by zastavil žiarenie zo Slnka.",
+   "action": "warning",
+   "prop": "☢️"
+  },
+  {
+   "en": "The good news: crewmates pulling you back in quickly could still save you.",
+   "sk": "Dobrá správa: ak ťa posádka rýchlo vtiahne späť, ešte ťa môže zachrániť.",
+   "action": "happy",
+   "scene": "two astronauts pulling the stick figure back into the lander",
+   "mood": "happy",
+   "punch": "SAVED"
+  },
+  {
+   "en": "So on Mars, the suit is everything. Follow for more what-ifs!",
+   "sk": "Na Marse je skafander všetko. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "👨‍🚀"
+  }
+ ]
+}

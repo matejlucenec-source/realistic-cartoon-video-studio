@@ -1,0 +1,112 @@
+{
+ "topic": "What if Earth stopped spinning?",
+ "main_draw": "planet Earth with a big red stop sign in front of it",
+ "slug": "earth_stopped_spinning",
+ "title_en": "What If Earth Stopped Spinning? 🌍",
+ "title_sk": "Čo ak sa Zem prestane točiť? 🌍",
+ "hook_en": "1,670 KM/H SIDEWAYS",
+ "hook_sk": "1 670 KM/H DO BOKU",
+ "thumb_en": "EARTH STOPS?!",
+ "thumb_sk": "ZEM ZASTANE?!",
+ "desc_en": "Earth slams the brakes, but you, the air and the oceans keep going. Then a day lasts half a year.",
+ "desc_sk": "Zem prudko zabrzdí, no ty, vzduch aj oceány letíte ďalej. A potom trvá deň pol roka.",
+ "hashtags_en": "#whatif #earth #physics #science #shorts",
+ "hashtags_sk": "#cobybolo #zem #fyzika #veda #shorts",
+ "sources": [
+  "https://www.space.com/what-if-earth-stopped-spinning.html",
+  "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/",
+  "https://www.universetoday.com/26623/what-would-happen-if-the-earth-stopped-spinning/",
+  "https://www.iflscience.com/editors-blog/what-would-happen-if-the-earth-suddenly-stopped-spinning/"
+ ],
+ "beats": [
+  {
+   "en": "What if Earth stopped spinning?",
+   "sk": "Čo ak sa Zem prestane točiť?",
+   "action": "intro",
+   "prop": "🌍"
+  },
+  {
+   "en": "Right now, you are already moving, even sitting on the sofa.",
+   "sk": "Už teraz sa hýbeš, aj keď sedíš na gauči.",
+   "action": "think",
+   "scene": "a stick figure sitting on a sofa on top of a spinning globe",
+   "mood": "think"
+  },
+  {
+   "en": "At the equator, the ground spins at about 1,670 kilometres per hour.",
+   "sk": "Na rovníku sa povrch Zeme otáča rýchlosťou asi 1 670 kilometrov za hodinu.",
+   "action": "stat",
+   "number": {
+    "to": 1670,
+    "suffix": " km/h"
+   }
+  },
+  {
+   "en": "Now Earth stops. But you don't. You keep flying east.",
+   "sk": "A teraz Zem zastane. Ty však nie. Letíš ďalej na východ.",
+   "action": "run",
+   "scene": "a stick figure flying sideways off the ground with the house left behind",
+   "mood": "shock",
+   "punch": "WHOOSH"
+  },
+  {
+   "en": "So does the air: winds faster than any hurricane ever measured.",
+   "sk": "Aj vzduch: vietor rýchlejší ako ktorýkoľvek nameraný hurikán.",
+   "action": "warning",
+   "prop": "🌪️"
+  },
+  {
+   "en": "The oceans keep moving too, and smash over the coasts.",
+   "sk": "Pohybujú sa aj oceány a valia sa cez pobrežia.",
+   "action": "explode",
+   "scene": "a giant ocean wave rolling over a coastal city",
+   "mood": "shock"
+  },
+  {
+   "en": "Near the poles you'd feel almost nothing. The spin there is tiny.",
+   "sk": "Pri póloch by si necítil skoro nič. Rýchlosť otáčania je tam malá.",
+   "action": "think",
+   "prop": "🐧"
+  },
+  {
+   "en": "Then comes the weird part: the Sun stops crossing the sky.",
+   "sk": "Potom príde zvláštna časť: Slnko prestane putovať po oblohe.",
+   "action": "shock",
+   "prop": "☀️"
+  },
+  {
+   "en": "One day would last a whole year: six months light, six months dark.",
+   "sk": "Jeden deň by trval celý rok: pol roka svetlo, pol roka tma.",
+   "action": "clock",
+   "scene": "Earth with one half bright in sunlight and the other half dark and frozen",
+   "mood": "shock",
+   "punch": "6 MONTHS OF NIGHT"
+  },
+  {
+   "en": "The day side bakes, the night side freezes.",
+   "sk": "Denná strana sa pečie, nočná zamŕza.",
+   "action": "hot",
+   "prop": "🥵"
+  },
+  {
+   "en": "And the oceans slowly drain toward the poles.",
+   "sk": "A oceány by pomaly stiekli k pólom.",
+   "action": "think",
+   "scene": "a globe with water gathered at the top and bottom and a dry land belt around the middle",
+   "mood": "think"
+  },
+  {
+   "en": "Around the equator, one giant dry continent appears.",
+   "sk": "Okolo rovníka by sa vynoril jeden obrovský suchý kontinent.",
+   "action": "shock",
+   "prop": "🏜️",
+   "punch": "NEW SUPERCONTINENT"
+  },
+  {
+   "en": "Good news: nothing can stop Earth like that. Follow for more what-ifs!",
+   "sk": "Dobrá správa: nič nedokáže Zem takto zastaviť. Sleduj ďalšie šialené čo ak!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

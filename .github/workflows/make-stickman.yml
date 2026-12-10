@@ -85,10 +85,22 @@ jobs:
               T=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('topic',''))" "$REQ")
               python3 stickman/writer.py script.json --topic "$T"
             fi
-          else
+          elif [ -n "$TOPIC" ]; then
             python3 stickman/writer.py script.json --topic "$TOPIC"
+          else
+            # daily run (owner 2026-12-10): ONLY reviewed scripts from stickman/queue (EN + SK checked); no AI-written scripts
+            Q=$(ls stickman/queue/*.json 2>/dev/null | sort | head -1 || true)
+            if [ -z "$Q" ]; then
+              echo "queue empty"; echo "QEMPTY=1" >> $GITHUB_ENV
+              if [ -n "$TG_TOKEN" ]; then curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode chat_id="$TG_CHAT" --data-urlencode text="⏸ Stickman: zásobník skontrolovaných scenárov je prázdny, dnes žiadne video. Napíš Claudovi: doplň Stickman scenáre." >/dev/null; fi
+              exit 0
+            fi
+            echo "queue: $Q"; echo "QFILE=$Q" >> $GITHUB_ENV
+            python3 stickman/writer.py script.json --fill "$Q"
           fi
+          echo "----- SCRIPT USED -----"; cat script.json
       - name: Render once, dub twice
+        if: env.QEMPTY != '1'
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")
           echo "SLUG=$SLUG" >> $GITHUB_ENV
@@ -104,20 +116,22 @@ jobs:
           [ $code -eq 0 ] || exit $code
           cp script.json out/${SLUG}_script.json
       - name: Upload artifact
-        if: env.POSTPONED != '1'
+        if: env.POSTPONED != '1' && env.QEMPTY != '1'
         uses: actions/upload-artifact@v4
         with:
           name: stickman-${{ env.SLUG }}
           path: out/*.*
           retention-days: 14
       - name: Send to Telegram
-        if: env.TG_TOKEN != '' && env.POSTPONED != '1'
+        if: env.TG_TOKEN != '' && env.POSTPONED != '1' && env.QEMPTY != '1'
         continue-on-error: true
         run: python3 stickman/telegram.py script.json out
       - name: Remember topic
-        if: env.POSTPONED != '1'
+        if: env.POSTPONED != '1' && env.QEMPTY != '1'
         run: |
           [ -n "$PEND" ] && git rm -q "$PEND" || true
+          mkdir -p stickman/done; cp script.json stickman/done/$(date -u +%Y-%m-%d)_${{ env.SLUG }}.json; git add stickman/done
+          [ -n "$QFILE" ] && git rm -q "$QFILE" || true
           python3 -c "import json;print(json.load(open('script.json'))['topic'])" >> stickman/topics_done.txt
           git config user.name "stickman-bot" && git config user.email "bot@users.noreply.github.com"
           git add stickman/topics_done.txt && git commit -qm "stickman topic done: ${{ env.SLUG }}" && (git push -q || (git pull -q --rebase && git push -q))
