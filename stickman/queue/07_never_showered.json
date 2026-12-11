@@ -1,0 +1,118 @@
+{
+ "topic": "What if you never took a shower again?",
+ "main_draw": "a dry old shower head covered in spider webs",
+ "slug": "never_showered",
+ "title_en": "What If You Never Showered Again? 🚿",
+ "title_sk": "Čo ak sa už nikdy neosprchuješ? 🚿",
+ "hook_en": "12 YEARS. NO SHOWER.",
+ "hook_sk": "12 ROKOV. BEZ SPRCHY.",
+ "thumb_en": "NO SHOWER FOR 12 YEARS",
+ "thumb_sk": "12 ROKOV BEZ SPRCHY",
+ "desc_en": "An MIT-trained engineer said he skipped showers for over 12 years and used a bacteria spray instead. Don't try this at home.",
+ "desc_sk": "Inžinier z MIT tvrdil, že sa vyše 12 rokov nesprchoval a namiesto toho používal sprej s baktériami. Neskúšaj to doma.",
+ "hashtags_en": "#whatif #science #facts #humanbody #shorts",
+ "hashtags_sk": "#zaujimavosti #fakty #veda #slovensko #shorts",
+ "sources": [
+  "https://www.npr.org/2015/10/10/447451403/no-shower-no-problem-just-spritz-with-bacteria",
+  "https://www.livescience.com/52719-do-we-need-showers.html",
+  "https://en.wikipedia.org/wiki/AOBiome",
+  "https://gizmodo.com/a-woman-replaced-her-soap-with-a-daily-mist-of-bacteria-1580161219",
+  "https://uk.news.yahoo.com/you-might-actually-be-showering-too-much-researchers-suggest-105245986.html",
+  "https://www.newser.com/story/212501/how-a-man-has-gone-12-years-without-bathing.html"
+ ],
+ "beats": [
+  {
+   "en": "What if you never took a shower again?",
+   "sk": "Čo ak by si sa už nikdy neosprchoval?",
+   "action": "intro",
+   "prop": "🚿"
+  },
+  {
+   "en": "MIT-trained engineer David Whitlock said he skipped showers for over twelve years.",
+   "sk": "Inžinier z MIT David Whitlock tvrdil, že sa nesprchoval vyše dvanásť rokov.",
+   "action": "think",
+   "prop": "🧪",
+   "scene": "a smiling stick figure scientist in a lab coat standing next to a dry empty bathtub",
+   "mood": "happy",
+   "number": {
+    "to": 12
+   }
+  },
+  {
+   "en": "It started in 2001, on a date near some horses.",
+   "sk": "Začalo to v roku 2001 na rande pri koňoch.",
+   "action": "think",
+   "prop": "🐴",
+   "scene": "two stick figures on a date by a wooden fence while a horse rolls in the dirt behind them",
+   "mood": "think"
+  },
+  {
+   "en": "His date asked: why do horses roll around in the dirt?",
+   "sk": "Na rande dostal otázku: prečo sa kone váľajú v hline?",
+   "action": "think",
+   "prop": "❓"
+  },
+  {
+   "en": "His idea: dirt has bacteria that eat the ammonia in your sweat.",
+   "sk": "Jeho nápad: v hline žijú baktérie, ktoré sa živia amoniakom z potu.",
+   "action": "xray",
+   "prop": "🦠"
+  },
+  {
+   "en": "So he grew those bacteria and sprayed them on himself instead.",
+   "sk": "Tak si tie baktérie vypestoval a striekal sa nimi namiesto sprchy.",
+   "action": "happy",
+   "prop": "🧴",
+   "scene": "a stick figure spraying himself with a small spray bottle, sparkles in the air",
+   "mood": "happy"
+  },
+  {
+   "en": "Soap harms them. So: no soap, no shampoo, no shower.",
+   "sk": "Mydlo im škodí. Takže žiadne mydlo, žiadny šampón, žiadna sprcha.",
+   "action": "shock",
+   "prop": "🧼"
+  },
+  {
+   "en": "Twist: a New York Times reporter stood right next to him. No smell.",
+   "sk": "Zvrat: reportérka New York Times stála hneď pri ňom. Nič necítila.",
+   "action": "shock",
+   "prop": "👃"
+  },
+  {
+   "en": "He even co-founded a company that sells the bacteria spray.",
+   "sk": "Dokonca spoluzaložil firmu, ktorá ten baktériový sprej predáva.",
+   "action": "happy",
+   "prop": "🏢"
+  },
+  {
+   "en": "But he still washes his hands before eating. Germs still spread.",
+   "sk": "Ruky si však pred jedlom umýva. Kvôli chorobám.",
+   "action": "think",
+   "prop": "🙌"
+  },
+  {
+   "en": "Even he admits: it still needs proper clinical trials.",
+   "sk": "Aj on priznáva: chýbajú poriadne klinické štúdie.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "So can you live without showers? One man did. Your friends might disagree.",
+   "sk": "Bez sprchy sa dá žiť? Jeden muž to skúsil. Kamaráti možno nebudú nadšení.",
+   "action": "think",
+   "prop": "🤔"
+  },
+  {
+   "en": "Don't try this at home. Seriously, shower.",
+   "sk": "Neskúšaj to doma. Vážne, osprchuj sa.",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

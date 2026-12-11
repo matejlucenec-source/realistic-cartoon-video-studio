@@ -1,0 +1,101 @@
+{
+ "langs": [
+  "sk"
+ ],
+ "topic": "Čo keby bos Sátor stále žil?",
+ "main_draw": "a black fedora hat lying on a dusty wooden table",
+ "slug": "sator_zije",
+ "title_sk": "Čo keby bos Sátor stále žil? 😳",
+ "hook_sk": "SÁTOR ŽIJE?",
+ "thumb_sk": "TELO SA NENAŠLO",
+ "desc_sk": "Polícia tvrdí, že bosa sátorovcov zabili v roku 2010. Telo sa však nikdy nenašlo a jeden muž na súde kričal, že Sátor žije. Len overené fakty.",
+ "hashtags_sk": "#slovensko #mafia #pribehy #zaujimavosti #shorts",
+ "sources": [
+  "https://spectator.sme.sk/c/23118289/more-details-emerge-about-slovakias-bloodiest-killing.html",
+  "https://sita.sk/hrobar-zo-skupiny-satorovcov-sa-postavil-pred-sud-na-krku-ma-kradez-ale-aj-pat-vrazd/",
+  "https://www.noviny.sk/krimi/645388-hrobar-gangu-sarorovci-lehel-horvath-dostal-dozivotie",
+  "https://www.teraz.sk/slovensko/j-ivor-masaker-vo-fontane-bol-najmaso/385860-clanok.html",
+  "https://www.noviny.sk/krimi/740062-najmasovejsia-vrazda-na-slovensku-ma-rozuzlenie-suvisi-s-vrazdou-v-budapesti-ktora-jej-predchadzala",
+  "https://www.startitup.sk/?p=987455",
+  "https://sita.sk/hrobarovi-z-gangu-satorovcov-zrusili-sud-dozivotny-trest-vo-vazeni-si-nakoniec-odsedi-20-rokov-videofoto/"
+ ],
+ "beats": [
+  {
+   "sk": "Čo keby bos Ľudovít Sátor stále žil?",
+   "action": "intro",
+   "prop": "🎩"
+  },
+  {
+   "sk": "Polícia tvrdí, že je mŕtvy od decembra 2010. Lenže telo sa nikdy nenašlo.",
+   "action": "think",
+   "prop": "❓"
+  },
+  {
+   "sk": "Sátor viedol gang z Dunajskej Stredy. Patril k najbrutálnejším na Slovensku.",
+   "action": "think",
+   "prop": "🏚️",
+   "scene": "a quiet small town square at dusk with old buildings and a dark sky",
+   "mood": "think"
+  },
+  {
+   "sk": "Polícia v súvislosti s nimi vyšetrovala vyše päťdesiat vrážd.",
+   "action": "shock",
+   "prop": "📁",
+   "number": {
+    "to": 50,
+    "suffix": "+"
+   }
+  },
+  {
+   "sk": "Marec 1999, bar Fontána: desať členov súperiaceho gangu neprežilo.",
+   "action": "clock",
+   "prop": "🕯️",
+   "punch": "1999"
+  },
+  {
+   "sk": "Podľa vyšetrovateľov to objednal práve Sátor.",
+   "action": "think",
+   "prop": "🔎"
+  },
+  {
+   "sk": "Skončil rukou vlastných ľudí. December 2010, farma pri Dunajskej Strede.",
+   "action": "shock",
+   "prop": "🌾",
+   "punch": "2010"
+  },
+  {
+   "sk": "Telo vraj zakopali bagrom. Potom ho zo strachu pred políciou viackrát premiestnili.",
+   "action": "think",
+   "prop": "🚜",
+   "scene": "a yellow excavator on an empty muddy field at night under the moon",
+   "mood": "shock"
+  },
+  {
+   "sk": "Zvrat: muž, ktorý vypovedal, že ho zastrelil, pri rozsudku vyhlásil: Sátor žije!",
+   "action": "shock",
+   "prop": "😱",
+   "scene": "a courtroom with a judge bench and a stick figure shouting with raised arms",
+   "mood": "angry"
+  },
+  {
+   "sk": "Neskôr tvrdil, že sa Sátor niekde skrýva.",
+   "action": "think",
+   "prop": "🫥"
+  },
+  {
+   "sk": "Mimochodom, ten istý muž raz na súde posmešne vyhlásil, že zabil aj Kennedyho.",
+   "action": "shock",
+   "prop": "🤨"
+  },
+  {
+   "sk": "Takže žije? Žiadny dôkaz. Polícia hovorí o vražde, len telo stále chýba.",
+   "action": "think",
+   "prop": "❓"
+  },
+  {
+   "sk": "Sleduj ma pre ďalšie príbehy zo Slovenska!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

@@ -182,7 +182,7 @@ def main():
     def prop_of(i, b):
         return objs.get(i) or (main if (i == 0 or b.get('action') in FOOD) else None) or b.get('prop') or main or fallback
     res = {'videos': {}}
-    for lang in ('en', 'sk'):
+    for lang in (script.get('langs') or ('en', 'sk')):   # "langs": ["sk"] = Slovak-only Short (owner, 2026-12-11)
         name = f'stick_{slug}_{lang}'; work = os.path.join(KR, 'videos', name)
         shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
         lines = [{'text': b[lang], **({'rate': 1.25} if i == 0 else {})} for i, b in enumerate(beats)]

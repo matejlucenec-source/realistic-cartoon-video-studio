@@ -66,6 +66,11 @@ Good example (shape and tone, do not submit it as-is): `stickman/example_good.js
 }
 ```
 
+## Slovak-only Shorts (owner, 2026-12-11)
+Add `"langs": ["sk"]` to make ONLY the Slovak video (Slovak stories: business, Slovak mafia, Slovak events). Then every beat has only
+`"sk"` and the script only `title_sk`, `hook_sk`, `thumb_sk`, `desc_sk`, `hashtags_sk`. Without `langs` the Short is EN + SK as before.
+`punch` is shared by both languages: use numbers or words that read in both (e.g. "2004", "-10 KG"), never English-only words in an EN + SK script.
+
 ## Rules
 - **Any interesting topic**: "What if you ate 1 kg of ketchup?", "What if you won the lottery (10,000 €)?",
   "What if you put water in a car's fuel tank?", "What if you never slept?"...

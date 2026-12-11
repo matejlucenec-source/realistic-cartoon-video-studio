@@ -1,0 +1,122 @@
+{
+ "topic": "What if you ate only potatoes for a whole year?",
+ "main_draw": "a big pile of brown potatoes",
+ "slug": "potatoes_year",
+ "title_en": "What If You Ate Only Potatoes for a Year? 🥔",
+ "title_sk": "Čo ak by si rok jedol len zemiaky? 🥔",
+ "hook_en": "ONLY POTATOES. 365 DAYS.",
+ "hook_sk": "LEN ZEMIAKY. 365 DNÍ.",
+ "thumb_en": "365 DAYS OF POTATOES",
+ "thumb_sk": "365 DNÍ ZEMIAKY",
+ "desc_en": "In 2016 an Australian dad ate nothing but potatoes for a whole year. Here's what happened to his body. Don't try this without a doctor.",
+ "desc_sk": "Austrálsky otec v roku 2016 celý rok nejedol nič okrem zemiakov. Toto sa stalo s jeho telom. Neskúšaj to bez lekára.",
+ "hashtags_en": "#whatif #science #facts #humanbody #shorts",
+ "hashtags_sk": "#zaujimavosti #fakty #veda #slovensko #shorts",
+ "sources": [
+  "https://www.nzherald.co.nz/the-country/news/experts-reveal-how-you-can-survive-a-one-year-potato-diet/P5Z3TZY752NKZOKALDWUN25BGU",
+  "https://au.news.yahoo.com/potato-only-diet-helped-melbourne-084145522.html",
+  "https://www.ctvnews.ca/lifestyle/i-feel-amazing-melbourne-dad-embarks-on-year-long-potato-only-diet-1.2772034",
+  "https://www.yahoo.com/lifestyle/man-ate-only-potatoes-1-142500797.html",
+  "https://nzherald.co.nz/lifestyle/andrew-taylor-eats-nothing-but-potatoes-for-a-year-to-cure-his-food-addiction/IHGIX6ABWGHASWCPO5KYWP7D3Q"
+ ],
+ "beats": [
+  {
+   "en": "What if you ate only potatoes for a whole year?",
+   "sk": "Čo ak by si celý rok jedol iba zemiaky?",
+   "action": "intro",
+   "prop": "🥔"
+  },
+  {
+   "en": "One Australian dad actually did it, starting January first, 2016.",
+   "sk": "Jeden austrálsky otec to naozaj spravil. Od prvého januára 2016.",
+   "action": "think",
+   "prop": "📅",
+   "scene": "a smiling stick figure dad in a small kitchen surrounded by big sacks of potatoes",
+   "mood": "happy"
+  },
+  {
+   "en": "On day one, he weighed almost 152 kilos.",
+   "sk": "Prvý deň vážil skoro 152 kíl.",
+   "action": "shock",
+   "prop": "⚖️",
+   "number": {
+    "to": 152,
+    "suffix": " kg"
+   }
+  },
+  {
+   "en": "Boiled, baked, mashed: potatoes for breakfast, lunch and dinner.",
+   "sk": "Varené, pečené, pyré: zemiaky na raňajky, obed aj večeru.",
+   "action": "eat",
+   "prop": "🥔"
+  },
+  {
+   "en": "He ate three to four kilos of potatoes every single day.",
+   "sk": "Každý deň zjedol tri až štyri kilá zemiakov.",
+   "action": "stat",
+   "prop": "🥔",
+   "count": 16
+  },
+  {
+   "en": "Month one: ten kilos gone. And he didn't even work out.",
+   "sk": "Prvý mesiac: mínus desať kíl. A to vôbec necvičil.",
+   "action": "clock",
+   "prop": "🏃",
+   "punch": "-10 KG"
+  },
+  {
+   "en": "His trick: sweet potatoes too, plus soy milk with added calcium.",
+   "sk": "Jeho trik: aj batáty a sójové mlieko s pridaným vápnikom.",
+   "action": "think",
+   "prop": "🍠",
+   "draw": "an orange sweet potato"
+  },
+  {
+   "en": "He said his joint pain from old football injuries went away.",
+   "sk": "Tvrdil, že ho prestali bolieť kĺby po starých futbalových zraneniach.",
+   "action": "happy",
+   "prop": "⚽"
+  },
+  {
+   "en": "Plot twist: he said the potatoes even helped his depression.",
+   "sk": "Zvrat: vraj mu zemiaky pomohli aj s depresiou.",
+   "action": "shock",
+   "prop": "🧠"
+  },
+  {
+   "en": "Near the end: under 100 kilos. That's 52 kilos gone.",
+   "sk": "Na konci roka: necelých sto kíl. Celkovo mínus 52 kíl.",
+   "action": "happy",
+   "prop": "🎉",
+   "number": {
+    "to": 52,
+    "prefix": "-",
+    "suffix": " kg"
+   }
+  },
+  {
+   "en": "But dietitians warned: one food all year can miss important nutrients.",
+   "sk": "Dietológovia však varovali: strave z jediného jedla chýbajú dôležité živiny.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "So yes, you can survive a year on potatoes. He did.",
+   "sk": "Takže áno, rok na zemiakoch sa dá prežiť. On to dokázal.",
+   "action": "think",
+   "prop": "🥔"
+  },
+  {
+   "en": "Don't try this without a doctor!",
+   "sk": "Neskúšaj to bez lekára!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

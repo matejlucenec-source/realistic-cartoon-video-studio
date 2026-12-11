@@ -1,0 +1,112 @@
+{
+ "topic": "What if you ate a polar bear's liver?",
+ "main_draw": "a plate with a big slice of cooked liver",
+ "slug": "polar_bear_liver",
+ "title_en": "What If You Ate Polar Bear Liver? 🐻‍❄️",
+ "title_sk": "Čo ak zješ pečeň ľadového medveďa? 🐻‍❄️",
+ "hook_en": "POLAR BEAR LIVER?!",
+ "hook_sk": "PEČEŇ ĽADOVÉHO MEDVEĎA?!",
+ "thumb_en": "YOUR SKIN PEELS OFF",
+ "thumb_sk": "KOŽA SA OLÚPE",
+ "desc_en": "Arctic hunters never eat it. Hungry explorers did, and their skin started peeling off. The culprit is a vitamin you need to live.",
+ "desc_sk": "Lovci v Arktíde ju nikdy nejedia. Hladní polárnici áno a začala sa im lúpať koža. Vinníkom je vitamín, bez ktorého nemôžeš žiť.",
+ "hashtags_en": "#whatif #science #facts #animals #shorts",
+ "hashtags_sk": "#zaujimavosti #fakty #veda #zvierata #shorts",
+ "sources": [
+  "https://journalhosting.ucalgary.ca/index.php/arctic/article/download/67084/50997/188829",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1257872",
+  "https://en.wikipedia.org/wiki/Liver_as_food",
+  "https://www.sciencehistory.org/stories/disappearing-pod/death-by-nutrition/",
+  "https://www.pharmacytimes.com/view/monday-pharmaceutical-mystery-july-27"
+ ],
+ "beats": [
+  {
+   "en": "What happens if you eat a polar bear's liver?",
+   "sk": "Čo sa stane, ak zješ pečeň ľadového medveďa?",
+   "action": "intro",
+   "prop": "🐻‍❄️"
+  },
+  {
+   "en": "In the Arctic, local hunters have a strict rule: never eat it.",
+   "sk": "Lovci v Arktíde majú prísne pravidlo: túto pečeň nikdy nejedz.",
+   "action": "think",
+   "prop": "☝️",
+   "scene": "a stick figure hunter in fur clothing on snowy ice wagging his finger, a polar bear far behind",
+   "mood": "point"
+  },
+  {
+   "en": "Hungry explorers ignored that rule. Big mistake.",
+   "sk": "Hladní polárnici to pravidlo ignorovali. Veľká chyba.",
+   "action": "eat",
+   "prop": "🍽️"
+  },
+  {
+   "en": "Soon after the meal: nausea, vomiting and a pounding headache.",
+   "sk": "Krátko po jedle: nevoľnosť, zvracanie a strašná bolesť hlavy.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "Then the skin starts peeling off, like a terrible sunburn.",
+   "sk": "Potom sa začne lúpať koža, ako po strašnom spálení od slnka.",
+   "action": "shock",
+   "prop": "😱"
+  },
+  {
+   "en": "Over a century ago, sailor Alexander Konrad wrote about it on the Arctic ice.",
+   "sk": "Pred vyše sto rokmi o tom písal námorník Alexander Konrad na arktickom ľade.",
+   "action": "think",
+   "prop": "📓",
+   "scene": "a stick figure sailor in a thick coat writing in a diary in a snowy camp",
+   "mood": "sad"
+  },
+  {
+   "en": "Decades later, a Norwegian doctor, Kåre Rodahl, solved the mystery.",
+   "sk": "O desaťročia neskôr záhadu vyriešil nórsky lekár Kåre Rodahl.",
+   "action": "doctor",
+   "prop": "🔬"
+  },
+  {
+   "en": "The poison? Vitamin A. The same vitamin you need to live.",
+   "sk": "Jed? Vitamín A. Ten istý vitamín, ktorý potrebuješ na život.",
+   "action": "shock",
+   "prop": "💊",
+   "draw": "a big yellow vitamin capsule"
+  },
+  {
+   "en": "Polar bears store huge amounts of it in their liver.",
+   "sk": "Ľadové medvede si ho v pečeni ukladajú v obrovskom množstve.",
+   "action": "xray",
+   "prop": "🐻‍❄️",
+   "draw": "a polar bear standing on an ice floe"
+  },
+  {
+   "en": "Scientists estimated about 500 grams could be a toxic dose for a person.",
+   "sk": "Vedci odhadli, že pre človeka môže byť toxických asi päťsto gramov tejto pečene.",
+   "action": "shock",
+   "prop": "⚖️",
+   "number": {
+    "to": 500,
+    "suffix": " g"
+   }
+  },
+  {
+   "en": "Weird detail: some livers were poisonous, others weren't at all.",
+   "sk": "Zvláštne: niektoré pečene boli jedovaté, iné vôbec nie.",
+   "action": "think",
+   "prop": "🎲"
+  },
+  {
+   "en": "So eat polar bear liver, and your skin may literally peel off.",
+   "sk": "Takže ak zješ pečeň ľadového medveďa, koža sa ti môže doslova olúpať.",
+   "action": "shock",
+   "prop": "😬"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

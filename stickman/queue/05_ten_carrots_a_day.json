@@ -1,0 +1,113 @@
+{
+ "topic": "What if you ate ten carrots every day?",
+ "main_draw": "a big bunch of fresh orange carrots with green tops",
+ "slug": "ten_carrots_a_day",
+ "title_en": "What If You Ate 10 Carrots a Day? 🥕",
+ "title_sk": "Čo ak zješ 10 mrkiev denne? 🥕",
+ "hook_en": "10 CARROTS. EVERY DAY.",
+ "hook_sk": "10 MRKIEV. KAŽDÝ DEŇ.",
+ "thumb_en": "TURNING ORANGE?!",
+ "thumb_sk": "ZOORANŽOVIEŠ?!",
+ "desc_en": "Eat enough carrots and your skin really can turn orange. And the night vision story? That came from World War II.",
+ "desc_sk": "Keď zješ dosť mrkvy, koža ti naozaj môže zoranžovieť. A to nočné videnie? To pochádza z druhej svetovej vojny.",
+ "hashtags_en": "#whatif #science #facts #humanbody #shorts",
+ "hashtags_sk": "#zaujimavosti #fakty #veda #slovensko #shorts",
+ "sources": [
+  "https://health.clevelandclinic.org/carotenemia",
+  "https://www.ncbi.nlm.nih.gov/books/NBK534878/",
+  "https://www.britannica.com/story/can-eating-too-many-carrots-make-your-skin-turn-orange",
+  "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/"
+ ],
+ "beats": [
+  {
+   "en": "What happens if you eat ten carrots every single day?",
+   "sk": "Čo sa stane, ak budeš jesť desať mrkiev každý deň?",
+   "action": "intro",
+   "prop": "🥕"
+  },
+  {
+   "en": "Crunch. One medium carrot has about four milligrams of beta-carotene.",
+   "sk": "Chrum. Jedna stredná mrkva má asi štyri miligramy betakaroténu.",
+   "action": "eat",
+   "prop": "🥕"
+  },
+  {
+   "en": "Ten a day? That's about forty milligrams, every day.",
+   "sk": "Desať denne? To je asi štyridsať miligramov, každý deň.",
+   "action": "stat",
+   "prop": "🥕",
+   "count": 10
+  },
+  {
+   "en": "Your body can't use it all. The pigment starts building up in your skin.",
+   "sk": "Telo to všetko nespotrebuje. Pigment sa začne ukladať v koži.",
+   "action": "xray",
+   "prop": "🧡"
+  },
+  {
+   "en": "A few weeks later, look at your palms.",
+   "sk": "O pár týždňov sa pozri na dlane.",
+   "action": "clock",
+   "prop": "✋"
+  },
+  {
+   "en": "They're turning orange! Your soles too, even your nose.",
+   "sk": "Oranžovejú! Aj chodidlá, ba dokonca aj nos.",
+   "action": "shock",
+   "prop": "😱",
+   "scene": "two cartoon hands held up with bright orange palms",
+   "mood": "shock"
+  },
+  {
+   "en": "Doctors call it carotenemia. It was first described in 1919.",
+   "sk": "Lekári tomu hovoria karotenémia. Prvýkrát ju opísali v roku 1919.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "Unlike jaundice, the whites of your eyes stay white.",
+   "sk": "Rozdiel od žltačky: bielka očí ti ostanú biele.",
+   "action": "think",
+   "prop": "👀"
+  },
+  {
+   "en": "Good news: it's usually harmless, and it fades once you cut back.",
+   "sk": "Dobrá správa: zvyčajne je to neškodné, a keď prestaneš, zmizne to.",
+   "action": "happy",
+   "prop": "✅"
+  },
+  {
+   "en": "Little kids get it most, from all that mashed carrot baby food.",
+   "sk": "Najčastejšie to majú malé deti, z mrkvových príkrmov.",
+   "action": "think",
+   "prop": "🍼",
+   "draw": "a small jar of orange mashed baby food with a spoon"
+  },
+  {
+   "en": "Twist: carrots won't give you night vision. That was wartime propaganda!",
+   "sk": "Zvrat: nočné videnie ti mrkva nedá. To bola vojnová propaganda!",
+   "action": "shock",
+   "prop": "🌙",
+   "scene": "an old 1940s propeller fighter plane flying at night under a full moon",
+   "mood": "wow"
+  },
+  {
+   "en": "Britain hid its new radar by claiming its pilots just ate lots of carrots.",
+   "sk": "Briti tak tajili nový radar: vraj ich piloti len jedia veľa mrkvy.",
+   "action": "think",
+   "prop": "📡"
+  },
+  {
+   "en": "So ten carrots a day? No night vision. You'll just turn orange.",
+   "sk": "Takže desať mrkiev denne? V tme neuvidíš, len trochu oranžovieš.",
+   "action": "happy",
+   "prop": "🥕"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "langs": [
+  "sk"
+ ],
+ "topic": "Prečo je Lidl na Slovensku taký obľúbený?",
+ "main_draw": "a shopping cart full of groceries",
+ "slug": "preco_lidl",
+ "title_sk": "Prečo je Lidl na Slovensku taký obľúbený? 🛒",
+ "hook_sk": "PREČO PRÁVE LIDL?",
+ "thumb_sk": "MENO ZA 1000 MARIEK",
+ "desc_sk": "Prišiel ako posledný a dnes je jednotka. Prečo je Lidl na Slovensku taký úspešný a odkiaľ má vlastne meno? Fakty z výročných správ a médií.",
+ "hashtags_sk": "#slovensko #biznis #zaujimavosti #fakty #shorts",
+ "sources": [
+  "https://sita.sk/vpotravinarstve/lidl-posobi-na-slovensku-uz-20-rokov-a-stal-jednotkou-na-trhu-do-segmentu-vsak-prichadza-konkurent/",
+  "https://www.noviny.sk/slovensko/705357-uz-18-rokov-spravna-volba-pre-slovakov-prinos-lidla-pre-nasu-ekonomiku-je-takmer-1-600-000-000-rocne",
+  "https://en.wikipedia.org/wiki/Lidl",
+  "https://www.startitup.sk/slovaci-si-zvolili-najoblubenejsie-privatne-znacky-potravin-toto-su-ich-favoriti-v-roku-2025/",
+  "https://www.teraz.sk/ekonomika/podnikanie-ktore-sa-oplati/910364-clanok.html",
+  "https://www.esmmagazine.com/retail/top-5-supermarket-retail-chains-in-slovakia-238303",
+  "https://www.teraz.sk/najnovsie/finstat-jednotkou-na-trhu-je-lidl-ret/739218-clanok.html"
+ ],
+ "beats": [
+  {
+   "sk": "Prečo je Lidl na Slovensku taký obľúbený?",
+   "action": "intro",
+   "prop": "🛒"
+  },
+  {
+   "sk": "Rok 2004: Lidl prichádza ako posledný z veľkých reťazcov.",
+   "action": "clock",
+   "prop": "📅",
+   "punch": "2004"
+  },
+  {
+   "sk": "Slovo diskont vtedy Slovákom nič nehovorilo.",
+   "action": "think",
+   "prop": "🤷"
+  },
+  {
+   "sk": "Ráno o siedmej otvorí naraz štrnásť predajní.",
+   "action": "happy",
+   "prop": "🏪",
+   "number": {
+    "to": 14
+   },
+   "scene": "a crowd of stick figures waiting in front of a new supermarket entrance at sunrise",
+   "mood": "wow"
+  },
+  {
+   "sk": "Ale počkaj. Odkiaľ je vôbec to meno?",
+   "action": "think",
+   "prop": "❓"
+  },
+  {
+   "sk": "Majiteľ nechcel obchody nazvať Schwarz-Markt. Po nemecky to znie ako čierny trh.",
+   "action": "shock",
+   "prop": "🖤"
+  },
+  {
+   "sk": "Meno Lidl preto kúpil od bývalého učiteľa Ludwiga Lidla. Za tisíc mariek.",
+   "action": "happy",
+   "prop": "💰",
+   "number": {
+    "to": 1000,
+    "suffix": " DM"
+   }
+  },
+  {
+   "sk": "Prvý trik: vlastné značky. Tvoria viac ako sedemdesiat percent sortimentu.",
+   "action": "think",
+   "prop": "🏷️",
+   "number": {
+    "to": 70,
+    "suffix": " %"
+   }
+  },
+  {
+   "sk": "Má ich vyše stodvadsať. Podľa Lidla práve preto môžu byť lacnejšie.",
+   "action": "stat",
+   "prop": "🏷️",
+   "count": 12
+  },
+  {
+   "sk": "Druhý trik: menší výber a tovar rovno z kartónov či paliet.",
+   "action": "think",
+   "prop": "📦",
+   "scene": "supermarket shelves with products sold straight from open cardboard boxes on wooden pallets",
+   "mood": "point"
+  },
+  {
+   "sk": "Výsledok? Jednotka trhu, za rok 2024 tržby dve celé šestnásť miliardy eur.",
+   "action": "happy",
+   "prop": "🥇"
+  },
+  {
+   "sk": "Dnes má 175 predajní v 77 zo 79 okresov.",
+   "action": "stat",
+   "prop": "🏪",
+   "count": 18
+  },
+  {
+   "sk": "Takže: vlastné značky a jednoduché predajne. A zvrat? Kaufland má toho istého majiteľa.",
+   "action": "shock",
+   "prop": "😮",
+   "scene": "two different supermarket buildings side by side connected by one big red ribbon",
+   "mood": "wow"
+  },
+  {
+   "sk": "Sleduj ma, nabudúce ďalší obchod, ktorý poznáš!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

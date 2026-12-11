@@ -1,0 +1,109 @@
+{
+ "langs": [
+  "sk"
+ ],
+ "topic": "Ako vznikla Alza?",
+ "main_draw": "an old beige 1990s desktop computer with a boxy monitor",
+ "slug": "ako_vznikla_alza",
+ "title_sk": "Ako vznikla Alza? 💻",
+ "hook_sk": "Z INTERNÁTU NA JEDNOTKU",
+ "thumb_sk": "IZBA Č. 710",
+ "desc_sk": "Najväčší e-shop v Česku aj na Slovensku začal v jednej internátnej izbe. Príbeh Alzy z overených zdrojov.",
+ "hashtags_sk": "#slovensko #biznis #zaujimavosti #fakty #shorts",
+ "sources": [
+  "https://forbes.cz/byznys-s-cukrem-i-nedopalky-jak-ales-zavoral-vybudoval-nejvetsi-cesky-e-shop/",
+  "https://cc.cz/nejvetsi-cesky-e-shop-slavi-tricatiny-postupem-let-je-alza-tajemnejsi-nez-kdysi/",
+  "https://cc.cz/alza-vladne-i-na-slovensku-vyrostla-na-15-miliard-a-reaguje-na-cinska-trziste-cenou-souperit-nebudeme/",
+  "https://forbes.cz/alza-slavi-historicke-trzby-a-cisty-zisk-23-miliardy-korun-navrat-k-normalu-rika-zakladatel-zavoral/"
+ ],
+ "beats": [
+  {
+   "sk": "Ako vznikla Alza, jednotka českých aj slovenských e-shopov?",
+   "action": "intro",
+   "prop": "💻"
+  },
+  {
+   "sk": "Na začiatku je chlapec z dedinky České Meziříčí vo východných Čechách.",
+   "action": "think",
+   "prop": "🏡",
+   "scene": "a small Czech village with a church tower and green fields",
+   "mood": "happy"
+  },
+  {
+   "sk": "Ako dieťa predával limonádu. Aj ohorky cigariet, ktoré pozbieral po koncertoch.",
+   "action": "shock",
+   "prop": "🍋"
+  },
+  {
+   "sk": "Rok 1994: pár dní po osemnástke si vybaví živnosť.",
+   "action": "clock",
+   "prop": "📄",
+   "punch": "1994"
+  },
+  {
+   "sk": "Rodičia mu požičajú štyridsaťsedemtisícštyristo českých korún na výkonnejší počítač.",
+   "action": "happy",
+   "prop": "💵",
+   "number": {
+    "to": 47400,
+    "suffix": " Kč"
+   }
+  },
+  {
+   "sk": "Rozoberie ho a zistí: počítač sa dá poskladať z kúpených dielov.",
+   "action": "think",
+   "prop": "🔧",
+   "draw": "computer parts: a motherboard, a hard drive and a fan"
+  },
+  {
+   "sk": "Firmu vedie z internátnej izby číslo 710 v Prahe.",
+   "action": "shock",
+   "prop": "🚪",
+   "scene": "a tiny student dorm room stacked full of computer boxes and parts",
+   "mood": "wow"
+  },
+  {
+   "sk": "Volá sa Alzasoft. AL ako Aleš, ZA ako Zavoral.",
+   "action": "think",
+   "prop": "🔤",
+   "punch": "AL + ZA"
+  },
+  {
+   "sk": "V roku 1998 otvorí obchod v Holešoviciach. Rady ľudí, peniaze v krabici od topánok.",
+   "action": "shock",
+   "prop": "👟",
+   "scene": "a shoebox full of banknotes on a shop counter with a long line of customers",
+   "mood": "wow"
+  },
+  {
+   "sk": "V roku 2024 už mala 3 600 AlzaBoxov v štyroch krajinách.",
+   "action": "stat",
+   "prop": "📦",
+   "count": 16
+  },
+  {
+   "sk": "Slovenská Alza utŕžila za rok 2025 vyše 620 miliónov eur.",
+   "action": "happy",
+   "prop": "🇸🇰",
+   "number": {
+    "to": 620,
+    "suffix": " mil. €"
+   }
+  },
+  {
+   "sk": "Zvrat: skupinu ovládajú investori cez firmu na Cypre. Na čele je stále Zavoral.",
+   "action": "shock",
+   "prop": "🏝️"
+  },
+  {
+   "sk": "Takže Alza vznikla z lacných dielov, požičaných peňazí a jednej internátnej izby.",
+   "action": "think",
+   "prop": "✅"
+  },
+  {
+   "sk": "Sleduj ma, nabudúce ďalšia firma, ktorú poznáš!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

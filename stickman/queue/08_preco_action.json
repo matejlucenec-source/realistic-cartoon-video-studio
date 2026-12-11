@@ -1,0 +1,107 @@
+{
+ "langs": [
+  "sk"
+ ],
+ "topic": "Prečo je Action taký lacný?",
+ "main_draw": "a shopping basket full of cheap colorful household items",
+ "slug": "preco_action",
+ "title_sk": "Prečo je Action taký lacný? 🛍️",
+ "hook_sk": "PREČO TAK LACNO?",
+ "thumb_sk": "POD 2 EURÁ?!",
+ "desc_sk": "Reťazec, ktorý začal v bývalom starožitníctve v holandskom mestečku, má dnes vyše 3 300 predajní. Takto Action drží ceny dole. Fakty z výročnej správy firmy.",
+ "hashtags_sk": "#slovensko #biznis #zaujimavosti #fakty #shorts",
+ "sources": [
+  "https://update.action.com/update2025/the-action-story",
+  "https://company.action.com/?p=5689",
+  "https://en.wikipedia.org/wiki/Action_(store)",
+  "https://company.action.com/wp-content/uploads/2023/03/PressRelease_Slovakia-opening.pdf",
+  "https://spectator.sme.sk/business/c/dutch-discount-retail-chain-enters-slovak-market"
+ ],
+ "beats": [
+  {
+   "sk": "Prečo je Action taký lacný?",
+   "action": "intro",
+   "prop": "🛍️"
+  },
+  {
+   "sk": "Začal v roku 1993 v holandskom Enkhuizene, v bývalom obchode so starožitnosťami.",
+   "action": "think",
+   "prop": "🏺",
+   "scene": "a small old shop with antiques in the window on a Dutch canal street",
+   "mood": "happy"
+  },
+  {
+   "sk": "Koncom roka 2025 mal už tritisíc tristodva predajní v štrnástich krajinách.",
+   "action": "happy",
+   "prop": "🗺️",
+   "number": {
+    "to": 3302
+   }
+  },
+  {
+   "sk": "Len v roku 2025 ich otvoril 384. Viac ako jednu denne!",
+   "action": "clock",
+   "prop": "🏪",
+   "punch": "+384"
+  },
+  {
+   "sk": "Prvý trik: obrovské objemy. Lacnejšia výroba aj doprava.",
+   "action": "stat",
+   "prop": "📦",
+   "count": 20
+  },
+  {
+   "sk": "Druhý trik: obchody mimo drahých nákupných ulíc, kde je nižší nájom.",
+   "action": "think",
+   "prop": "🏬",
+   "scene": "a big simple store building at the edge of a town with a large parking lot",
+   "mood": "point"
+  },
+  {
+   "sk": "Tretí trik: minimum reklamy. Spolieha sa na to, čo si povedia ľudia.",
+   "action": "think",
+   "prop": "🗣️"
+  },
+  {
+   "sk": "V obchode je asi šesťtisíc vecí v štrnástich kategóriách.",
+   "action": "stat",
+   "prop": "🧸",
+   "count": 14
+  },
+  {
+   "sk": "A každý týždeň pribudne stopäťdesiat nových výrobkov.",
+   "action": "shock",
+   "prop": "🆕",
+   "number": {
+    "to": 150
+   }
+  },
+  {
+   "sk": "Viac ako dve tretiny predaných vecí stoja menej ako dve eurá.",
+   "action": "happy",
+   "prop": "💶"
+  },
+  {
+   "sk": "Zvrat: Action mal pri Bratislave obrovský sklad už v roku 2021.",
+   "action": "shock",
+   "prop": "🏭",
+   "scene": "a huge modern logistics warehouse with many trucks at loading docks",
+   "mood": "wow"
+  },
+  {
+   "sk": "Zásoboval z neho Rakúsko aj Nemecko. Prvý slovenský obchod prišiel až v marci 2023.",
+   "action": "think",
+   "prop": "🚚"
+  },
+  {
+   "sk": "Takže lacný je vďaka obrovským nákupom, nižším nájmom a minimálnej reklame.",
+   "action": "think",
+   "prop": "✅"
+  },
+  {
+   "sk": "Sleduj ma, nabudúce ďalší obchod, ktorý poznáš!",
+   "action": "outro",
+   "prop": "👍"
+  }
+ ]
+}

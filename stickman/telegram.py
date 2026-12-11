@@ -22,7 +22,7 @@ if not chat:   # no chat id given: take it from the last message sent to the bot
     if not ids: sys.exit('TELEGRAM_CHAT_ID missing: send any message to your bot first, then run again')
     chat = str(ids[-1]); print('chat id found automatically')
 dur = json.load(open(os.path.join(od, 'result.json')))['duration']
-for l, flag in (('en', '🇬🇧'), ('sk', '🇸🇰')):
+for l, flag in [(l, f) for l, f in (('en', '🇬🇧'), ('sk', '🇸🇰')) if l in (s.get('langs') or ('en', 'sk'))]:
     v = os.path.join(od, f"{s['slug']}_{l}.mp4"); th = os.path.join(od, f"{s['slug']}_{l}_thumb.jpg")
     if os.path.getsize(v) > 48e6:
         small = v.replace('.mp4', '_720.mp4')
