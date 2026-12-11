@@ -84,29 +84,29 @@ def span_frac(path, c, z, Wd, Hd):
     return out
 
 
-def poster(img, focus, l1, l2, W, H, out, grade):
+def poster(img, focus, l1, l2, W, H, out, grade, kicker=''):
     """QL thumbnail / cover: the archive photo itself, darkened, big serif words (not the Nori look)"""
     import cairo
     from PIL import Image, ImageOps, ImageEnhance
     im = Image.open(img).convert('RGB')
-    sc = max(W / im.width, H / im.height) * 1.08
+    sc = max(W / im.width, H / im.height) * 1.3
     im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1))
     x0 = int(min(max(0, focus[0] * im.width - W / 2), im.width - W)); y0 = int(min(max(0, focus[1] * im.height - H / 2), im.height - H))
     im = im.crop((x0, y0, x0 + W, y0 + H))
     if grade in ('sepia', 'bw'):
         g = ImageOps.grayscale(im); im = ImageOps.colorize(g, '#1a120b', '#f3e2c0') if grade == 'sepia' else g.convert('RGB')
-    im = ImageEnhance.Contrast(im).enhance(1.15)
+    im = ImageEnhance.Contrast(im).enhance(1.2); im = ImageEnhance.Brightness(im).enhance(0.72)
     tmp = out + '.base.png'; im.save(tmp)
     s = cairo.ImageSurface.create_from_png(tmp); cr = cairo.Context(s)
     g = cairo.RadialGradient(W / 2, H / 2, min(W, H) * 0.3, W / 2, H / 2, max(W, H) * 0.75)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.75); cr.set_source(g); cr.paint()
     vert = H > W
     band = cairo.LinearGradient(0, 0, 0, H)   # dark band behind the words
-    if vert: band.add_color_stop_rgba(0.55, 0, 0, 0, 0); band.add_color_stop_rgba(0.85, 0, 0, 0, 0.8)
+    if vert: band.add_color_stop_rgba(0.5, 0, 0, 0, 0); band.add_color_stop_rgba(0.72, 0, 0, 0, 0.85); band.add_color_stop_rgba(1, 0, 0, 0, 0.9)
     else: band.add_color_stop_rgba(0.45, 0, 0, 0, 0); band.add_color_stop_rgba(1, 0, 0, 0, 0.85)
     cr.set_source(band); cr.paint()
     cr.select_font_face('Abril Fatface', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
-    fs = W * (0.115 if vert else 0.085); y = H * (0.74 if vert else 0.70)
+    fs = W * (0.115 if vert else 0.085); y = H * (0.73 if vert else 0.68)
     for txt, col in ((l1, (0.97, 0.93, 0.84)), (l2, (0.86, 0.16, 0.13))):
         if not txt: continue
         size = fs
@@ -115,6 +115,11 @@ def poster(img, focus, l1, l2, W, H, out, grade):
         x = (W - e.width) / 2 - e.x_bearing if vert else W * 0.06 - e.x_bearing
         cr.move_to(x + size * 0.04, y + size * 0.04); cr.set_source_rgba(0, 0, 0, 0.8); cr.show_text(txt)
         cr.move_to(x, y); cr.set_source_rgb(*col); cr.show_text(txt); y += size * 1.12
+    if kicker:   # small series line on top: what the story is about (e.g. APOLLO 13)
+        cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ks = W * (0.05 if vert else 0.035); cr.set_font_size(ks)
+        e = cr.text_extents(kicker); kx = (W - e.width) / 2 - e.x_bearing if vert else W * 0.06; ky = H * (0.2 if vert else 0.14)
+        cr.rectangle(kx - ks * 0.4, ky - ks * 1.1, e.x_advance + ks * 0.8, ks * 1.5); cr.set_source_rgb(0.86, 0.16, 0.13); cr.fill()
+        cr.move_to(kx, ky); cr.set_source_rgb(1, 1, 1); cr.show_text(kicker)
     s.write_to_png(out); os.remove(tmp)
 
 
@@ -130,7 +135,10 @@ def main():
         if not os.path.exists(dest) or k not in credits: credits[k] = fetch_image(src, dest)
         print('image', k, credits.get(k))
     json.dump(credits, open(cj, 'w'), indent=1)
-    json.dump(it['script'], open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
+    script = list(it['script'])
+    cta = it.get('cta', 'Follow for a new true story every day.' if short else 'If you want a new true story like this every day, subscribe to the channel.')
+    if cta: script.append(cta)   # owner, 2026-12-11: a follow / subscribe line at the end of every video
+    json.dump(script, open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
     subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--grate', str(it.get('grate', 0.95))], check=True)
     W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json')))
     start = {}
@@ -160,7 +168,7 @@ def main():
     subprocess.run(['python3', os.path.join(HERE, 'stills.py'), proj, '--out', os.path.abspath(video)], check=True)
     th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png')
     poster(os.path.join(proj, 'img', th['img'] + '.jpg'), th.get('focus', [0.5, 0.5]), th.get('l1', ''), th.get('l2', ''),
-           1080 if short else 1280, 1920 if short else 720, pic, it.get('grade', 'sepia'))
+           1080 if short else 1280, 1920 if short else 720, pic, it.get('grade', 'sepia'), th.get('kicker', ''))
     pop = it['popisy'].replace('{CREDITS}', '\n'.join(sorted(set(credits.values()))))
     open(os.path.join(od, 'popisy.md'), 'w', encoding='utf8').write(pop)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video],
