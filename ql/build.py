@@ -155,7 +155,7 @@ def main():
     drone(os.path.join(proj, 'audio', 'music.wav'), end + 1)
     json.dump({'format': 'short' if short else 'long', 'grade': it.get('grade', 'sepia'), 'grain': 0.06, 'vignette': 0.55,
                'flicker': it.get('flicker', 0.0), 'fade': 0.6 if short else 0.8, 'audio': 'audio/vo.wav', 'music': 'audio/music.wav',
-               'music_level': 0.10, 'shots': shots}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
+               'music_level': 0.10, 'captions': 'audio/vo.words.json', 'shots': shots}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
     video = os.path.join(od, f'{slug}.mp4')
     subprocess.run(['python3', os.path.join(HERE, 'stills.py'), proj, '--out', os.path.abspath(video)], check=True)
     th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png')
