@@ -4,17 +4,19 @@
  "grade": "none",
  "grate": 1.0,
  "script": [
-  "Thirty-six seconds after launch, lightning hit the rocket taking three men to the Moon.",
+  "Thirty-six seconds after launch, lightning hit a rocket carrying three men to the Moon.",
   "Then it hit again.",
   "Warning lights everywhere. The data in Mission Control turned into nonsense.",
-  "But one young controller, John Aaron, had seen that pattern before, in training.",
+  "Aborting the mission was a real option.",
+  "But one young controller, John Aaron, had seen that exact mess once before, in a test.",
   {
    "text": "He said: try SCE to AUX.",
    "say": "He said: try S. C. E. to aux."
   },
-  "Alan Bean flipped one small switch, and everything came back.",
+  "Almost nobody in the room knew what that meant.",
+  "Alan Bean did. He flipped one small switch, and the data came back.",
   "Five days later, Apollo 12 landed on the Moon.",
-  "One switch. And one person who remembered it."
+  "All because of one switch, thirty-six seconds after launch."
  ],
  "images": {
   "l1": {
@@ -78,17 +80,6 @@
   ],
   [
    3,
-   "mocr",
-   "in",
-   [
-    0.4,
-    0.45
-   ],
-   1.6,
-   null
-  ],
-  [
-   4,
    "l3",
    "up",
    [
@@ -99,7 +90,29 @@
    null
   ],
   [
-   5,
+   4,
+   "mocr",
+   "in",
+   [
+    0.4,
+    0.45
+   ],
+   1.6,
+   "John Aaron, flight controller"
+  ],
+  [
+   6,
+   "crew",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   null
+  ],
+  [
+   7,
    "crew",
    "in",
    [
@@ -110,7 +123,7 @@
    "Alan Bean"
   ],
   [
-   6,
+   8,
    "surveyor",
    "in",
    [
@@ -121,7 +134,7 @@
    "Ocean of Storms"
   ],
   [
-   7,
+   9,
    "l1",
    "in",
    [
@@ -142,5 +155,6 @@
   "l2": "ONE SWITCH.",
   "kicker": "APOLLO 12"
  },
- "popisy": "# Apollo 12: lightning (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 (Get New Infos)\n### Názov\nLightning Hit Apollo 12. Twice.\n### Popis\nOne flight controller remembered one switch, and the Moon mission went on. #shorts #apollo12 #history\n\n## Instagram\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nTwo lightning strikes in the first minute, and the fix was a single switch nobody had heard of. Would you have known? 👇\n#nasa #space #history #apollo #didyouknow\n\n## TikTok\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nSCE to AUX saved a Moon mission ⚡\n#nasa #space #history #apollo #learnontiktok\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Apollo Flight Journal, Apollo 12 lightning strike (nasa.gov/history/afj/ap12fj/a12-lightningstrike.html); NASA Science, Lightning Strikes Twice; Space.com, Apollo 12 struck by lightning twice.\nFotky (public domain):\n{CREDITS}"
+ "popisy": "# Apollo 12: lightning (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 (Get New Infos)\n### Názov\nApollo 12 Was Hit by Lightning Twice\n### Popis\nApollo 12 was hit by lightning twice in its first minute. One controller remembered a switch almost nobody knew. #Shorts #apollo12 #nasahistory #spacehistory\n\n## YouTube Shorts: pripnutý komentár\n### Text\nSCE = Signal Conditioning Equipment. Switching it to AUX put it on its backup power and brought the readings back. John Aaron had seen the same scrambled data about a year earlier in a test.\n\n## Instagram\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nApollo 12 took two lightning strikes in its first minute, and the fix was one switch almost nobody knew. Would you have remembered it?\n#apollo12 #nasahistory #spacehistory #moonlanding #nasa\n\n## Instagram: pripnutý komentár\n### Text\nThe switch: SCE to AUX. It moved the Signal Conditioning Equipment to backup power. Alan Bean was one of the few who knew where it was.\n\n## TikTok\n### Info\nSúbor: apollo12_lightning_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nLightning hit Apollo 12 twice. One switch saved the Moon landing.\n#apollo12 #nasahistory #spacehistory #moonlanding\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Apollo Flight Journal, Apollo 12 lightning strike (nasa.gov/history/afj/ap12fj/a12-lightningstrike.html); NASA Science, Lightning Strikes Twice; Space.com, Apollo 12 struck by lightning twice.\nFotky (public domain):\n{CREDITS}\n",
+ "hook": "STRUCK BY LIGHTNING. TWICE."
 }

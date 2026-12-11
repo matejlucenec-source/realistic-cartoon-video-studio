@@ -5,12 +5,15 @@
  "grate": 1.0,
  "script": [
   "Three years before the Moon, Neil Armstrong was trapped in a spacecraft spinning almost once every second.",
+  "And it was getting faster.",
   "Gemini 8, March 1966. He had just made the first docking in space.",
   "Then one small thruster got stuck on.",
-  "The spin got faster. Their vision started to blur.",
-  "Armstrong switched to the thrusters meant for the trip home, and stopped the spin.",
-  "The mission had to end early.",
-  "Three years later, that calm pilot walked on the Moon."
+  "Their vision started to blur. They were close to blacking out.",
+  "So Armstrong did something drastic.",
+  "He shut off the main thrusters and fired the ones saved for the trip home.",
+  "The spin stopped.",
+  "But the rules said: mission over. They had to come home early.",
+  "Three years later, that same calm pilot walked on the Moon."
  ],
  "images": {
   "agena": {
@@ -52,6 +55,17 @@
   ],
   [
    1,
+   "agena",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.6,
+   null
+  ],
+  [
+   2,
    "agena2",
    "in",
    [
@@ -62,7 +76,7 @@
    "First docking in space"
   ],
   [
-   2,
+   3,
    "patch",
    "in",
    [
@@ -70,17 +84,6 @@
     0.5
    ],
    1.2,
-   null
-  ],
-  [
-   3,
-   "agena",
-   "left",
-   [
-    0.5,
-    0.5
-   ],
-   1.6,
    null
   ],
   [
@@ -96,6 +99,28 @@
   ],
   [
    5,
+   "pre",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "agena2",
+   "out",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   8,
    "hoist",
    "in",
    [
@@ -106,7 +131,7 @@
    "Western Pacific"
   ],
   [
-   6,
+   9,
    "deck",
    "in",
    [
@@ -127,5 +152,6 @@
   "l2": "ONCE A SECOND.",
   "kicker": "GEMINI 8"
  },
- "popisy": "# Gemini 8: the spin (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 (Get New Infos)\n### Názov\nNeil Armstrong's Spin Before the Moon\n### Popis\nA stuck thruster, a spacecraft spinning almost once a second, and a pilot who stayed calm. #shorts #neilarmstrong #history\n\n## Instagram\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nThree years before the Moon, Neil Armstrong nearly blacked out in orbit. What would you have done? 👇\n#nasa #space #history #neilarmstrong #didyouknow\n\n## TikTok\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThe spin that almost stopped the first Moon walker 🌀\n#nasa #space #history #neilarmstrong #learnontiktok\n\n## Zdroje a fotky\n### Info\nZdroje: NASA, Gemini 8 (nasa.gov); NASA History, On the Shoulders of Titans (SP-4203), Gemini VIII chapter.\nFotky (public domain):\n{CREDITS}"
+ "popisy": "# Gemini 8: the spin (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 (Get New Infos)\n### Názov\nNeil Armstrong Almost Blacked Out in Orbit\n### Popis\nGemini 8, 1966: a stuck thruster spun Neil Armstrong's spacecraft almost once a second. How he stopped it. #Shorts #neilarmstrong #gemini8 #nasahistory\n\n## YouTube Shorts: pripnutý komentár\n### Text\nThe stuck one was thruster number 8. Using the re-entry thrusters fixed the spin, but mission rules then required an early landing, so the flight lasted only about 10 hours.\n\n## Instagram\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nThree years before the Moon, Neil Armstrong was spinning almost once a second in orbit. What would you have tried first?\n#neilarmstrong #gemini8 #nasahistory #spacehistory #nasa\n\n## Instagram: pripnutý komentár\n### Text\nThruster 8 was stuck on. Armstrong switched to the re-entry control system to stop the spin, which by the rules ended the mission early.\n\n## TikTok\n### Info\nSúbor: gemini8_spin_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nNeil Armstrong spinning once a second, three years before the Moon.\n#neilarmstrong #gemini8 #nasahistory #spacehistory\n\n## Zdroje a fotky\n### Info\nZdroje: NASA, Gemini 8 (nasa.gov); NASA History, On the Shoulders of Titans (SP-4203), Gemini VIII chapter.\nFotky (public domain):\n{CREDITS}\n",
+ "hook": "SPINNING ONCE A SECOND."
 }

@@ -136,8 +136,10 @@ def main():
         print('image', k, credits.get(k))
     json.dump(credits, open(cj, 'w'), indent=1)
     script = list(it['script'])
-    cta = it.get('cta', 'Follow for a new true story every day.' if short else 'If you want a new true story like this every day, subscribe to the channel.')
-    if cta: script.append(cta)   # owner, 2026-12-11: a follow / subscribe line at the end of every video
+    # CTA (kreslene-videa CLAUDE.md VIRAL RULES D, owner 2026-12-11): Shorts get NO subscribe/follow ask; the item may set 'cta'
+    # to a bridge to a matching long video or a send prompt, otherwise the loop is the CTA. Long videos keep the subscribe line.
+    cta = it.get('cta', None if short else 'If you want a new true story like this every day, subscribe to the channel.')
+    if cta: script.append(cta)
     json.dump(script, open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
     subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--grate', str(it.get('grate', 0.95))], check=True)
     W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json')))
@@ -149,7 +151,11 @@ def main():
     wps = nw / max(1, speech)
     probs = []
     if wps > 2.9: probs.append(f'hlas je rýchly: {wps:.2f} slov/s (limit 2.9)')
-    if short and not (18 <= end <= 38): probs.append(f'Short má {end:.1f} s (má mať 20-35 s, owner 2026-12-11)')
+    if short and not (24 <= end <= 46): probs.append(f'Short má {end:.1f} s (má mať 25-45 s, cieľ 30-40 s; VIRAL RULES A)')
+    if W[0]['s'] > 0.6: probs.append(f'prvé slovo až v {W[0]["s"]:.1f} s (hook musí začať hneď)')
+    said = ' '.join(w['w'] for w in W).lower()
+    for bad in (('subscribe', 'follow for', 'follow us') if short else ()) + ('welcome back', 'thanks for watching'):
+        if bad in said: probs.append(f'zakázaná fráza "{bad}" (VIRAL RULES B/D)')
     shots = []
     sh = it['shots']
     for i, (s0, key, move, focus, zoom, label) in enumerate(sh):
@@ -163,7 +169,8 @@ def main():
     drone(os.path.join(proj, 'audio', 'music.wav'), end + 1)
     json.dump({'format': 'short' if short else 'long', 'grade': it.get('grade', 'sepia'), 'grain': 0.06, 'vignette': 0.55,
                'flicker': it.get('flicker', 0.0), 'fade': 0.6 if short else 0.8, 'audio': 'audio/vo.wav', 'music': 'audio/music.wav',
-               'music_level': 0.10, 'captions': 'audio/vo.words.json', 'shots': shots}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
+               'music_level': 0.10, 'captions': 'audio/vo.words.json', 'shots': shots,
+               'hook': it.get('hook'), 'hook_until': round(min(4.0, max(2.5, start.get(1, 3.0))), 2)}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
     video = os.path.join(od, f'{slug}.mp4')
     subprocess.run(['python3', os.path.join(HERE, 'stills.py'), proj, '--out', os.path.abspath(video)], check=True)
     th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png')
