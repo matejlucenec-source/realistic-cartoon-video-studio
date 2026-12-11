@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Quietly Legendary worker: one reviewed queue item -> finished video package (owner, 2026-12-11).
+
+    python3 ql/build.py ql/queue/<item>.json out/<slug>
+
+The item (written and fact-checked by Claude, never by an AI writer on the runner):
+  {"slug": "apollo13_short", "kind": "short" | "long", "grade": "sepia" | "bw" | "none", "grate": 0.95,
+   "script": ["sentence", ...],                                    English narration, one entry per sentence
+   "images": {"key": {"nasa": "AS13-62-8929"} | {"commons": "File name.jpg"}},   public domain / CC only
+   "shots": [[first_sentence, "key", "in|out|left|right|up|down", [fx, fy], zoom, "label or null"], ...],
+   "thumb": {"img": "key", "focus": [fx, fy], "l1": "BIG WORDS", "l2": "SECOND LINE"},
+   "popisy": "markdown with ## Platform / ### Info|Názov|Popis|Tagy blocks (telegram_send.py blocks format)"}
+Look = Quietly Legendary like Robert Smalls: archive photos, grade, grain, vignette, slow camera, place/date labels, calm
+narrator (Google Chirp, Charon), soft original drone music. No Nori, no Nori captions, no Nori thumbnails.
+"""
+import json, math, os, subprocess, sys, urllib.request, urllib.parse, time, wave
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = {'User-Agent': 'QuietlyLegendaryBot/1.0 (private video project; github.com/matejlucenec-source)'}
+
+
+def get(url, tries=4):
+    for k in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+        except Exception as e:
+            if k == tries - 1: raise
+            time.sleep(5 * (k + 1))
+
+
+def fetch_image(src, dest):
+    """download one picture; returns its credit line"""
+    if 'nasa' in src:
+        nid = src['nasa']
+        items = []
+        for cand in (nid, nid.lower(), nid.upper()):
+            items = json.loads(get('https://images-api.nasa.gov/search?media_type=image&nasa_id=' + urllib.parse.quote(cand)))['collection']['items']
+            if items: break
+        if not items: raise SystemExit(f'NASA image {nid} not found')
+        files = json.loads(get(items[0]['href']))
+        pick = next((u for suf in ('~orig.jpg', '~large.jpg', '~medium.jpg') for u in files if u.lower().endswith(suf)), None)
+        if not pick: raise SystemExit(f'NASA image {nid}: no jpg')
+        open(dest, 'wb').write(get(pick.replace('http://', 'https://')))
+        return f'NASA ({nid}), public domain'
+    if 'commons' in src:
+        t = 'File:' + src['commons']
+        js = json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata'
+                            '&iiurlwidth=3000&titles=' + urllib.parse.quote(t)))
+        page = next(iter(js['query']['pages'].values()))
+        if 'imageinfo' not in page: raise SystemExit(f'Commons file missing: {t}')
+        ii = page['imageinfo'][0]; md = ii.get('extmetadata', {})
+        lic = md.get('LicenseShortName', {}).get('value', '')
+        if not any(w in lic.lower() for w in ('public domain', 'pd', 'cc0', 'cc by')) or 'nc' in lic.lower() or 'nd' in lic.lower().split('-'):
+            raise SystemExit(f'Commons file {t}: licence "{lic}" not allowed')
+        open(dest, 'wb').write(get(ii.get('thumburl') or ii['url']))
+        import re
+        artist = re.sub('<[^>]+>', '', md.get('Artist', {}).get('value', '')).strip()[:80]
+        return f'{src["commons"]} ({artist + ", " if artist else ""}{lic}, Wikimedia Commons)'
+    raise SystemExit(f'unknown image source {src}')
+
+
+def drone(path, dur, sr=44100):
+    """soft original music bed: slow minor drone with a breathing filter (our own, no licence needed)"""
+    t = np.arange(int(dur * sr)) / sr
+    out = np.zeros_like(t)
+    for f, a in ((55.0, 0.5), (82.41, 0.3), (110.0, 0.25), (130.81, 0.12), (164.81, 0.08)):
+        out += a * np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 0.07 * t * f / 55))
+    out *= 0.55 + 0.45 * np.sin(2 * np.pi * t / 17.0) ** 2
+    fade = np.minimum(1, np.minimum(t / 3.0, (dur - t) / 3.0)).clip(0)
+    out = (out / np.abs(out).max() * 0.6 * fade * 32767).astype(np.int16)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
+
+
+def span_frac(path, c, z, Wd, Hd):
+    """stills.py 'focus' is a fraction of the scroll span: turn a point of the picture (fractions) into it"""
+    from PIL import Image
+    iw, ih = Image.open(path).size; sc = max(Wd / iw, Hd / ih) * z
+    out = []
+    for f, n, D in ((c[0], iw, Wd), (c[1], ih, Hd)):
+        span = n * sc - D
+        out.append(0.5 if span < 1 else round(min(1, max(0, (f * n * sc - D / 2) / span)), 3))
+    return out
+
+
+def poster(img, focus, l1, l2, W, H, out, grade):
+    """QL thumbnail / cover: the archive photo itself, darkened, big serif words (not the Nori look)"""
+    import cairo
+    from PIL import Image, ImageOps, ImageEnhance
+    im = Image.open(img).convert('RGB')
+    sc = max(W / im.width, H / im.height) * 1.08
+    im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1))
+    x0 = int(min(max(0, focus[0] * im.width - W / 2), im.width - W)); y0 = int(min(max(0, focus[1] * im.height - H / 2), im.height - H))
+    im = im.crop((x0, y0, x0 + W, y0 + H))
+    if grade in ('sepia', 'bw'):
+        g = ImageOps.grayscale(im); im = ImageOps.colorize(g, '#1a120b', '#f3e2c0') if grade == 'sepia' else g.convert('RGB')
+    im = ImageEnhance.Contrast(im).enhance(1.15)
+    tmp = out + '.base.png'; im.save(tmp)
+    s = cairo.ImageSurface.create_from_png(tmp); cr = cairo.Context(s)
+    g = cairo.RadialGradient(W / 2, H / 2, min(W, H) * 0.3, W / 2, H / 2, max(W, H) * 0.75)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.75); cr.set_source(g); cr.paint()
+    vert = H > W
+    band = cairo.LinearGradient(0, 0, 0, H)   # dark band behind the words
+    if vert: band.add_color_stop_rgba(0.55, 0, 0, 0, 0); band.add_color_stop_rgba(0.85, 0, 0, 0, 0.8)
+    else: band.add_color_stop_rgba(0.45, 0, 0, 0, 0); band.add_color_stop_rgba(1, 0, 0, 0, 0.85)
+    cr.set_source(band); cr.paint()
+    cr.select_font_face('Abril Fatface', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    fs = W * (0.115 if vert else 0.085); y = H * (0.74 if vert else 0.70)
+    for txt, col in ((l1, (0.97, 0.93, 0.84)), (l2, (0.86, 0.16, 0.13))):
+        if not txt: continue
+        size = fs
+        cr.set_font_size(size); e = cr.text_extents(txt)
+        while e.width > W * 0.9: size *= 0.92; cr.set_font_size(size); e = cr.text_extents(txt)
+        x = (W - e.width) / 2 - e.x_bearing if vert else W * 0.06 - e.x_bearing
+        cr.move_to(x + size * 0.04, y + size * 0.04); cr.set_source_rgba(0, 0, 0, 0.8); cr.show_text(txt)
+        cr.move_to(x, y); cr.set_source_rgb(*col); cr.show_text(txt); y += size * 1.12
+    s.write_to_png(out); os.remove(tmp)
+
+
+def main():
+    item_path, od = sys.argv[1], sys.argv[2]
+    it = json.load(open(item_path, encoding='utf8')); slug, kind = it['slug'], it['kind']
+    short = kind == 'short'; Wd, Hd = (1080, 1920) if short else (1920, 1080)
+    proj = os.path.join('ql_work', slug); os.makedirs(os.path.join(proj, 'img'), exist_ok=True); os.makedirs(od, exist_ok=True)
+    cj = os.path.join(proj, 'img', 'credits.json')
+    credits = json.load(open(cj)) if os.path.exists(cj) else {}
+    for k, src in it['images'].items():
+        dest = os.path.join(proj, 'img', k + '.jpg')
+        if not os.path.exists(dest) or k not in credits: credits[k] = fetch_image(src, dest)
+        print('image', k, credits.get(k))
+    json.dump(credits, open(cj, 'w'), indent=1)
+    json.dump(it['script'], open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
+    subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--grate', str(it.get('grate', 0.95))], check=True)
+    W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json')))
+    start = {}
+    for w in W: start[w['sent']] = min(start.get(w['sent'], 1e9), w['s'])
+    nw = len(W); speech = W[-1]['e'] - W[0]['s']
+    end = W[-1]['e'] + (0.4 if short else 2.5)
+    # checks (CLAUDE.md quality gate): pace and Short length
+    wps = nw / max(1, speech)
+    probs = []
+    if wps > 2.9: probs.append(f'hlas je rýchly: {wps:.2f} slov/s (limit 2.9)')
+    if short and not (35 <= end <= 60): probs.append(f'Short má {end:.1f} s (má mať 35-60 s)')
+    shots = []
+    sh = it['shots']
+    for i, (s0, key, move, focus, zoom, label) in enumerate(sh):
+        t0 = 0.0 if i == 0 else start[s0]
+        t1 = end if i == len(sh) - 1 else start[sh[i + 1][0]]
+        img = os.path.join('img', key + '.jpg')
+        d = {'img': img, 'dur': round(t1 - t0, 3), 'move': move, 'zoom': zoom,
+             'focus': span_frac(os.path.join(proj, img), focus, zoom, Wd, Hd)}
+        if label: d['label'] = label
+        shots.append(d)
+    drone(os.path.join(proj, 'audio', 'music.wav'), end + 1)
+    json.dump({'format': 'short' if short else 'long', 'grade': it.get('grade', 'sepia'), 'grain': 0.06, 'vignette': 0.55,
+               'flicker': it.get('flicker', 0.0), 'fade': 0.6 if short else 0.8, 'audio': 'audio/vo.wav', 'music': 'audio/music.wav',
+               'music_level': 0.10, 'shots': shots}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
+    video = os.path.join(od, f'{slug}.mp4')
+    subprocess.run(['python3', os.path.join(HERE, 'stills.py'), proj, '--out', os.path.abspath(video)], check=True)
+    th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png')
+    poster(os.path.join(proj, 'img', th['img'] + '.jpg'), th.get('focus', [0.5, 0.5]), th.get('l1', ''), th.get('l2', ''),
+           1080 if short else 1280, 1920 if short else 720, pic, it.get('grade', 'sepia'))
+    pop = it['popisy'].replace('{CREDITS}', '\n'.join(sorted(set(credits.values()))))
+    open(os.path.join(od, 'popisy.md'), 'w', encoding='utf8').write(pop)
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video],
+                               capture_output=True, text=True).stdout or 0)
+    json.dump({'slug': slug, 'kind': kind, 'duration': dur, 'words': nw, 'wps': round(wps, 2), 'problems': probs,
+               'credits': credits}, open(os.path.join(od, 'result.json'), 'w'), indent=1, ensure_ascii=False)
+    if probs:
+        print('QA FAILED:', probs); sys.exit(5)
+    open(os.path.join(od, 'KONTROLA_OK'), 'w').write(f'{slug}: {nw} words, {wps:.2f} w/s, {dur:.1f} s\n')
+    print('OK', video, f'{dur:.1f} s')
+
+
+if __name__ == '__main__':
+    main()

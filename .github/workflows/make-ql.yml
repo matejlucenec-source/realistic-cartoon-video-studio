@@ -1,0 +1,82 @@
+name: Quietly Legendary (daily Short, long every 2nd day)
+# Owner, 2026-12-11: the worker makes Quietly Legendary EN every day (Short) and every second day (long video).
+# It only renders items that Claude wrote and fact-checked (ql/queue/<YYYY-MM-DD>_<kind>_<slug>.json); it never writes scripts.
+# An item is due when its date (Bratislava) is today or earlier. Empty queue -> a Telegram note, no video.
+on:
+  schedule:
+    - cron: "37 4 * * *"          # 5:37 Bratislava (winter)
+  push:
+    paths: ["ql/queue/**"]
+  workflow_dispatch:
+concurrency: { group: ql, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Due items
+        run: |
+          TODAY=$(TZ=Europe/Bratislava date +%F)
+          DUE=$(ls ql/queue/*.json 2>/dev/null | sort | awk -F/ -v t="$TODAY" '{d=substr($NF,1,10); if (d<=t) print}' | head -3 | tr '\n' ' ')
+          echo "DUE=$DUE" >> $GITHUB_ENV; echo "due: $DUE"
+          if [ -z "$DUE" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" \
+              --data-urlencode text="⏸ Quietly Legendary: na dnes nie je v zásobníku žiadny skontrolovaný príbeh. Napíš Claudovi: doplň Quietly Legendary." >/dev/null
+          fi
+      - uses: actions/setup-python@v5
+        if: env.DUE != ''
+        with: { python-version: "3.11" }
+      - name: Install
+        if: env.DUE != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -q pycairo "numpy>=2.0.2" scipy pillow soundfile
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
+          mkdir -p ~/.local/share/fonts && cp ql/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key
+      - name: Build, send, archive
+        if: env.DUE != ''
+        run: |
+          set +e; FAILED=""
+          git config user.name "ql-bot" && git config user.email "bot@users.noreply.github.com"
+          for Q in $DUE; do
+            SLUG=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['slug'])" "$Q")
+            OD=out/$SLUG; python3 ql/build.py "$Q" "$OD"; code=$?
+            if [ $code -ne 0 ]; then
+              FAILED="$FAILED $SLUG"
+              python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“ sa nevyrobil (kód $code). Detaily: $RUN_URL" || true
+              continue
+            fi
+            V=$OD/$SLUG.mp4; DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+            SIZE=$(stat -c %s "$V")
+            mkdir -p full && cp "$V" full/
+            if [ "$SIZE" -gt 48000000 ]; then   # Telegram takes 50 MB: send a smaller copy, the full file stays in the run's artifact
+              BR=$(python3 -c "print(int(45*8*1024/float('$DUR') - 128))")
+              ffmpeg -v error -y -i "$V" -c:v libx264 -b:v ${BR}k -pass 1 -an -f null /dev/null && \
+              ffmpeg -v error -y -i "$V" -c:v libx264 -b:v ${BR}k -pass 2 -c:a aac -b:a 128k "$OD/${SLUG}_telegram.mp4" && rm "$V"
+              python3 ql/telegram_send.py text "🎬 Dlhé video $SLUG: do Telegramu ide zmenšená kópia. Plná kvalita na nahranie na YouTube: $RUN_URL (dole Artifacts, 14 dní)." || true
+            fi
+            python3 ql/telegram_send.py package "$OD" || true
+            mkdir -p ql/done && git mv "$Q" "ql/done/$(basename "$Q")"
+            python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(sys.argv[2], r['kind'], round(r['duration'],1),'s')" "$OD/result.json" "$(basename "$Q")" >> ql/done/log.txt
+            git add ql/done && git commit -qm "QL done: $SLUG" && (git push -q || (git pull -q --rebase && git push -q))
+          done
+          [ -z "$FAILED" ] || exit 1
+      - name: Full-quality files
+        if: always() && env.DUE != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: quietly-legendary-${{ github.run_id }}
+          path: |
+            full/*.mp4
+            out/*/*.png
+            out/*/popisy.md
+          retention-days: 14
+          if-no-files-found: ignore
