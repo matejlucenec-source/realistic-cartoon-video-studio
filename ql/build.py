@@ -149,7 +149,7 @@ def main():
     wps = nw / max(1, speech)
     probs = []
     if wps > 2.9: probs.append(f'hlas je rýchly: {wps:.2f} slov/s (limit 2.9)')
-    if short and not (35 <= end <= 60): probs.append(f'Short má {end:.1f} s (má mať 35-60 s)')
+    if short and not (18 <= end <= 38): probs.append(f'Short má {end:.1f} s (má mať 20-35 s, owner 2026-12-11)')
     shots = []
     sh = it['shots']
     for i, (s0, key, move, focus, zoom, label) in enumerate(sh):

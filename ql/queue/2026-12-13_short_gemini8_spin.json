@@ -4,20 +4,13 @@
  "grade": "none",
  "grate": 1.0,
  "script": [
-  "Three years before he walked on the Moon, Neil Armstrong came close to blacking out in a spinning spacecraft.",
-  "March sixteenth, 1966. Gemini 8.",
-  "Armstrong and David Scott had just done something nobody had done before.",
-  "They docked two spacecraft together in orbit.",
-  "Then the pair started to roll.",
-  "Faster, and faster.",
-  "They undocked, but the spin got worse.",
-  "The problem was in their own capsule: one small thruster was stuck on.",
-  "Soon they were turning almost once every second.",
-  "Their vision began to blur.",
-  "Armstrong shut off the main thrusters and used the ones meant for the trip home.",
-  "The spin stopped.",
-  "The rules said the mission now had to end, and it did, after about ten hours.",
-  "Three years later, that calm pilot became the first man on the Moon."
+  "Three years before the Moon, Neil Armstrong was trapped in a spacecraft spinning almost once every second.",
+  "Gemini 8, March 1966. He had just made the first docking in space.",
+  "Then one small thruster got stuck on.",
+  "The spin got faster. Their vision started to blur.",
+  "Armstrong switched to the thrusters meant for the trip home, and stopped the spin.",
+  "The mission had to end early.",
+  "Three years later, that calm pilot walked on the Moon."
  ],
  "images": {
   "agena": {
@@ -59,28 +52,6 @@
   ],
   [
    1,
-   "launch",
-   "up",
-   [
-    0.5,
-    0.5
-   ],
-   1.25,
-   "Launch, 16 March 1966"
-  ],
-  [
-   2,
-   "pre",
-   "in",
-   [
-    0.5,
-    0.45
-   ],
-   1.25,
-   null
-  ],
-  [
-   3,
    "agena2",
    "in",
    [
@@ -88,32 +59,10 @@
     0.5
    ],
    1.35,
-   "Agena target vehicle"
+   "First docking in space"
   ],
   [
-   4,
-   "agena",
-   "left",
-   [
-    0.5,
-    0.5
-   ],
-   1.6,
-   null
-  ],
-  [
-   6,
-   "agena2",
-   "right",
-   [
-    0.5,
-    0.5
-   ],
-   1.7,
-   null
-  ],
-  [
-   7,
+   2,
    "patch",
    "in",
    [
@@ -124,7 +73,18 @@
    null
   ],
   [
-   9,
+   3,
+   "agena",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.6,
+   null
+  ],
+  [
+   4,
    "scott",
    "in",
    [
@@ -132,21 +92,10 @@
     0.4
    ],
    1.25,
-   "David Scott"
+   "David Scott, his co-pilot"
   ],
   [
-   10,
-   "agena",
-   "out",
-   [
-    0.5,
-    0.5
-   ],
-   1.5,
-   null
-  ],
-  [
-   12,
+   5,
    "hoist",
    "in",
    [
@@ -157,7 +106,7 @@
    "Western Pacific"
   ],
   [
-   13,
+   6,
    "deck",
    "in",
    [
