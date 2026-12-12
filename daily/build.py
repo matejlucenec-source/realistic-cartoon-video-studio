@@ -159,10 +159,11 @@ def main(item_path, outdir):
     item = json.load(open(item_path, encoding='utf8'))
     slug = re.sub(r'[^a-z0-9]+', '_', (item['channel'] + '_' + item.get('title', 'short')).lower())[:48].strip('_')
     proj = os.path.abspath(os.path.join(outdir, 'proj')); os.makedirs(proj, exist_ok=True)
-    json.dump([b['say'] for b in item['beats']], open(os.path.join(proj, 'script.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump([{'text': b['say'], 'say': b['tts']} if (b.get('tts') or '').strip() else b['say'] for b in item['beats']],
+              open(os.path.join(proj, 'script.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     lang = item['lang']
     for grate in ('1.0', '1.05') if lang == 'en' else ('1.0',):
-        run(['python3', 'voice.py', proj, '--lang', lang, '--grate', grate])
+        run(['python3', 'voice.py', proj, '--lang', lang, '--grate', grate] + (['--voice', item['voice']] if item.get('voice') else []))
         words = json.load(open(os.path.join(proj, 'audio', 'vo.words.json'), encoding='utf8'))
         if words[-1]['e'] <= 44: break
     json.dump(scenes_for(item, words, proj), open(os.path.join(proj, 'scenes.json'), 'w'), ensure_ascii=False)

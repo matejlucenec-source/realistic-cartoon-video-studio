@@ -13,7 +13,7 @@ name: Daily free Shorts (Nowmation, Príbehobox, StoryBox)
     inputs:
       channels:
         description: "Channels (space separated): nowmation pribehobox storybox"
-        default: "nowmation pribehobox storybox"
+        default: "nowmation storybox"
 
 permissions:
   contents: write
@@ -52,12 +52,15 @@ jobs:
           printf '%s' "$TELEGRAM_BOT_TOKEN" > ~/.config/kreslene/telegram_token && printf '%s' "$TELEGRAM_CHAT_ID" > ~/.config/kreslene/telegram_chat_id
           cd daily/engine && mkdir -p assets && (cd assets && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji.git && cd twemoji && git sparse-checkout set assets/svg)
           [ -f assets/brand/music_loop.wav ] || python3 brand.py
+      - name: Prepare
+        run: mkdir -p out daily/done
       - name: Make the Shorts
         run: |
+          exec > >(tee -a out/run.log) 2>&1
           TODAY=$(TZ=Europe/Bratislava date +%F)
-          CH="${{ github.event.inputs.channels }}"; [ -z "$CH" ] && CH="nowmation pribehobox storybox"
+          CH="${{ github.event.inputs.channels }}"; [ -z "$CH" ] && CH="nowmation storybox"   # pribehobox paused (owner 2026-12-12) until its new format is approved
           tg() { [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$1" >/dev/null || true; }
-          mkdir -p daily/done out
+          mkdir -p daily/done
           for c in $CH; do
             echo "::group::$c"
             Q=$(ls daily/queue/${TODAY}_${c}_*.json 2>/dev/null | head -1)
@@ -92,6 +95,7 @@ jobs:
         if: always()
         run: |
           git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          mkdir -p daily/done/logs && grep -v "^  frame" out/run.log 2>/dev/null | tail -400 > daily/done/logs/$(TZ=Europe/Bratislava date +%F_%H%M).log || true
           git add daily/done daily/queue 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "daily: $(TZ=Europe/Bratislava date +%F)"

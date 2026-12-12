@@ -94,6 +94,10 @@ VIRAL RULES (follow all):
   first sentence). No subscribe/follow/like ask anywhere. Never "thanks for watching".
 - FACTS: use ONLY facts stated in the ARTICLE below (numbers exactly as written there). Never invent numbers, quotes, studies or names.
   General knowledge sentences are allowed only when they are common sense (e.g. "your brain floats in fluid").
+- PRONUNCIATION (the voice is a Slovak/English text-to-speech engine): when a sentence contains English or foreign names, brands,
+  abbreviations, roman numerals or symbols, add "tts": the same sentence written exactly as a native speaker of the channel's
+  language says it aloud (Slovak examples: "GTA VI" -> "dží tí ej šesť", "iPhone" -> "ajfón", "Netflix" -> "netflix", "NASA" -> "nasa",
+  "FBI" -> "ef bí áj", "3,4 %" -> "tri celé štyri percenta"). "say" stays correctly spelled (it becomes the captions).
 - Each sentence gets a picture plan "show":
   set: one of {sets} (background);
   prop: one drawn prop from this list or "" : {props};
@@ -106,7 +110,7 @@ VIRAL RULES (follow all):
 Return ONLY JSON:
 {{"subject": "...", "angle": "...", "title": "YouTube Shorts title <=60 chars, like a search query", "hook_text": "...",
  "cover_l1": "2-3 WORDS", "cover_l2": "1-3 WORDS (yellow line)", "cover_prop": "a prop from the list or a sticker description",
- "beats": [{{"say": "...", "show": {{"set": "...", "prop": "...", "sticker": "", "you": {{"pose": "...", "expr": "..."}}, "text": "", "number": null, "fx": ""}}}}],
+ "beats": [{{"say": "...", "tts": "", "show": {{"set": "...", "prop": "...", "sticker": "", "you": {{"pose": "...", "expr": "..."}}, "text": "", "number": null, "fx": ""}}}}],
  "yt_desc": "2 sentences, keyword early", "ig_caption": "138-150 chars + a real question", "tt_caption": "50-120 chars",
  "pinned_yt": "...", "pinned_ig": "...", "pinned_tt": "...",
  "hashtags_yt": "#Shorts + 2-4 niche tags", "hashtags_ig": "3-5 niche tags", "hashtags_tt": "3-5 niche tags"}}
