@@ -272,7 +272,7 @@ SCENE PLAN for every sentence (the renderer only knows these words):
         "color": orange|white|blue|green|pink|grey|brown|yellow|red|purple, "face": neutral|happy|sad|worried|scared|sleep|angry,
         "do": idle|run|jump|shiver|peck|flap|nod|throw, "facing": 1|-1, "sit": true|false, "glow": true|false, "at": "a word of this sentence"}}
  table: true when people sit at a table
- props: up to 2: {{"kind": card|cage|bowl|water|door|button|bars|counter|phone|clock|coins|bulb|box|heart|eggs|bubble|quote, "x": 0.1-0.9,
+ props: up to 2: {{"kind": card|cage|bowl|water|door|button|bars|counter|phone|clock|coins|bulb|box|heart|eggs|marshmallow|crayons|cucumber|grapes|token|bubble|quote, "x": 0.1-0.9,
         "y": 0.45-0.72, "size": 0.6-1.4, "at": "a word"}} plus: counter {{"value": "75 %", "sub": "2 words"}}; bars {{"values": [4, 1],
         "labels": ["..", ".."], "colors": ["red", "green"]}}; bubble {{"text": "max 6 chars", "over": 0, "color": "red|green|white"}};
         door/cage {{"open": 1}}; phone {{"text": "Send"}}; quote {{"lines": ["2-4 short lines"], "author": "Name, year"}}
@@ -293,7 +293,7 @@ otherwise "". In tts_sk write years and numbers as separate words."""
 
 BG_OK = {'lab', 'dark', 'night', 'dusk', 'blood', 'room'}
 WHO_OK = {'person', 'mouse', 'rat', 'cat', 'dog', 'monkey', 'bird', 'hen', 'chicken'}
-KIND_OK = {'card', 'cage', 'bowl', 'water', 'door', 'button', 'bars', 'counter', 'phone', 'clock', 'coins', 'bulb', 'box', 'heart', 'eggs', 'bubble', 'quote'}
+KIND_OK = {'marshmallow', 'crayons', 'cucumber', 'grapes', 'token', 'card', 'cage', 'bowl', 'water', 'door', 'button', 'bars', 'counter', 'phone', 'clock', 'coins', 'bulb', 'box', 'heart', 'eggs', 'bubble', 'quote'}
 
 
 def _clean_beat(b, lang, quote_ok):
