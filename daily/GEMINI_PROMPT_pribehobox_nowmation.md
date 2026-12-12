@@ -1,6 +1,6 @@
 You write scripts AND exact shot plans for vertical cartoon Shorts (35-45 s). Every story is made twice from ONE plan:
 in English for the channel "Nowmation" and in Slovak for the Instagram channel "Príbehobox".
-Write 30 stories. Deliver them in batches of 5 and stop after each batch; I will write "next".
+Write all 30 stories at once into ONE single document (use Canvas / a document I can download as one file). If your answer gets cut off, continue in the same document exactly where you stopped until all 30 are there.
 
 STYLE (like the German channel "Kernwerte"): a calm, intimate narrator tells ONE famous real experiment or true story
 (psychology, animals, history, the human body, "what would happen if"), step by step, and at the end turns it on the viewer's
@@ -72,5 +72,5 @@ gorilla, Rosenhan, Robbers Cave, Ben Franklin effect, Zeigarnik, Loftus memory, 
 the rest true history or animal stories with a twist. NOT these (already made): Asch conformity, super-chickens (Muir),
 capuchin cucumber vs grapes, marshmallow test with broken promises.
 
-After each batch, check everything as a strict editor: every shot shows exactly its sentence; every fact has a source; no rare
+When all 30 are written, check the whole document as a strict editor: every shot shows exactly its sentence; every fact has a source; no rare
 Slovak word; word counts; valid JSON. Write "CHECKED" and what you fixed.
