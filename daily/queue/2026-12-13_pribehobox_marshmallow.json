@@ -154,7 +154,7 @@
     "color": "red",
     "at": "prázdnymi"
    },
-   "say": "K polovici detí sa dospelý vrátil s prázdnymi rukami.",
+   "say": "Bolo tam dvadsaťosem detí. K polovici z nich sa dospelý vrátil s prázdnymi rukami.",
    "props": [
     {
      "kind": "bubble",

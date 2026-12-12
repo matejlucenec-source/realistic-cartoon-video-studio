@@ -185,7 +185,7 @@ def sk_gate(item, deliver):
         names = [m['name'].split('/')[-1] for m in lst.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
         print('SK gate models:', ','.join(names)[:600], flush=True)
         txt = [n for n in names if not any(x in n for x in ('tts', 'image', 'audio', 'embedding', 'live', 'robotics', 'computer'))]
-        pref = ['gemini-2.5-pro', 'gemini-pro-latest', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest']
+        pref = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest']
         models = [m for m in pref if m in txt] + [m for m in txt if 'flash' in m and m not in pref][:3]
     except Exception as e:
         print('SK gate model list failed:', str(e)[:160], flush=True)

@@ -153,7 +153,7 @@
     "color": "red",
     "at": "nothing"
    },
-   "say": "For half of the kids, the adult came back with nothing.",
+   "say": "There were twenty-eight kids. For half of them, the adult came back with nothing.",
    "props": [
     {
      "kind": "bubble",
@@ -393,7 +393,7 @@
     "color": "red"
    },
    "cam": "push",
-   "say": "Because only one of those fourteen kids still believed."
+   "say": "That is why only one of those fourteen tricked kids made it."
   },
   {
    "bg": "dark",
