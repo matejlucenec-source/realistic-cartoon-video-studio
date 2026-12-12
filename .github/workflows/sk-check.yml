@@ -1,0 +1,23 @@
+name: Slovak language check of queue
+on:
+  push:
+    paths: ['daily/queue/**', 'daily/sk_test/**', 'daily/sk_check.py']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        run: |
+          set +e
+          python3 daily/sk_check.py daily/sk_test/*.json > test.log 2>&1; cat test.log
+          python3 daily/sk_check.py; rc=$?
+          if [ $rc -ne 0 ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="Kontrola slovenčiny vo fronte našla chyby (videá s nimi sa nevyrobia): $(head -c 3500 sk_check_report.txt)" >/dev/null
+          fi
+          exit 0

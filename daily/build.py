@@ -161,10 +161,47 @@ Súbor: {slug}.mp4 · Obálka: cover_vertical.png alebo záber 0:01
 {item.get('pinned_tt', '')}
 """
 
+SK_PROMPT = """Si prísny slovenský jazykový korektor. Toto je text, ktorý nahlas prečíta rozprávač v krátkom videu na Instagram.
+Skontroluj KAŽDÚ vetu. Chyba je: slovo, ktoré by bežný Slovák v krčme alebo doma nepovedal; doslovný preklad z angličtiny
+(napr. "stlačiť šok", "dať šok", "pokus o pamäti" namiesto "výskum pamäti"); zlý pád, rod, vid alebo slovosled; skákanie
+medzi minulým a prítomným časom; nejasné kto komu čo robí; odkaz na niečo, čo ešte nebolo predstavené; veta bez zmyslu.
+Drobné štylistické preferencie NIE sú chyba. Vráť iba JSON: {"ok": true/false, "problems": [{"line": číslo, "bad": "...",
+"why": "krátko", "fix": "celá opravená veta"}]}. Vety:
+"""
+
+
+def sk_gate(item, deliver):
+    """Slovak language gate (owner, 2026-12-12: "stlačili najsilnejší šok" must never reach a video). Gemini reads every SK line
+    before anything is voiced; real problems stop the video and go to the owner/Claude with fixes. API trouble does not block."""
+    key = (os.environ.get('GEMINI_API_KEY') or '').strip().split()[0] if (os.environ.get('GEMINI_API_KEY') or '').strip() else ''
+    if item.get('lang') != 'sk' or not key: return True
+    import urllib.request
+    lines = '\n'.join(f'{i + 1}. {b["say"]}' for i, b in enumerate(item['beats']))
+    body = {'contents': [{'parts': [{'text': SK_PROMPT + lines}]}], 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}
+    for model in ('gemini-2.5-flash', 'gemini-2.0-flash'):
+        try:
+            rq = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                                        data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+            r = json.load(urllib.request.urlopen(rq, timeout=90))
+            res = json.loads(r['candidates'][0]['content']['parts'][0]['text'])
+            break
+        except Exception as e:
+            print('SK gate', model, 'unavailable:', str(e)[:160].replace(key, '***'), flush=True); res = None
+    if res is None: print('SK gate skipped (API)', flush=True); return True
+    probs = [p for p in res.get('problems', []) if p.get('fix') and p.get('fix') != p.get('bad')]
+    json.dump(res, open(os.path.join(deliver, 'sk_kontrola.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    if not probs: print('SK gate OK', flush=True); return True
+    txt = '\n'.join(f'{p.get("line")}: „{p.get("bad")}“ – {p.get("why")}\n→ {p.get("fix")}' for p in probs)
+    open(os.path.join(deliver, 'sk_kontrola.txt'), 'w', encoding='utf8').write(txt)
+    print('SK gate FAILED\n' + txt, flush=True); return False
+
+
 def main_minimal(item, outdir, slug):
     """Nowmation + Príbehobox (owner, 2026-12-12): the minimal-documentary look, engine/minimal/story.py (voice, music, render, QA)."""
     deliver = os.path.abspath(outdir); os.makedirs(deliver, exist_ok=True)
     ip = os.path.join(deliver, 'item.json'); json.dump(item, open(ip, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    if not sk_gate(item, deliver):
+        print('RESULT SK LANGUAGE FAILED', slug, flush=True); return 4
     r = subprocess.run(['python3', os.path.join(ENG, 'minimal', 'story.py'), ip, deliver], cwd=os.path.join(ENG, 'minimal'), capture_output=True, text=True)
     print(r.stdout[-2500:], r.stderr[-2500:], flush=True)
     for f in ('kontrola.jpg', 'qa.json'):   # review files stay out of the Telegram package

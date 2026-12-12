@@ -84,7 +84,8 @@ jobs:
               echo "$TODAY | $c | $T | $S" >> daily/done/log.txt
               [ -n "$Q" ] && git mv "$Q" daily/done/ || cp "$ITEM" "daily/done/${TODAY}_${c}.json"
             else
-              tg "⚠️ $c: video neprešlo kontrolou kvality, neposielam ho. Napíš Claudovi, nech sa pozrie."
+              if [ -f "out/$c/sk_kontrola.txt" ]; then tg "🛑 $c: slovenčina neprešla kontrolou, video som nevyrobil. Chyby a opravy: $(head -c 3000 "out/$c/sk_kontrola.txt") — Pošli to Claudovi, opraví scenár."; else
+              tg "⚠️ $c: video neprešlo kontrolou kvality, neposielam ho. Napíš Claudovi, nech sa pozrie."; fi
             fi
             echo "::endgroup::"
           done
