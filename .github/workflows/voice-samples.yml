@@ -1,0 +1,30 @@
+name: Voice samples (Gemini TTS)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["daily/voice_samples/run_now"]
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make samples
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY secret missing"; exit 1; fi
+          python3 daily/voice_samples/make.py | tee daily/voice_samples/log.txt
+          for f in daily/voice_samples/*.m4a; do
+            [ -f "$f" ] && curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F audio=@"$f" -F caption="Hlas s emóciami: $(basename $f .m4a)" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendAudio" >/dev/null || true
+          done
+      - name: Save samples
+        run: |
+          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add daily/voice_samples
+          git diff --cached --quiet && exit 0
+          git commit -m "voice samples" && (git push || (git pull --rebase && git push))
