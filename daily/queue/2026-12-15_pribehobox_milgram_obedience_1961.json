@@ -32,13 +32,13 @@
      "kind": "button",
      "x": 0.55,
      "y": 0.69,
-     "at": "prúd"
+     "at": "stlačili"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.55,
-     "at": "prúd"
+     "at": "stlačili"
     }
    ],
    "badge": {
@@ -46,7 +46,7 @@
     "value": "2 / 3",
     "color": "red"
    },
-   "say": "Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal."
+   "say": "Dvaja z troch obyčajných ľudí stlačili tlačidlo s najsilnejším prúdom. Len preto, že im to niekto prikázal."
   },
   {
    "bg": "room",
@@ -331,7 +331,7 @@
      "at": "odišiel"
     }
    ],
-   "say": "Dvaja z troch poslúchli. Bol by si ten tretí, čo by odišiel?"
+   "say": "Dvaja z troch poslúchli. Bol by si tým tretím, ktorý by odišiel?"
   },
   {
    "bg": "dark",

@@ -250,7 +250,7 @@
      "gone_at": "nepili"
     }
    ],
-   "say": "Potkany v parku drogu takmer nepili. Pili obyčajnú vodu."
+   "say": "Potkany v parku vodu s drogou takmer nepili. Pili obyčajnú vodu."
   },
   {
    "bg": "lab",
@@ -283,7 +283,7 @@
      "size": 0.6
     }
    ],
-   "say": "Potkany samé v klietke vypili oveľa viac drogy."
+   "say": "Potkany samy v klietke vypili oveľa viac vody s drogou."
   },
   {
    "bg": "lab",
@@ -356,7 +356,7 @@
      "at": 0
     }
    ],
-   "say": "Lebo potkan sám v klietke pije drogu."
+   "say": "Lebo potkan sám v klietke pije vodu s drogou."
   },
   {
    "bg": "dark",
@@ -399,6 +399,8 @@
   "Bruce K. Alexander et al. (1978), \"The effect of housing and gender on morphine self-administration in rats\", Psychopharmacology - https://link.springer.com/article/10.1007/BF00426903",
   "Bruce K. Alexander (2001), \"The Myth of Drug-Induced Addiction\" - https://www.brucekalexander.com/articles-speeches/rat-park/148-addiction-the-view-from-rat-park",
   "Smithsonian Magazine, \"What 'Rat Park' Taught Us About Addiction\" - https://www.smithsonianmag.com/history/what-rat-park-taught-us-about-addiction-180972551/",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
   "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",

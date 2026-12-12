@@ -26,7 +26,7 @@ OR, BL, GR = 'orange', 'blue', 'grey'
 
 MILGRAM = [
  B('Two out of three ordinary people gave a stranger the strongest electric shock. Just because someone told them to.',
-   'Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal.', 'shock', 'prúd',
+   'Dvaja z troch obyčajných ľudí stlačili tlačidlo s najsilnejším prúdom. Len preto, že im to niekto prikázal.', 'shock', 'stlačili',
    bg='lab', table=True, cast=[{'who': 'person', 'x': 0.3, 'color': OR, 'face': 'worried', 'look': 0.6}],
    props=[{'kind': 'button', 'x': 0.55, 'y': 0.69, 'at': 'AT'}, {'kind': 'bolt', 'x': 0.78, 'y': 0.55, 'at': 'AT'}],
    badge={'label': ['Obeyed', 'Poslúchli'], 'value': '2 / 3', 'color': 'red'}),
@@ -54,7 +54,7 @@ MILGRAM = [
    bg='lab', cast=[{'who': 'person', 'x': 0.5, 'color': BL, 'face': 'happy', 'at': 'AT'}], badge={'label': ['Real current', 'Skutočný prúd'], 'value': ['0 V', '0 V'], 'color': 'green', 'at': 'AT'}),
  B('They were not bad people. They just obeyed someone who looked like the boss.', 'Neboli to zlí ľudia. Len poslúchli niekoho, kto vyzeral ako šéf.', 'boss', 'šéf',
    bg='lab', cast=[{'who': 'person', 'x': 0.3, 'color': OR, 'face': 'sad', 'size': 0.8}, {'who': 'person', 'x': 0.68, 'color': GR, 'face': 'neutral', 'size': 1.2, 'facing': -1, 'at': 'AT'}]),
- B('Two out of three obeyed. Would you be the one who walks out?', 'Dvaja z troch poslúchli. Bol by si ten tretí, čo by odišiel?', 'walks', 'odišiel',
+ B('Two out of three obeyed. Would you be the one who walks out?', 'Dvaja z troch poslúchli. Bol by si tým tretím, ktorý by odišiel?', 'walks', 'odišiel',
    bg='room', cast=[{'who': 'person', 'x': 0.35, 'color': OR, 'face': 'neutral', 'look': 0.6}], props=[{'kind': 'door', 'x': 0.7, 'y': 0.69, 'open': 1, 'at': 'AT'}]),
  COMMENT('Would you have stopped? Tell me in the comments.', 'Prestal by si, alebo by si pokračoval? Napíš to do komentárov.'),
 ]
@@ -79,10 +79,10 @@ RATPARK = [
  B('Two bottles to choose from: plain water, and water with the drug.', 'A dve fľaše na výber: obyčajná voda a voda s drogou.', 'water', 'obyčajná',
    bg='dusk', cast=[{'who': 'mouse', 'x': 0.5, 'count': 4, 'color': 'white', 'face': 'happy', 'size': 0.6}],
    props=[{'kind': 'bottle', 'x': 0.32, 'y': 0.69, 'size': 1.4, 'color': 'blue', 'label': ['WATER', 'VODA'], 'at': 'AT'}, {'kind': 'bottle', 'x': 0.68, 'y': 0.69, 'size': 1.4, 'color': 'purple', 'label': ['DRUG', 'DROGA'], 'at': 0.7}]),
- B('The park rats mostly left the drug alone. They drank the water.', 'Potkany v parku drogu takmer nepili. Pili obyčajnú vodu.', 'alone', 'nepili',
+ B('The park rats mostly left the drug alone. They drank the water.', 'Potkany v parku vodu s drogou takmer nepili. Pili obyčajnú vodu.', 'alone', 'nepili',
    bg='dusk', cast=[{'who': 'mouse', 'x': 0.32, 'count': 3, 'color': 'white', 'face': 'happy', 'size': 0.6}],
    props=[{'kind': 'bottle', 'x': 0.32, 'y': 0.62, 'size': 1.4, 'color': 'blue', 'label': ['WATER', 'VODA'], 'at': 0}, {'kind': 'bottle', 'x': 0.75, 'y': 0.69, 'size': 1.4, 'color': 'purple', 'label': ['DRUG', 'DROGA'], 'at': 0, 'gone_at': 'AT'}]),
- B('The lonely rats drank far more of it.', 'Potkany samé v klietke vypili oveľa viac drogy.', 'more', 'viac',
+ B('The lonely rats drank far more of it.', 'Potkany samy v klietke vypili oveľa viac vody s drogou.', 'more', 'viac',
    bg='lab', props=[{'kind': 'bars', 'x': 0.5, 'y': 0.75, 'values': [4, 1], 'labels': [['alone', 'sám'], ['park', 'park']], 'colors': ['red', 'green'], 'at': 0.1}],
    cast=[{'who': 'mouse', 'x': 0.3, 'color': 'white', 'face': 'sad', 'size': 0.6}]),
  B('Not every lab got the same result later. But the question stuck.', 'Iným vedcom to neskôr nie vždy vyšlo rovnako. Otázka však zostala.', 'question', 'otázka',
@@ -90,7 +90,7 @@ RATPARK = [
  B('When you can not put your phone down, ask: what is my cage?', 'Keď nevieš odložiť mobil, spýtaj sa: v akej klietke som ja?', 'cage', 'klietke',
    bg='room', cast=[{'who': 'person', 'x': 0.4, 'color': OR, 'face': 'sad', 'look': 0.5, 'sit': True}],
    props=[{'kind': 'phone', 'x': 0.62, 'y': 0.62, 'size': 0.6, 'at': 0.1}, {'kind': 'cage', 'x': 0.4, 'y': 0.69, 'size': 1.2, 'at': 'AT'}]),
- B('Because a rat alone in a cage drinks the drug.', 'Lebo potkan sám v klietke pije drogu.', 'alone', 'sám',
+ B('Because a rat alone in a cage drinks the drug.', 'Lebo potkan sám v klietke pije vodu s drogou.', 'alone', 'sám',
    bg='lab', cast=[{'who': 'mouse', 'x': 0.42, 'color': 'white', 'face': 'sad', 'size': 0.9}], props=[{'kind': 'cage', 'x': 0.5, 'y': 0.69, 'at': 0}]),
  COMMENT('What is your empty cage right now? Tell me in the comments.', 'Čo je v tvojom živote tá klietka? Napíš to do komentárov.'),
 ]

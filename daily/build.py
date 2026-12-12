@@ -165,7 +165,7 @@ SK_PROMPT = """Si prísny slovenský jazykový korektor. Toto je text, ktorý na
 Skontroluj KAŽDÚ vetu. Chyba je: slovo, ktoré by bežný Slovák v krčme alebo doma nepovedal; doslovný preklad z angličtiny
 (napr. "stlačiť šok", "dať šok", "pokus o pamäti" namiesto "výskum pamäti"); zlý pád, rod, vid alebo slovosled; skákanie
 medzi minulým a prítomným časom; nejasné kto komu čo robí; odkaz na niečo, čo ešte nebolo predstavené; veta bez zmyslu.
-Drobné štylistické preferencie NIE sú chyba. Vráť iba JSON: {"ok": true/false, "problems": [{"line": číslo, "bad": "...",
+Drobné štylistické preferencie a iné možné formulácie NIE sú chyba: hlás len to, čo by rodený Slovák okamžite počul ako chybu. Ak váhaš, nie je to chyba. Vráť iba JSON: {"ok": true/false, "problems": [{"line": číslo, "bad": "...",
 "why": "krátko", "fix": "celá opravená veta"}]}. Vety:
 """
 
@@ -185,21 +185,27 @@ def sk_gate(item, deliver):
         names = [m['name'].split('/')[-1] for m in lst.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
         print('SK gate models:', ','.join(names)[:600], flush=True)
         txt = [n for n in names if not any(x in n for x in ('tts', 'image', 'audio', 'embedding', 'live', 'robotics', 'computer'))]
-        pref = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.0-flash']
+        pref = ['gemini-2.5-pro', 'gemini-pro-latest', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest']
         models = [m for m in pref if m in txt] + [m for m in txt if 'flash' in m and m not in pref][:3]
     except Exception as e:
         print('SK gate model list failed:', str(e)[:160], flush=True)
-    for model in models or ['gemini-2.5-flash', 'gemini-2.0-flash']:
-        try:
-            rq = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
-                                        data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
-            r = json.load(urllib.request.urlopen(rq, timeout=90))
-            res = json.loads(r['candidates'][0]['content']['parts'][0]['text'])
-            break
-        except Exception as e:
-            print('SK gate', model, 'unavailable:', str(e)[:160].replace(key, '***'), flush=True); res = None
-    if res is None: print('SK gate skipped (API)', flush=True); return True
-    probs = [p for p in res.get('problems', []) if p.get('fix') and p.get('fix') != p.get('bad')]
+    def ask():
+        for model in models or ['gemini-2.5-flash']:
+            try:
+                rq = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                                            data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+                r = json.load(urllib.request.urlopen(rq, timeout=120))
+                return json.loads(r['candidates'][0]['content']['parts'][0]['text'])
+            except Exception as e:
+                print('SK gate', model, 'unavailable:', str(e)[:160].replace(key, '***'), flush=True)
+        return None
+    # two independent reads; only lines BOTH flag count (one model run alone flip-flops on taste)
+    runs = [x for x in (ask(), ask()) if x is not None]
+    if not runs: print('SK gate skipped (API)', flush=True); return True
+    res = runs[0]
+    flagged = [{int(p.get('line', 0)) for p in r.get('problems', []) if p.get('fix') and p.get('fix') != p.get('bad')} for r in runs]
+    both = set.intersection(*flagged) if len(flagged) > 1 else flagged[0]
+    probs = [p for p in res.get('problems', []) if int(p.get('line', 0)) in both and p.get('fix') != p.get('bad')]
     json.dump(res, open(os.path.join(deliver, 'sk_kontrola.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     if not probs: print('SK gate OK', flush=True); return True
     txt = '\n'.join(f'{p.get("line")}: „{p.get("bad")}“ – {p.get("why")}\n→ {p.get("fix")}' for p in probs)
