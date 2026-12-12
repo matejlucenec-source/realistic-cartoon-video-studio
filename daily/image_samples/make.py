@@ -36,4 +36,23 @@ for name, style in STYLES.items():
         except Exception as e:
             log.append(f'{name} {m}: {str(e)[:200]}')
     print(chr(10).join(log[-6:]), flush=True)
+# free fallback (owner pays for Gemini images only after results): Cloudflare Workers AI daily free allowance
+acc = os.environ.get('CLOUDFLARE_ACCOUNT_ID', ''); tok = os.environ.get('CLOUDFLARE_API_TOKEN', '')
+for name, style in STYLES.items():
+    if os.path.exists(f'daily/image_samples/out/{name}.png') or not (acc and tok): continue
+    for m, extra in (('@cf/leonardo/lucid-origin', {'width': 768, 'height': 1344}), ('@cf/black-forest-labs/flux-2-dev', {'width': 768, 'height': 1344}),
+                     ('@cf/black-forest-labs/flux-1-schnell', {'steps': 8})):
+        try:
+            body = dict(prompt=SCENE + ' ' + style, **extra)
+            r = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{m}',
+                data=json.dumps(body).encode(), headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}), timeout=180))
+            img = (r.get('result') or {}).get('image')
+            if img:
+                open(f'daily/image_samples/out/{name}.png', 'wb').write(base64.b64decode(img)); log.append(f'{name}: OK ({m})'); break
+            log.append(f'{name} {m}: no image {str(r)[:200]}')
+        except urllib.error.HTTPError as e:
+            log.append(f'{name} {m}: HTTP {e.code} ' + e.read().decode().replace(chr(10), ' ')[:300])
+        except Exception as e:
+            log.append(f'{name} {m}: {str(e)[:200]}')
+    print(chr(10).join(log[-3:]), flush=True)
 open('daily/image_samples/out/log.txt', 'w').write('\n'.join(log).replace(key, '***'))
