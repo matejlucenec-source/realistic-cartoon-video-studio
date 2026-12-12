@@ -32,8 +32,8 @@ for name, style in STYLES.items():
                     open(fn, 'wb').write(raw); ok = True; break
             if ok: log.append(f'{name}: OK ({m})'); break
         except urllib.error.HTTPError as e:
-            msg = e.read().decode()[:300]; log.append(f'{name} {m}: HTTP {e.code} {msg}')
+            msg = e.read().decode().replace(chr(10),' ')[:400]; log.append(f'{name} {m}: HTTP {e.code} {msg}')
         except Exception as e:
             log.append(f'{name} {m}: {str(e)[:200]}')
-    print(log[-1] if log else '', flush=True)
+    print(chr(10).join(log[-6:]), flush=True)
 open('daily/image_samples/out/log.txt', 'w').write('\n'.join(log).replace(key, '***'))
