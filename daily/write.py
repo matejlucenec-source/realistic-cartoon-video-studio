@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Free daily script writer (owner, 2026-12-12): today's top trend -> Wikipedia article -> Short script + picture plan.
+
+    python3 daily/write.py <channel> <out_item.json> [--date YYYY-MM-DD]
+channel: nowmation (EN "what happens to YOU if..." on today's trend) | pribehobox (SK, any current topic, facts only) |
+         storybox (EN kids, gentle learning story; may borrow a cute trending animal)
+Uses Cloudflare Workers AI (free daily allowance; env CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN), GitHub Models was retired
+in July 2026. Facts come ONLY from the Wikipedia article text that is passed to the model; a second pass checks every sentence
+against that text; anything unsupported is rewritten once, and if it still fails, no item is written (exit 2).
+Items written by Claude by hand (daily/queue/) use the same format and always win over this writer.
+"""
+import argparse, datetime, json, os, re, sys, urllib.parse, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = {'User-Agent': 'nowmation-daily/1.0 (owner channel research)'}
+MODELS = [m for m in [os.environ.get('CF_TEXT_MODEL'), '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'] if m]
+
+def _get(u):
+    return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))
+
+def llm(system, user, max_tokens=3500):
+    acc, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'].strip(), os.environ['CLOUDFLARE_API_TOKEN'].strip()
+    last = None
+    for model in MODELS:
+        for body in ({'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}], 'max_tokens': max_tokens, 'temperature': 0.6},
+                     {'instructions': system, 'input': user, 'reasoning': {'effort': 'low'}}):
+            try:
+                req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}', data=json.dumps(body).encode(),
+                                             headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
+                r = json.load(urllib.request.urlopen(req, timeout=240)).get('result') or {}
+                txt = r.get('response')
+                if txt is None and r.get('choices'): txt = r['choices'][0].get('message', {}).get('content')
+                if txt is None and r.get('output'):
+                    txt = ''.join(c.get('text', '') for o in r['output'] if isinstance(o, dict) for c in (o.get('content') or []) if isinstance(c, dict))
+                if txt:
+                    print(f'  llm {model}: {len(txt)} chars', flush=True)
+                    return txt if isinstance(txt, str) else json.dumps(txt)
+            except Exception as e:
+                last = e; print(f'  llm {model} failed: {str(e)[:160]}', flush=True)
+    raise RuntimeError(f'no model answered: {last}')
+
+def parse_json(txt):
+    m = re.search(r'\{.*\}', txt, re.S)
+    if not m: raise ValueError('no JSON in answer')
+    return json.loads(m.group(0))
+
+# ---------- trends + article ----------
+SKIP = ('Main Page', 'Hlavná stránka', 'Special:', 'Špeciálne:', 'Wikipedia:', 'Wikipédia:', 'Portal:', 'File:', 'Deaths in', 'Úmrtia', 'List of', 'Zoznam')
+def trends(lang, day, n=25):
+    u = f'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia/all-access/{day:%Y/%m/%d}'
+    arts = _get(u)['items'][0]['articles']
+    return [(a['article'].replace('_', ' '), a['views']) for a in arts if not a['article'].replace('_', ' ').startswith(SKIP)][:n]
+
+def article(lang, title, maxc=7000):
+    q = urllib.parse.urlencode({'action': 'query', 'prop': 'extracts', 'explaintext': 1, 'redirects': 1, 'format': 'json', 'titles': title})
+    pages = _get(f'https://{lang}.wikipedia.org/w/api.php?{q}')['query']['pages']
+    txt = next(iter(pages.values())).get('extract', '')
+    return re.sub(r'\n{2,}', '\n', txt)[:maxc]
+
+# ---------- picture vocabulary the builder understands ----------
+SETS = ['ring', 'lab', 'office', 'classroom', 'room', 'bedroom', 'library', 'studio', 'city', 'sea', 'space', 'hills', 'road', 'cabin',
+        'kitchen', 'plain']
+PROPS = ('planet globe probe rocket ship sea rain flash city factory building road signpost island tree hills fire smoke boom desk chest '
+         'crate jail scroll scale ruler head ear mic phone speaker barrel voyager rover scope gut balloon broom sandwich bone skeleton '
+         'stairs detector arm cactus mosquito rhino duck kitten bunny puppy hand piano violin paintpot easel brush fruit airliner cabin '
+         'plugdoor elephant pressbox fridge humpback diver boat hud wetphone ricebowl timer splash glove ring topskull').split()
+POSES = ['down', 'up', 'point', 'hips', 'shrug', 'think', 'present', 'wave', 'nono']
+EXPRS = ['happy', 'wow', 'sad', 'think', 'angry', 'smug', 'flat', 'grin', 'cool', 'mad']
+
+CHANNELS = {
+    'nowmation': dict(lang='en', trend_langs=['en'], name='Nowmation', rules="""Channel Nowmation (English, US audience): cartoon Shorts "What happens if..." about TODAY'S most-read news subject.
+Angle: what the subject means for YOU, the viewer: your body, your safety, your money, your phone, your life (e.g. a heavyweight fight ->
+what one punch does to your brain; a record video game -> what a game that size costs; a viral zoo animal -> why it behaves like that).
+Hard limits: no political opinions or campaigning, no religion, nothing adult, no gore, no sensational true crime about real victims,
+no medical advice. Real people only as neutral facts."""),
+    'pribehobox': dict(lang='sk', trend_langs=['sk', 'en'], name='Príbehobox', rules="""Kanál Príbehobox (slovenský Instagram): krátke kreslené videá o NAJAKTUÁLNEJŠEJ téme dňa, akákoľvek téma vrátane politiky a zločinu.
+Len fakty z dodaného článku; "podozrivý / obvinený", kým nie je rozsudok; nikdy nestranícky, žiadna agitácia, žiadne krvavé detaily,
+úcta k obetiam, žiadne špekulácie ako fakt. Píš po slovensky, hovorovo, správna gramatika a pády, oslovuj "ty"."""),
+    'storybox': dict(lang='en', trend_langs=['en'], name='StoryBox', rules="""Channel StoryBox (English, MADE FOR KIDS, ages 3-7): a gentle little story with the drawn animal cast (duck, kitten, bunny,
+puppy) and ONE learning goal (counting, colours, shapes, opposites, animal sounds or homes, kindness, sharing). A cute animal from today's
+trends may inspire the story, but never news, danger, peril, sadness or scary things. Slow, clear, friendly words; end with what we learned.
+No subscribe or follow ask, no pressure, no brands."""),
+}
+
+SYSTEM = """You write one native vertical YouTube Short / Reel / TikTok (30-40 seconds) for the channel described below, and its picture plan.
+{rules}
+
+VIRAL RULES (follow all):
+- Frame 0 and the FIRST sentence are the strongest claim of the video: 5-10 words, a hard claim about the viewer or the stakes, no intro,
+  no "today", no "so", no "hi". The hook_text (3-7 words, on screen from frame 0) compresses it; most interesting word first; keeps the number.
+- 9-13 sentences, 80-105 words in total, 3-14 words per sentence, present tense, every sentence is one picture.
+- Around sentence 3-4 a TURN ("But...") that raises the stakes; one surprising fact with a real number from the article; payoff shown.
+- The LAST sentence must flow straight back into the FIRST sentence so the Short loops (e.g. last "So the next time X happens, remember..." ->
+  first sentence). No subscribe/follow/like ask anywhere. Never "thanks for watching".
+- FACTS: use ONLY facts stated in the ARTICLE below (numbers exactly as written there). Never invent numbers, quotes, studies or names.
+  General knowledge sentences are allowed only when they are common sense (e.g. "your brain floats in fluid").
+- Each sentence gets a picture plan "show":
+  set: one of {sets} (background);
+  prop: one drawn prop from this list or "" : {props};
+  sticker: if no prop fits, a short English description of ONE object to draw as a cartoon sticker (never a person, never a logo), else "";
+  you: the cartoon viewer character, {{"pose": one of {poses}, "expr": one of {exprs}}} or null (StoryBox: use "animal": duck|kitten|bunny|puppy instead);
+  text: optional on-screen words (max 5) for a key number or word, else "" (at most 3 texts in the whole video);
+  number: optional {{"to": 770, "prefix": "", "suffix": " LB"}} when a number is the point of the sentence, else null;
+  fx: "shake" for an impact, else "".
+  Vary the sets and props: never the same set + prop more than 2 times.
+Return ONLY JSON:
+{{"subject": "...", "angle": "...", "title": "YouTube Shorts title <=60 chars, like a search query", "hook_text": "...",
+ "cover_l1": "2-3 WORDS", "cover_l2": "1-3 WORDS (yellow line)", "cover_prop": "a prop from the list or a sticker description",
+ "beats": [{{"say": "...", "show": {{"set": "...", "prop": "...", "sticker": "", "you": {{"pose": "...", "expr": "..."}}, "text": "", "number": null, "fx": ""}}}}],
+ "yt_desc": "2 sentences, keyword early", "ig_caption": "138-150 chars + a real question", "tt_caption": "50-120 chars",
+ "pinned_yt": "...", "pinned_ig": "...", "pinned_tt": "...",
+ "hashtags_yt": "#Shorts + 2-4 niche tags", "hashtags_ig": "3-5 niche tags", "hashtags_tt": "3-5 niche tags"}}
+All texts in the channel's language ({lang})."""
+
+CHECK = """You are a strict fact checker. ARTICLE is the only allowed source. For every numbered SENTENCE decide:
+ok (supported by the article or plain common sense), or bad (a claim, number, name, date or cause not in the article, or stated more strongly).
+Return ONLY JSON: {"bad": [{"i": <number>, "why": "...", "fix": "a corrected sentence of similar length that the article supports, or an empty string to drop it"}]}"""
+
+PICK = """From today's most-read Wikipedia subjects (title, views), pick the ONE subject with the most views that has a strong angle for the
+channel below. Skip pages that break the channel's hard limits, pure list pages and subjects with no possible angle.
+{rules}
+Return ONLY JSON: {{"title": "<exact title from the list>", "angle": "one sentence", "hook": "a first sentence of 5-10 words"}}"""
+
+def done_subjects():
+    p = os.path.join(HERE, 'done', 'log.txt')
+    return open(p, encoding='utf8').read().lower() if os.path.exists(p) else ''
+
+GOALS = ['counting to five with apples', 'colours of the rainbow', 'big and small', 'up and down', 'sharing toys', 'saying sorry',
+         'where animals live', 'animal sounds on the farm', 'shapes: circle, square, triangle', 'fast and slow', 'hot and cold',
+         'washing hands', 'brushing teeth', 'helping a friend', 'counting ducklings', 'day and night', 'the four seasons',
+         'taking turns', 'kind words', 'counting stars', 'full and empty', 'in and out', 'loud and quiet', 'naming fruits']
+
+def write_story(cfg, day):
+    done = done_subjects()
+    goal = next((g for g in GOALS[day.toordinal() % len(GOALS):] + GOALS if g not in done), GOALS[0])
+    sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang='en')
+    sysmsg = sysmsg.replace('FACTS: use ONLY facts stated in the ARTICLE below', 'FACTS: only true, simple things a small child can learn')
+    item = parse_json(llm(sysmsg, f'LEARNING GOAL: {goal}\nWrite a gentle story Short for small children (no hook drama, a friendly question as the first line).'))
+    words = sum(len(b['say'].split()) for b in item['beats'])
+    if not 65 <= words <= 125: raise RuntimeError(f'{words} words (needs 65-125)')
+    item.update(channel='storybox', lang='en', date=f'{day:%Y-%m-%d}', author='auto (Cloudflare AI)', trend={'title': goal, 'views': 0, 'wiki': ''}, sources=[])
+    return item
+
+def write(channel, day):
+    cfg = CHANNELS[channel]; lang = cfg['lang']
+    if channel == 'storybox':
+        return write_story(cfg, day)
+    cands = []
+    for tl in cfg['trend_langs']:
+        try: cands += [(tl, t, v) for t, v in trends(tl, day)]
+        except Exception as e: print('  trends', tl, e, flush=True)
+    done = done_subjects()
+    cands = [c for c in cands if c[1].lower() not in done]
+    if not cands: raise RuntimeError('no trends')
+    listing = '\n'.join(f'{tl}: {t} ({v})' for tl, t, v in cands[:30])
+    pick = parse_json(llm(PICK.format(rules=cfg['rules']), listing, 600))
+    hit = next((c for c in cands if c[1].lower() == pick.get('title', '').lower()), cands[0])
+    src_lang, title, views = hit
+    text = article(src_lang, title)
+    if len(text) < 800: raise RuntimeError(f'article too short: {title}')
+    print(f'  subject: {title} ({views} views, {src_lang}) angle: {pick.get("angle")}', flush=True)
+    sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang=lang)
+    user = f'SUBJECT: {title}\nSUGGESTED ANGLE: {pick.get("angle", "")}\nSUGGESTED HOOK: {pick.get("hook", "")}\n\nARTICLE ({src_lang}.wikipedia.org):\n{text}'
+    item = parse_json(llm(sysmsg, user))
+    for attempt in range(3):
+        sents = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(item['beats']))
+        bad = parse_json(llm(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}', 1500)).get('bad', [])
+        if not bad: break
+        if attempt == 2: raise RuntimeError('fact check still failing after two fixes: ' + '; '.join(b.get('why', '') for b in bad)[:300])
+        print(f'  fact check: {len(bad)} sentence(s) fixed', flush=True)
+        for b in sorted(bad, key=lambda b: -int(b['i'])):
+            i = int(b['i'])
+            if 0 <= i < len(item['beats']):
+                if b.get('fix'): item['beats'][i]['say'] = b['fix']
+                elif i not in (0, len(item['beats']) - 1): item['beats'].pop(i)
+    words = sum(len(b['say'].split()) for b in item['beats'])
+    if not 65 <= words <= 125: raise RuntimeError(f'{words} words (needs 65-125)')
+    if any(re.search(r'\b(subscribe|follow (us|for)|daj odber|sleduj nás)\b', b['say'], re.I) for b in item['beats']):
+        item['beats'] = [b for b in item['beats'] if not re.search(r'\b(subscribe|follow (us|for)|daj odber|sleduj nás)\b', b['say'], re.I)]
+    item.update(channel=channel, lang=lang, date=f'{day:%Y-%m-%d}', author='auto (Cloudflare AI)',
+                trend={'title': title, 'views': views, 'wiki': src_lang},
+                sources=[f'https://{src_lang}.wikipedia.org/wiki/' + urllib.parse.quote(title.replace(' ', '_'))])
+    return item
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('channel', choices=list(CHANNELS)); ap.add_argument('out'); ap.add_argument('--date')
+    a = ap.parse_args()
+    day = datetime.date.fromisoformat(a.date) if a.date else datetime.date.today()
+    try:
+        item = write(a.channel, day - datetime.timedelta(days=1))   # yesterday's top list is the newest complete one
+    except Exception as e:
+        print('WRITE FAILED:', e, flush=True); sys.exit(2)
+    item['date'] = f'{day:%Y-%m-%d}'
+    json.dump(item, open(a.out, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print('ok', a.out, item['title'], flush=True)
