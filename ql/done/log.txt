@@ -2,3 +2,4 @@
 2026-12-11_short_apollo13_mailbox.json short 53.8 s
 2026-12-11_short_apollo13_mailbox.json short 32.1 s
 2026-12-12_long_apollo12_lightning.json long 409.0 s
+2026-12-12_short_apollo12_lightning.json short 39.2 s
