@@ -1,0 +1,8 @@
+::group::nowmation
+queue item daily/queue/2026-12-12_nowmation_milgram_obedience_1961.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 38.4, "words": 116}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_why_65_of_normal_people_pressed_the_le
+::endgroup::
