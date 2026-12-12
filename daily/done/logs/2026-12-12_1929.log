@@ -1,0 +1,32 @@
+::group::nowmation
+queue item daily/queue/2026-12-12_nowmation_milgramtest.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 36.9, "words": 106}
+ 
+  0%|                                               | 0.00/139M [00:00<?, ?iB/s]
+  6%|██▎                                   | 8.31M/139M [00:00<00:01, 87.1MiB/s]
+ 12%|████▋                                 | 17.0M/139M [00:00<00:01, 89.2MiB/s]
+ 21%|████████                               | 28.8M/139M [00:00<00:01, 102MiB/s]
+ 29%|███████████▎                           | 40.3M/139M [00:00<00:00, 109MiB/s]
+ 37%|█████████████▉                        | 50.6M/139M [00:00<00:01, 88.9MiB/s]
+ 43%|████████████████▎                     | 59.5M/139M [00:00<00:00, 87.9MiB/s]
+ 50%|██████████████████▉                   | 69.0M/139M [00:00<00:00, 90.4MiB/s]
+ 58%|█████████████████████▉                | 80.2M/139M [00:00<00:00, 98.2MiB/s]
+ 65%|████████████████████████▋             | 89.8M/139M [00:01<00:00, 88.3MiB/s]
+ 73%|████████████████████████████▌          | 101M/139M [00:01<00:00, 96.6MiB/s]
+ 80%|███████████████████████████████▏       | 111M/139M [00:01<00:00, 94.5MiB/s]
+ 87%|█████████████████████████████████▊     | 120M/139M [00:01<00:00, 92.6MiB/s]
+ 93%|████████████████████████████████████▎  | 129M/139M [00:01<00:00, 89.3MiB/s]
+100%|███████████████████████████████████████| 139M/139M [00:01<00:00, 93.6MiB/s]
+/home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_why_65_of_normal_people_pressed_the_le
+::endgroup::
+::group::pribehobox
+queue item daily/queue/2026-12-12_pribehobox_milgramtest.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/short.mp4", "qa_errors": [], "seconds": 33.4, "words": 93}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK pribehobox_preco_dobri_ludia_posluchnu_zle_prika
+::endgroup::
