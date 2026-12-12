@@ -24,7 +24,8 @@
    "en": "What if you ate only potatoes for a whole year?",
    "sk": "Čo ak by si celý rok jedol iba zemiaky?",
    "action": "intro",
-   "prop": "🥔"
+   "prop": "🥔",
+   "count": 0
   },
   {
    "en": "One Australian dad actually did it, starting January first, 2016.",
@@ -32,7 +33,8 @@
    "action": "think",
    "prop": "📅",
    "scene": "a smiling stick figure dad in a small kitchen surrounded by big sacks of potatoes",
-   "mood": "happy"
+   "mood": "happy",
+   "count": 0
   },
   {
    "en": "On day one, he weighed almost 152 kilos.",
@@ -42,13 +44,15 @@
    "number": {
     "to": 152,
     "suffix": " kg"
-   }
+   },
+   "count": 0
   },
   {
    "en": "Boiled, baked, mashed: potatoes for breakfast, lunch and dinner.",
    "sk": "Varené, pečené, pyré: zemiaky na raňajky, obed aj večeru.",
    "action": "eat",
-   "prop": "🥔"
+   "prop": "🥔",
+   "count": 0
   },
   {
    "en": "He ate three to four kilos of potatoes every single day.",
@@ -62,26 +66,30 @@
    "sk": "Prvý mesiac: mínus desať kíl. A to vôbec necvičil.",
    "action": "clock",
    "prop": "🏃",
-   "punch": "-10 KG"
+   "punch": "-10 KG",
+   "count": 0
   },
   {
    "en": "His trick: sweet potatoes too, plus soy milk with added calcium.",
    "sk": "Jeho trik: aj batáty a sójové mlieko s pridaným vápnikom.",
    "action": "think",
    "prop": "🍠",
-   "draw": "an orange sweet potato"
+   "draw": "an orange sweet potato",
+   "count": 0
   },
   {
    "en": "He said his joint pain from old football injuries went away.",
    "sk": "Tvrdil, že ho prestali bolieť kĺby po starých futbalových zraneniach.",
    "action": "happy",
-   "prop": "⚽"
+   "prop": "⚽",
+   "count": 0
   },
   {
    "en": "Plot twist: he said the potatoes even helped his depression.",
    "sk": "Zvrat: vraj mu zemiaky pomohli aj s depresiou.",
    "action": "shock",
-   "prop": "🧠"
+   "prop": "🧠",
+   "count": 0
   },
   {
    "en": "Near the end: under 100 kilos. That's 52 kilos gone.",
@@ -92,31 +100,36 @@
     "to": 52,
     "prefix": "-",
     "suffix": " kg"
-   }
+   },
+   "count": 0
   },
   {
    "en": "But dietitians warned: one food all year can miss important nutrients.",
    "sk": "Dietológovia však varovali: strave z jediného jedla chýbajú dôležité živiny.",
    "action": "doctor",
-   "prop": "🩺"
+   "prop": "🩺",
+   "count": 0
   },
   {
    "en": "So yes, you can survive a year on potatoes. He did.",
    "sk": "Takže áno, rok na zemiakoch sa dá prežiť. On to dokázal.",
    "action": "think",
-   "prop": "🥔"
+   "prop": "🥔",
+   "count": 0
   },
   {
    "en": "Don't try this without a doctor!",
    "sk": "Neskúšaj to bez lekára!",
    "action": "warning",
-   "prop": "⚠️"
+   "prop": "⚠️",
+   "count": 0
   },
   {
    "en": "Follow for more crazy what ifs!",
    "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
    "action": "outro",
-   "prop": "👍"
+   "prop": "👍",
+   "count": 0
   }
  ]
 }
