@@ -45,7 +45,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
-          pip install -q pycairo cairosvg "numpy>=2.0.2" scipy pillow soundfile
+          pip install -q pycairo cairosvg "numpy>=2.0.2" scipy pillow soundfile opencv-python-headless json-repair
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
           mkdir -p ~/.local/share/fonts && cp daily/engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
           mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key

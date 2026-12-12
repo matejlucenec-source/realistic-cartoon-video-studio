@@ -49,7 +49,13 @@ def parse_json(txt):
         fixed = re.sub(r',\s*([}\]])', r'\1', raw)                         # trailing commas
         fixed = re.sub(r'}\s*\n\s*{', '},\n{', fixed)                        # missing comma between objects
         fixed = re.sub(r'"\s*\n\s*"', '",\n"', fixed)                        # missing comma between strings
-        return json.loads(fixed)
+        try:
+            return json.loads(fixed)
+        except json.JSONDecodeError:
+            from json_repair import repair_json                                  # pip json-repair: fixes what models break
+            out = repair_json(raw, return_objects=True)
+            if isinstance(out, dict) and out: return out
+            raise
 
 
 def llm_json(system, user, max_tokens=3500, tries=3):
@@ -370,7 +376,7 @@ def sk_polish(beats):
 
 def pick_pair_topic(day, attempt=0):
     done = done_subjects()
-    if day.toordinal() % 3 != 2 or attempt > 0:   # experiments are the core ("hlavne pokusy"); a failed trend falls back to them   # two days of three: a famous experiment, one day: today's top trend
+    if True:   # experiments only for now (owner: 'hlavne pokusy'); trend days switched off until the writer is stable   # experiments are the core ("hlavne pokusy"); a failed trend falls back to them   # two days of three: a famous experiment, one day: today's top trend
         pool = [e for e in EXPERIMENTS if e.lower() not in done]
         if pool: return pool[(day.toordinal() + attempt * 7) % len(pool)], 0, 'en', 'experiment'
     cands = [('en', t, v) for t, v in trends('en', day)]
@@ -430,6 +436,9 @@ def _write_pair(day, attempt):
             for b in beats:   # the SK voice needs every number as separate words
                 if re.search(r'\d', b['say']): b['tts'] = sk_tts(b.get('tts') or b['say']) if not re.search(r'\d', b.get('tts', '') or '') or not b.get('tts') else sk_tts(b['tts'])
         words = sum(len(b['say'].split()) for b in beats)
+        while words > 120 and len(beats) > 9:   # too long: drop a middle sentence without a badge (never hook, turn-to-you or loop lines)
+            cand = [i for i in range(2, len(beats) - 4) if not beats[i].get('badge')] or list(range(2, len(beats) - 4))
+            beats.pop(max(cand, key=lambda i: len(beats[i]['say'].split()))); words = sum(len(b['say'].split()) for b in beats)
         if not 60 <= words <= 125: raise RuntimeError(f'{lang}: {words} words (needs 60-125)')
         if any(re.search(r'\b(subscribe|follow (us|for)|daj odber|sleduj nás)\b', b['say'], re.I) for b in beats): raise RuntimeError('CTA in script')
         items[lang] = dict(channel=ch, lang=lang, look='minimal', topic_id=re.sub(r'\W+', '_', title.lower()), date=f'{day:%Y-%m-%d}',
