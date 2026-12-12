@@ -26,9 +26,15 @@ jobs:
           TODAY=$(TZ=Europe/Bratislava date +%F)
           DUE=$(ls ql/queue/*.json 2>/dev/null | sort | awk -F/ -v t="$TODAY" '{d=substr($NF,1,10); if (d<=t) print}' | head -3 | tr '\n' ' ')
           echo "DUE=$DUE" >> $GITHUB_ENV; echo "due: $DUE"
-          if [ -z "$DUE" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
-            curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" \
-              --data-urlencode text="⏸ Quietly Legendary: na dnes nie je v zásobníku žiadny skontrolovaný príbeh. Napíš Claudovi: doplň Quietly Legendary." >/dev/null
+          # Alert only when today really has no Short (not when it was already made earlier today, owner 2026-12-12)
+          DONE_TODAY=$(ls ql/done/${TODAY}_short_*.json 2>/dev/null | head -1)
+          TOMORROW=$(TZ=Europe/Bratislava date -d tomorrow +%F)
+          NEXT=$(ls ql/queue/${TOMORROW}_short_*.json 2>/dev/null | head -1)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            MSG=""
+            if [ -z "$DUE" ] && [ -z "$DONE_TODAY" ]; then MSG="⏸ Quietly Legendary: na dnes ($TODAY) nie je v zásobníku žiadny skontrolovaný Short. Napíš Claudovi: doplň Quietly Legendary."
+            elif [ -z "$NEXT" ]; then MSG="ℹ️ Quietly Legendary: dnešné video je v poriadku, ale na zajtra ($TOMORROW) ešte nie je Short v zásobníku. Ranný beh Clauda ho zvyčajne doplní."; fi
+            [ -n "$MSG" ] && curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$MSG" >/dev/null
           fi
       - uses: actions/setup-python@v5
         if: env.DUE != ''
