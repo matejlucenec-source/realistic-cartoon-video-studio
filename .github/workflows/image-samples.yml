@@ -1,0 +1,25 @@
+name: Image style samples
+on:
+  push:
+    paths: ['daily/image_samples/run_now']
+  workflow_dispatch:
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make
+        run: |
+          python3 daily/image_samples/make.py 2>&1 | sed "s/${GEMINI_API_KEY:-xxxx}/***/g" || true
+          cd daily/image_samples/out
+          for f in *.png; do [ -f "$f" ] || continue; ffmpeg -v error -y -i "$f" -q:v 3 "${f%.png}.jpg" && rm "$f"
+            curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$TELEGRAM_CHAT_ID" -F photo=@"${f%.png}.jpg" --form-string caption="Vzorka štýlu ${f%.png}" >/dev/null; done
+      - name: Save
+        run: |
+          git config user.name "daily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add daily/image_samples/out; git commit -qm "image samples" && git pull -q --rebase && git push -q || true
