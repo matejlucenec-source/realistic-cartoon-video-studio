@@ -178,7 +178,18 @@ def sk_gate(item, deliver):
     import urllib.request
     lines = '\n'.join(f'{i + 1}. {b["say"]}' for i, b in enumerate(item['beats']))
     body = {'contents': [{'parts': [{'text': SK_PROMPT + lines}]}], 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}
-    for model in ('gemini-2.5-flash', 'gemini-2.0-flash'):
+    models = []
+    try:
+        lst = json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+                                                                      headers={'x-goog-api-key': key}), timeout=30))
+        names = [m['name'].split('/')[-1] for m in lst.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        print('SK gate models:', ','.join(names)[:600], flush=True)
+        txt = [n for n in names if not any(x in n for x in ('tts', 'image', 'audio', 'embedding', 'live', 'robotics', 'computer'))]
+        pref = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.0-flash']
+        models = [m for m in pref if m in txt] + [m for m in txt if 'flash' in m and m not in pref][:3]
+    except Exception as e:
+        print('SK gate model list failed:', str(e)[:160], flush=True)
+    for model in models or ['gemini-2.5-flash', 'gemini-2.0-flash']:
         try:
             rq = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
                                         data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
