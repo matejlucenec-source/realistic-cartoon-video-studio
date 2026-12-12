@@ -1,0 +1,51 @@
+::group::nowmation
+  pair subject: Broken windows theory (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b: 782 chars
+  broken JSON (no JSON in answer), asking again
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 1 failed: no model answered: HTTP Error 400: Bad Request
+  pair subject: Phineas Gage (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 2 failed: no model answered: HTTP Error 400: Bad Request
+  pair subject: Milgram experiment (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 3 failed: no model answered: HTTP Error 400: Bad Request
+WRITE FAILED: 3 subjects failed, last: no model answered: HTTP Error 400: Bad Request
+::endgroup::
+::group::pribehobox
+  pair subject: Broken windows theory (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 1 failed: no model answered: HTTP Error 400: Bad Request
+  pair subject: Phineas Gage (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 2 failed: no model answered: HTTP Error 400: Bad Request
+  pair subject: Milgram experiment (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 3 failed: no model answered: HTTP Error 400: Bad Request
+WRITE FAILED: 3 subjects failed, last: no model answered: HTTP Error 400: Bad Request
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+WRITE FAILED: no model answered: HTTP Error 400: Bad Request
+::endgroup::
