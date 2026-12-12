@@ -1,0 +1,66 @@
+::group::nowmation
+  llm @cf/openai/gpt-oss-120b: 527 chars
+  pair subject: Ansel Adams (trend, 76483 views)
+  llm @cf/openai/gpt-oss-120b: 10600 chars
+  llm @cf/openai/gpt-oss-120b: 793 chars
+  fact check: 3 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 340 chars
+  llm @cf/openai/gpt-oss-120b: 506 chars
+  fact check: 2 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 204 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 1 failed: en: 128 words (needs 60-125)
+  pair subject: Phineas Gage (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4909 chars
+  broken JSON (Expecting ',' delimiter: line 194 column 10 (char 4817)), asking again
+  llm @cf/openai/gpt-oss-120b: 2260 chars
+  broken JSON (Expecting ',' delimiter: line 76 column 6 (char 1971)), asking again
+  llm @cf/openai/gpt-oss-120b: 1384 chars
+  broken JSON (Expecting ',' delimiter: line 41 column 6 (char 1078)), asking again
+  pair attempt 2 failed: model kept returning broken JSON: Expecting ',' delimiter: line 41 column 6 (char 1078)
+  pair subject: Milgram experiment (experiment, 0 views)
+  llm @cf/openai/gpt-oss-120b: 10672 chars
+  llm @cf/openai/gpt-oss-120b: 280 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 98 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 3 failed: en: 126 words (needs 60-125)
+WRITE FAILED: 3 subjects failed, last: en: 126 words (needs 60-125)
+::endgroup::
+::group::pribehobox
+  llm @cf/openai/gpt-oss-120b: 631 chars
+  pair subject: Grand Theft Auto VI (trend, 107073 views)
+  llm @cf/openai/gpt-oss-120b: 6577 chars
+  broken JSON (Expecting ',' delimiter: line 236 column 10 (char 6295)), asking again
+  llm @cf/openai/gpt-oss-120b: 2381 chars
+  broken JSON (Expecting ',' delimiter: line 87 column 10 (char 2371)), asking again
+  llm @cf/openai/gpt-oss-120b: 9780 chars
+  llm @cf/openai/gpt-oss-120b: 824 chars
+  fact check: 4 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 276 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  llm @cf/openai/gpt-oss-120b: 788 chars
+ok out/pribehobox_item.json GTA VI prelomilo všetky rekordy
+11 sentences, 99 words, 44.8 s, 2.22 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/proj/audio/vo.wav
+ Traceback (most recent call last):
+  File "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/daily/engine/minimal/story.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/daily/engine/minimal/story.py", line 238, in main
+    render(st.draw, st.end, None, None, stills=ts, sheet=os.path.join(out, 'kontrola.jpg'))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/daily/engine/minimal/mini.py", line 245, in render
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+
+RESULT QA FAILED pribehobox_gta_vi_prelomilo_vsetky_rekordy
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b: 3536 chars
+  broken JSON (Expecting ',' delimiter: line 151 column 8 (char 3535)), asking again
+  llm @cf/openai/gpt-oss-120b: 4614 chars
+  broken JSON (Extra data: line 1 column 29 (char 28)), asking again
+  llm @cf/openai/gpt-oss-120b: 1862 chars
+  broken JSON (Expecting ',' delimiter: line 82 column 36 (char 1831)), asking again
+WRITE FAILED: model kept returning broken JSON: Expecting ',' delimiter: line 82 column 36 (char 1831)
+::endgroup::
