@@ -32,21 +32,21 @@
      "kind": "button",
      "x": 0.55,
      "y": 0.69,
-     "at": "pressed"
+     "at": "shock"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.55,
-     "at": "pressed"
+     "at": "shock"
     }
    ],
    "badge": {
-    "label": "Pressed",
-    "value": "65 %",
+    "label": "Obeyed",
+    "value": "2 / 3",
     "color": "red"
    },
-   "say": "Two out of three ordinary people pressed the strongest shock."
+   "say": "Two out of three ordinary people gave a stranger the strongest electric shock. Just because someone told them to."
   },
   {
    "bg": "room",
@@ -81,7 +81,7 @@
     "value": "1961",
     "color": "yellow"
    },
-   "say": "In 1961, Stanley Milgram invited volunteers to Yale."
+   "say": "1961. Stanley Milgram looked for volunteers for a memory study."
   },
   {
    "bg": "lab",
@@ -101,7 +101,7 @@
      "face": "neutral",
      "size": 0.85,
      "facing": -1,
-     "at": "stranger"
+     "at": "student"
     }
    ],
    "props": [
@@ -112,13 +112,15 @@
      "at": 0.1
     },
     {
-     "kind": "button",
-     "x": 0.36,
-     "y": 0.69,
-     "at": 0.15
+     "kind": "bubble",
+     "text": "?",
+     "color": "white",
+     "x": 0.78,
+     "y": 0.5,
+     "at": "student"
     }
    ],
-   "say": "You sit at a button. Behind a wall sits a stranger."
+   "say": "The volunteer played the teacher. Behind a wall, a student answered questions."
   },
   {
    "bg": "lab",
@@ -164,9 +166,10 @@
    "badge": {
     "label": "Shock",
     "value": "15 → 450 V",
-    "color": "red"
+    "color": "red",
+    "at": "shock"
    },
-   "say": "Every wrong answer means a stronger shock."
+   "say": "For every mistake, the teacher gave him a shock. Each one stronger."
   },
   {
    "bg": "lab",
@@ -200,10 +203,10 @@
      "color": "red",
      "x": 0.78,
      "y": 0.5,
-     "at": "begs"
+     "at": "begged"
     }
    ],
-   "say": "He screams. He begs you to stop."
+   "say": "The student screamed and begged him to stop."
   },
   {
    "bg": "lab",
@@ -233,7 +236,7 @@
      "at": "continue"
     }
    ],
-   "say": "You turn around. The man in the grey coat says: please continue."
+   "say": "When the teacher wanted to quit, the scientist said: please continue."
   },
   {
    "bg": "lab",
@@ -263,7 +266,7 @@
      "at": 0.1
     }
    ],
-   "say": "Twenty-six of forty went all the way to 450 volts."
+   "say": "Twenty-six out of forty went to the very end: 450 volts."
   },
   {
    "bg": "lab",
@@ -277,34 +280,34 @@
     }
    ],
    "badge": {
-    "label": "Actor",
-    "value": "100 %",
+    "label": "Real current",
+    "value": "0 V",
     "color": "green",
     "at": "actor"
    },
-   "say": "The twist: the shocks were fake. The stranger was an actor."
+   "say": "But the shocks were fake. The student was an actor. The volunteers did not know that."
   },
   {
    "bg": "lab",
-   "table": true,
    "cast": [
     {
      "who": "person",
-     "x": 0.4,
+     "x": 0.3,
      "color": "orange",
      "face": "sad",
-     "look": 0.5
-    }
-   ],
-   "props": [
+     "size": 0.8
+    },
     {
-     "kind": "button",
-     "x": 0.65,
-     "y": 0.69,
-     "at": 0.1
+     "who": "person",
+     "x": 0.68,
+     "color": "grey",
+     "face": "neutral",
+     "size": 1.2,
+     "facing": -1,
+     "at": "boss"
     }
    ],
-   "say": "But the volunteers did not know that."
+   "say": "They were not bad people. They just obeyed someone who looked like the boss."
   },
   {
    "bg": "room",
@@ -326,7 +329,7 @@
      "at": "walks"
     }
    ],
-   "say": "And you think you would be the one in three who walks out."
+   "say": "Two out of three obeyed. Would you be the one who walks out?"
   },
   {
    "bg": "dark",
@@ -347,7 +350,7 @@
      "at": 0.6
     }
    ],
-   "say": "Would you have walked out? Tell me in the comments."
+   "say": "Would you have stopped? Tell me in the comments."
   }
  ],
  "yt_desc": "In 1961, Stanley Milgram discovered how easily ordinary people obey harmful orders from authority. Here is how a white lab coat silenced human empathy.",

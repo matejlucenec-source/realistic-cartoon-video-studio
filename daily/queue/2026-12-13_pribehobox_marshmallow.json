@@ -72,8 +72,8 @@
     "value": "2012",
     "color": "yellow"
    },
-   "say": "V roku 2012 vedci v Rochestri zopakovali slávny cukríkový test.",
-   "tts": "V roku dvetisíc dvanásť vedci v Ročestri zopakovali slávny cukríkový test."
+   "say": "V roku 2012 vedci v Rochestri zopakovali slávny test s cukríkom.",
+   "tts": "V roku dvetisíc dvanásť vedci v Ročestri zopakovali slávny test s cukríkom."
   },
   {
    "bg": "lab",
@@ -154,7 +154,7 @@
     "color": "red",
     "at": "prázdnymi"
    },
-   "say": "Polovici detí sa dospelý vrátil s prázdnymi rukami.",
+   "say": "K polovici detí sa dospelý vrátil s prázdnymi rukami.",
    "props": [
     {
      "kind": "bubble",
@@ -279,7 +279,7 @@
    "say": "Deti, ktoré pastelky dostali, čakali v priemere dvanásť minút."
   },
   {
-   "say": "Deti, ktorým sľub nesplnili, čakali tri.",
+   "say": "Deti, ktorým sľub nesplnili, čakali len tri.",
    "bg": "blood",
    "cast": [
     {
@@ -332,7 +332,7 @@
     "color": "white",
     "at": 0.3
    },
-   "say": "Nemali slabú vôľu. Len sa naučili, že sľuby neplatia."
+   "say": "Nemali slabú vôľu. Len sa naučili, že sľubom sa nedá veriť."
   },
   {
    "bg": "lab",
@@ -360,7 +360,7 @@
      "at": 0.1
     }
    ],
-   "say": "Poznáš to? Berieš hneď, lebo neskôr nikdy neprišlo."
+   "say": "Poznáš to? Berieš hneď, lebo sľubom už neveríš."
   },
   {
    "bg": "lab",
@@ -394,7 +394,7 @@
     "color": "red"
    },
    "cam": "push",
-   "say": "Lebo z tých štrnástich detí verilo už len jedno."
+   "say": "Preto z tých štrnástich oklamaných detí vydržalo len jedno."
   },
   {
    "bg": "dark",

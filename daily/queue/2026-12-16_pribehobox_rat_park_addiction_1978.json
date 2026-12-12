@@ -89,7 +89,7 @@
      "at": "silná"
     }
    ],
-   "say": "Znova a znova. Vedci povedali: droga je jednoducho silná."
+   "say": "Znova a znova. Vedci si mysleli, že droga je jednoducho silná."
   },
   {
    "bg": "lab",
@@ -149,7 +149,7 @@
     "value": "200×",
     "color": "green"
    },
-   "say": "Tak postavil potkaní park, asi dvestokrát väčší."
+   "say": "Tak postavil potkaní park, asi dvestokrát väčší ako klietka."
   },
   {
    "bg": "dusk",
@@ -203,7 +203,7 @@
      "size": 1.4,
      "color": "blue",
      "label": "VODA",
-     "at": "voda"
+     "at": "water"
     },
     {
      "kind": "bottle",
@@ -215,7 +215,8 @@
      "at": 0.7
     }
    ],
-   "say": "A tie isté dve fľaše: voda a droga."
+   "say": "Two bottles to choose from: plain water, and water with the drug.",
+   "tts": "obyčajná"
   },
   {
    "bg": "dusk",
@@ -247,10 +248,10 @@
      "color": "purple",
      "label": "DROGA",
      "at": 0,
-     "gone_at": "tak"
+     "gone_at": "nepili"
     }
    ],
-   "say": "Potkany v parku drogu skoro nechali tak. Pili vodu."
+   "say": "Potkany v parku drogu takmer nepili. Pili obyčajnú vodu."
   },
   {
    "bg": "lab",
@@ -283,7 +284,7 @@
      "size": 0.6
     }
    ],
-   "say": "Osamelé potkany jej vypili oveľa viac."
+   "say": "Potkany samé v klietke vypili drogy oveľa viac."
   },
   {
    "bg": "lab",
@@ -305,7 +306,7 @@
      "at": "otázka"
     }
    ],
-   "say": "Nie každé laboratórium to neskôr zopakovalo. Ale otázka zostala."
+   "say": "Iným vedcom to neskôr nie vždy vyšlo rovnako. Otázka však zostala."
   },
   {
    "bg": "room",
@@ -332,10 +333,10 @@
      "x": 0.4,
      "y": 0.69,
      "size": 1.2,
-     "at": "klietka"
+     "at": "klietke"
     }
    ],
-   "say": "Keď nevieš odložiť mobil, spýtaj sa: aká je moja klietka?"
+   "say": "Keď nevieš odložiť mobil, spýtaj sa: v akej klietke som ja?"
   },
   {
    "bg": "lab",
@@ -377,7 +378,7 @@
      "at": 0.6
     }
    ],
-   "say": "Čo je teraz tvoja prázdna klietka? Napíš to do komentárov."
+   "say": "Čo je v tvojom živote tá klietka? Napíš to do komentárov."
   }
  ],
  "yt_desc": "",
@@ -399,6 +400,14 @@
   "Bruce K. Alexander et al. (1978), \"The effect of housing and gender on morphine self-administration in rats\", Psychopharmacology - https://link.springer.com/article/10.1007/BF00426903",
   "Bruce K. Alexander (2001), \"The Myth of Drug-Induced Addiction\" - https://www.brucekalexander.com/articles-speeches/rat-park/148-addiction-the-view-from-rat-park",
   "Smithsonian Magazine, \"What 'Rat Park' Taught Us About Addiction\" - https://www.smithsonianmag.com/history/what-rat-park-taught-us-about-addiction-180972551/",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
   "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",

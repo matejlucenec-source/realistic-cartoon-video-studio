@@ -109,7 +109,7 @@
      "facing": -1
     }
    ],
-   "say": "Vrany si to všimli. Tak ich začala kŕmiť naschvál."
+   "say": "Vrany si to všimli. Neskôr ich začala kŕmiť naschvál."
   },
   {
    "bg": "dusk",
@@ -139,7 +139,7 @@
      "at": "granule"
     }
    ],
-   "say": "Oriešky do kŕmidla, granule pre psa do trávy."
+   "say": "Oriešky do kŕmidla, psie granule do trávy."
   },
   {
    "bg": "dusk",
@@ -176,9 +176,9 @@
     "label": "Odplata",
     "value": "darčeky",
     "color": "green",
-    "at": "odvďačovať."
+    "at": 0.3
    },
-   "say": "A vrany sa jej začali odvďačovať."
+   "say": "A vrany jej začali nosiť darčeky."
   },
   {
    "bg": "dark",
@@ -189,13 +189,13 @@
      "y": 0.66,
      "size": 0.6,
      "n": 2,
-     "at": "Náušnice,"
+     "at": 0.3
     },
     {
      "kind": "token",
      "x": 0.5,
      "y": 0.62,
-     "at": "kamienok,"
+     "at": 0.3
     },
     {
      "kind": "heart",
@@ -206,7 +206,7 @@
     }
    ],
    "cam": "push",
-   "say": "Náušnice, pánt, vyleštený kamienok, plastové srdiečko."
+   "say": "Náušnicu, gombíky, kúsok skla, plastové srdiečko."
   },
   {
    "bg": "lab",
@@ -241,7 +241,7 @@
      "arc": 100
     }
    ],
-   "say": "Istý vynálezca postavil automat: vrana hodí mincu, dostane oriešok."
+   "say": "Iný vynálezca dokonca postavil vranám automat: vrana hodí mincu a dostane oriešok."
   },
   {
    "bg": "lab",
@@ -259,7 +259,7 @@
     "color": "red",
     "at": "nikdy"
    },
-   "say": "Vedci však hovoria, že s divými vranami to nikdy poriadne nevyskúšal."
+   "say": "Vedci však hovoria, že na divokých vranách to on nikdy poriadne nevyskúšal."
   },
   {
    "bg": "lab",
@@ -312,7 +312,7 @@
      "arc": 60
     }
    ],
-   "say": "Dobrota sa vracia. Niekedy v zobáku."
+   "say": "Dobro sa vráti. Niekedy v zobáku."
   },
   {
    "bg": "room",

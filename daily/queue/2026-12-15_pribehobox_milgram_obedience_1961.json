@@ -32,21 +32,21 @@
      "kind": "button",
      "x": 0.55,
      "y": 0.69,
-     "at": "stlačili"
+     "at": "prúd"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.55,
-     "at": "stlačili"
+     "at": "prúd"
     }
    ],
    "badge": {
-    "label": "Stlačili",
-    "value": "65 %",
+    "label": "Poslúchli",
+    "value": "2 / 3",
     "color": "red"
    },
-   "say": "Dvaja z troch obyčajných ľudí stlačili najsilnejší šok."
+   "say": "Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal."
   },
   {
    "bg": "room",
@@ -81,8 +81,8 @@
     "value": "1961",
     "color": "yellow"
    },
-   "say": "V roku 1961 pozval Stanley Milgram dobrovoľníkov na univerzitu Yale.",
-   "tts": "V roku tisíc deväťsto šesťdesiat jeden pozval Stenli Milgrem dobrovoľníkov na univerzitu Jejl."
+   "say": "Rok 1961. Stanley Milgram hľadal dobrovoľníkov na výskum pamäti.",
+   "tts": "Rok tisíc deväťsto šesťdesiat jeden. Stenli Milgrem hľadal dobrovoľníkov na výskum pamäti."
   },
   {
    "bg": "lab",
@@ -102,7 +102,7 @@
      "face": "neutral",
      "size": 0.85,
      "facing": -1,
-     "at": "cudzí"
+     "at": "žiak"
     }
    ],
    "props": [
@@ -113,13 +113,15 @@
      "at": 0.1
     },
     {
-     "kind": "button",
-     "x": 0.36,
-     "y": 0.69,
-     "at": 0.15
+     "kind": "bubble",
+     "text": "?",
+     "color": "white",
+     "x": 0.78,
+     "y": 0.5,
+     "at": "žiak"
     }
    ],
-   "say": "Sedíš pri tlačidle. Za stenou sedí cudzí človek."
+   "say": "Dobrovoľník robil učiteľa. Za stenou sedel žiak a odpovedal na otázky."
   },
   {
    "bg": "lab",
@@ -152,22 +154,23 @@
      "kind": "button",
      "x": 0.36,
      "y": 0.69,
-     "at": "šok"
+     "at": "prúd"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.45,
      "size": 0.8,
-     "at": "šok"
+     "at": "prúd"
     }
    ],
    "badge": {
-    "label": "Šok",
+    "label": "Prúd",
     "value": "15 → 450 V",
-    "color": "red"
+    "color": "red",
+    "at": "prúd"
    },
-   "say": "Za každú zlú odpoveď dáš silnejší šok."
+   "say": "Za každú chybu do neho učiteľ pustil prúd. Zakaždým silnejší."
   },
   {
    "bg": "lab",
@@ -201,10 +204,10 @@
      "color": "red",
      "x": 0.78,
      "y": 0.5,
-     "at": "Prosí"
+     "at": "prosil"
     }
    ],
-   "say": "Človek za stenou kričí. Prosí, aby si prestal."
+   "say": "Žiak za stenou kričal a prosil, nech prestane."
   },
   {
    "bg": "lab",
@@ -234,7 +237,7 @@
      "at": "pokračujte"
     }
    ],
-   "say": "Otočíš sa. Muž v sivom plášti povie: pokračujte, prosím."
+   "say": "Keď chcel učiteľ prestať, vedec povedal: pokračujte, prosím."
   },
   {
    "bg": "lab",
@@ -264,8 +267,8 @@
      "at": 0.1
     }
    ],
-   "say": "Dvadsaťšesť zo štyridsiatich išlo až na 450 voltov.",
-   "tts": "Dvadsaťšesť zo štyridsiatich išlo až na štyristo päťdesiat voltov."
+   "say": "Dvadsaťšesť zo štyridsiatich išlo až na koniec, na 450 voltov.",
+   "tts": "Dvadsaťšesť zo štyridsiatich išlo až na koniec, na štyristo päťdesiat voltov."
   },
   {
    "bg": "lab",
@@ -279,34 +282,34 @@
     }
    ],
    "badge": {
-    "label": "Herec",
-    "value": "100 %",
+    "label": "Skutočný prúd",
+    "value": "0 V",
     "color": "green",
     "at": "herec"
    },
-   "say": "Háčik je v tom, že šoky boli falošné. Ten človek bol herec."
+   "say": "Lenže žiadny prúd netiekol a žiak bol herec. Dobrovoľníci to však nevedeli."
   },
   {
    "bg": "lab",
-   "table": true,
    "cast": [
     {
      "who": "person",
-     "x": 0.4,
+     "x": 0.3,
      "color": "orange",
      "face": "sad",
-     "look": 0.5
-    }
-   ],
-   "props": [
+     "size": 0.8
+    },
     {
-     "kind": "button",
-     "x": 0.65,
-     "y": 0.69,
-     "at": 0.1
+     "who": "person",
+     "x": 0.68,
+     "color": "grey",
+     "face": "neutral",
+     "size": 1.2,
+     "facing": -1,
+     "at": "šéf"
     }
    ],
-   "say": "Ale dobrovoľníci to nevedeli."
+   "say": "Neboli to zlí ľudia. Len poslúchli niekoho, kto vyzeral ako šéf."
   },
   {
    "bg": "room",
@@ -328,7 +331,7 @@
      "at": "odíde"
     }
    ],
-   "say": "A ty si myslíš, že by si bol ten tretí, čo odíde."
+   "say": "Dvaja z troch poslúchli. Bol by si ten tretí, čo odíde?"
   },
   {
    "bg": "dark",
@@ -349,7 +352,7 @@
      "at": 0.6
     }
    ],
-   "say": "Odišiel by si? Napíš to do komentárov."
+   "say": "Prestal by si, alebo by si pokračoval? Napíš to do komentárov."
   }
  ],
  "yt_desc": "",
