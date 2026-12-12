@@ -37,6 +37,12 @@ ANIM = {'rocket': 'thrust', 'glove': 'punch', 'timer': 'run', 'scroll': 'open', 
 FULL = {'sea', 'ring', 'cabin', 'space', 'hills', 'road', 'city', 'splash', 'rain'}   # band/full-frame props: positioned by y only
 TRANS = ['push_left', 'cut', 'whip', 'zoom', 'cut', 'flash', 'push_up', 'cut']
 
+# every channel has its own voice (owner, 2026-12-12: "Každý kanál nech má iný hlas"; Príbehobox = Charon, his pick).
+# GNI = en Charon, Naučíme sa = sk Puck, Quietly Legendary = en Orus (ql/build.py).
+CHANNEL_VOICE = {'pribehobox': 'sk-SK-Chirp3-HD-Charon', 'nowmation': 'en-US-Chirp3-HD-Algenib',
+                 'storybox': 'en-US-Chirp3-HD-Aoede'}
+
+
 def scenes_for(item, words, proj):
     span = {}
     for w in words: a, b = span.get(w['sent'], (w['s'], w['e'])); span[w['sent']] = (min(a, w['s']), max(b, w['e']))
@@ -163,7 +169,7 @@ def main(item_path, outdir):
               open(os.path.join(proj, 'script.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     lang = item['lang']
     for grate in ('1.0', '1.05') if lang == 'en' else ('1.0',):
-        run(['python3', 'voice.py', proj, '--lang', lang, '--grate', grate] + (['--voice', item['voice']] if item.get('voice') else []))
+        run(['python3', 'voice.py', proj, '--lang', lang, '--grate', grate] + ['--voice', item.get('voice') or CHANNEL_VOICE[item['channel']]])
         words = json.load(open(os.path.join(proj, 'audio', 'vo.words.json'), encoding='utf8'))
         if words[-1]['e'] <= 44: break
     json.dump(scenes_for(item, words, proj), open(os.path.join(proj, 'scenes.json'), 'w'), ensure_ascii=False)

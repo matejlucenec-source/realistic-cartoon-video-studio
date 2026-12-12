@@ -11,7 +11,7 @@ The item (written and fact-checked by Claude, never by an AI writer on the runne
    "thumb": {"img": "key", "focus": [fx, fy], "l1": "BIG WORDS", "l2": "SECOND LINE"},
    "popisy": "markdown with ## Platform / ### Info|Názov|Popis|Tagy blocks (telegram_send.py blocks format)"}
 Look = Quietly Legendary like Robert Smalls: archive photos, grade, grain, vignette, slow camera, place/date labels, calm
-narrator (Google Chirp, Charon), soft original drone music. No Nori, no Nori captions, no Nori thumbnails.
+narrator (Google Chirp, Orus: every channel its own voice, owner 2026-12-12; GNI keeps Charon), soft original drone music. No Nori, no Nori captions, no Nori thumbnails.
 """
 import json, math, os, subprocess, sys, urllib.request, urllib.parse, time, wave
 import numpy as np
@@ -141,7 +141,7 @@ def main():
     cta = it.get('cta', None if short else 'If you want a new true story like this every day, subscribe to the channel.')
     if cta: script.append(cta)
     json.dump(script, open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
-    subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--grate', str(it.get('grate', 0.95))], check=True)
+    subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--voice', it.get('voice', 'en-US-Chirp3-HD-Orus'), '--grate', str(it.get('grate', 0.95))], check=True)
     W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json')))
     start = {}
     for w in W: start[w['sent']] = min(start.get(w['sent'], 1e9), w['s'])
