@@ -1,7 +1,7 @@
 name: Slovak language check of queue
 on:
   push:
-    paths: ['daily/queue/**', 'daily/sk_test/**', 'daily/sk_check.py']
+    paths: ['daily/queue/**', 'daily/sk_test/**', 'daily/sk_check.py', 'daily/build.py']
   workflow_dispatch:
 jobs:
   check:
