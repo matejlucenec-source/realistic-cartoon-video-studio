@@ -97,7 +97,7 @@ RATPARK = [
 
 EXTRA_SRC = {'ratpark': ['Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179', 'Petrie (1996), Addiction Research: replication attempt with mixed results']}
 
-for date, slug, beats in (('2026-12-15', 'milgram_obedience_1961', MILGRAM), ('2026-12-16', 'rat_park_addiction_1978', RATPARK)):
+for date, slug, beats in (('2026-12-12', 'milgram_obedience_1961', MILGRAM), ('2026-12-16', 'rat_park_addiction_1978', RATPARK)):
     for ch, lang in (('nowmation', 'en'), ('pribehobox', 'sk')):
         p = os.path.join(Q, f'{date}_{ch}_{slug}.json'); it = json.load(open(p, encoding='utf8'))
         it['beats'] = [b[lang] for b in beats]; it['author'] = 'Gemini batch (owner) + Claude rewrite, hand shot plan'
