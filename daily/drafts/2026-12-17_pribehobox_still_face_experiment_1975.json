@@ -1,0 +1,476 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "still_face_experiment_1975",
+ "date": "2026-12-17",
+ "title": "Čo sa stane, keď rodič prestane na tri minúty reagovať",
+ "kicker": "EXPERIMENT KAMENNEJ TVÁRE",
+ "cover": [
+  "3 MINÚTY",
+  "BEZ REAKCIE"
+ ],
+ "music": {
+  "mood": "dark",
+  "seed": 103
+ },
+ "beats": [
+  {
+   "say": "Prázdna a tichá tvár bolí dieťa viac než akýkoľvek krik.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.72
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 0.29
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "KAMENNÁ TVÁR",
+    "value": "3 MIN",
+    "color": "red",
+    "at": 0.57
+   }
+  },
+  {
+   "say": "V sedemdesiatych rokoch psychológ Edward Tronick natáčal matky s bábätkami.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "V sedemdesiatych rokoch psychológ edvard tronik natáčal matky s bábätkami.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.57
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 3.13
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Najprv sa matka usmievala, rozprávala a veselo sa s dieťaťom hrala.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 3.45
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 0.69
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 2.41
+    }
+   ]
+  },
+  {
+   "say": "Potom sa otočila a pozrela späť s úplne zamrznutou tvárou.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.57
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.87
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 3.16,
+     "speed": 4
+    }
+   ],
+   "badge": {
+    "label": "BEZ REAKCIE",
+    "value": "0 %",
+    "color": "red",
+    "at": 2.87
+   }
+  },
+  {
+   "say": "Celé 3 minúty sa neusmiala, nedotkla sa ho a neprehovorila.",
+   "bg": "dark",
+   "cam": "still",
+   "tts": "Celé tri minúty sa neusmiala, nedotkla sa ho a neprehovorila.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.31
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 3.13
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 0.94,
+     "speed": 4
+    }
+   ]
+  },
+  {
+   "say": "Do pár sekúnd dieťa ukazovalo, usmievalo sa a zúfalo sa snažilo zaujať.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.13
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 3.76
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Keď nič nezabralo, dieťa spanikárilo, rozplakalo sa a odvrátilo pohľad.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 1.44
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 3.16
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Aj bábätká vnímajú náhly chlad ako skutočné ohrozenie života.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.28
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 2.82
+    }
+   ]
+  },
+  {
+   "say": "Z tejto potreby vrelého ľudského záujmu nikdy nevyrastieme.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.23
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.45
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.7,
+     "y": 0.55,
+     "size": 0.8,
+     "at": 1.84,
+     "text": "..."
+    }
+   ]
+  },
+  {
+   "say": "Vždy, keď pri večeri pozeráš do mobilu, stávaš sa tou kamennou tvárou.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.77
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "pink",
+     "face": "sad",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.36
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.4,
+     "y": 0.62,
+     "size": 0.8,
+     "at": 0.89,
+     "text": "Scroll"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Lebo ticho od človeka, ktorého miluješ, bolí viac než slová.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.34
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Kto ti venoval plnú pozornosť, keď si ju potreboval? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V 70. rokoch Edward Tronick ukázal, ako rýchlo sa bábätko zrúti, keď rodič na 3 minúty zamrzne bez reakcie. Odkladáš mobil, keď si s blízkymi?",
+ "tt_caption": "3 minúty bez reakcie zlomia dieťaťu srdce. A bolí to aj dospelých. #psychologia #vztahy #rodina #zaujimavosti",
+ "pinned_yt": "Hneď ako sa matka po 3 minútach opäť usmiala a prihovorila, dieťa sa rýchlo upokojilo.",
+ "pinned_ig": "Hneď ako sa matka po 3 minútach opäť usmiala a prihovorila, dieťa sa rýchlo upokojilo.",
+ "pinned_tt": "Hneď ako sa matka po 3 minútach opäť usmiala a prihovorila, dieťa sa rýchlo upokojilo.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #vztahy #rodina",
+ "hashtags_tt": "#psychologia #zaujimavosti #vztahy #rodina",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "What Happens When A Parent Stops Reacting For Three Minutes",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Edward Tronick et al. (1978), \"The Infant's Response to Entrapment between Contradictory Messages in Face-to-Face Interaction\", Journal of the American Academy of Child Psychiatry - https://www.sciencedirect.com/science/article/abs/pii/S0002713809622731",
+  "Harvard University Center on the Developing Child, \"InBrief: The Science of Neglect\" - https://developingchild.harvard.edu/resources/inbrief-the-science-of-neglect/",
+  "Zero to Three / Tronick Still Face Paradigm overview - https://www.zerotothree.org/"
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "milgram_obedience_1961",
+ "date": "2026-12-15",
+ "title": "Prečo dobrí ľudia poslúchnu zlé príkazy",
+ "kicker": "EXPERIMENT Z ROKU 1961",
+ "cover": [
+  "65 % STLAČILO",
+  "POSLEDNÉ TLAČIDLO"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 101
+ },
+ "beats": [
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "worried",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "button",
+     "x": 0.55,
+     "y": 0.69,
+     "at": "stlačili"
+    },
+    {
+     "kind": "bolt",
+     "x": 0.78,
+     "y": 0.55,
+     "at": "stlačili"
+    }
+   ],
+   "badge": {
+    "label": "Stlačili",
+    "value": "65 %",
+    "color": "red"
+   },
+   "say": "Dvaja z troch obyčajných ľudí stlačili najsilnejší šok."
+  },
+  {
+   "bg": "room",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.68,
+     "color": "grey",
+     "face": "neutral",
+     "facing": -1
+    },
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "happy",
+     "at": "dobrovoľníkov",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.3,
+     "y": 0.69,
+     "open": 1,
+     "at": 0.1
+    }
+   ],
+   "badge": {
+    "label": "Yale",
+    "value": "1961",
+    "color": "yellow"
+   },
+   "say": "V roku 1961 pozval Stanley Milgram dobrovoľníkov na univerzitu Yale.",
+   "tts": "V roku tisíc deväťsto šesťdesiat jeden pozval Stenli Milgrem dobrovoľníkov na univerzitu Jejl."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "neutral",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "neutral",
+     "size": 0.85,
+     "facing": -1,
+     "at": "cudzí"
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0.1
+    },
+    {
+     "kind": "button",
+     "x": 0.36,
+     "y": 0.69,
+     "at": 0.15
+    }
+   ],
+   "say": "Sedíš pri tlačidle. Za stenou sedí cudzí človek."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "worried",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "scared",
+     "size": 0.85,
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0
+    },
+    {
+     "kind": "button",
+     "x": 0.36,
+     "y": 0.69,
+     "at": "šok"
+    },
+    {
+     "kind": "bolt",
+     "x": 0.78,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "šok"
+    }
+   ],
+   "badge": {
+    "label": "Šok",
+    "value": "15 → 450 V",
+    "color": "red"
+   },
+   "say": "Za každú zlú odpoveď dáš silnejší šok."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "scared",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "scared",
+     "size": 0.85,
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0
+    },
+    {
+     "kind": "bubble",
+     "text": "STOP!",
+     "color": "red",
+     "x": 0.78,
+     "y": 0.5,
+     "at": "Prosí"
+    }
+   ],
+   "say": "Človek za stenou kričí. Prosí, aby si prestal."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "worried",
+     "look": 0.7
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "color": "grey",
+     "face": "neutral",
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "text": "Pokračujte.",
+     "color": "white",
+     "x": 0.7,
+     "y": 0.5,
+     "at": "pokračujte"
+    }
+   ],
+   "say": "Otočíš sa. Muž v sivom plášti povie: pokračujte, prosím."
+  },
+  {
+   "bg": "lab",
+   "badge": {
+    "label": "Až na",
+    "value": "450 V",
+    "color": "red",
+    "at": "voltov"
+   },
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.78,
+     "values": [
+      26,
+      14
+     ],
+     "labels": [
+      "26",
+      "14"
+     ],
+     "colors": [
+      "red",
+      "green"
+     ],
+     "at": 0.1
+    }
+   ],
+   "say": "Dvadsaťšesť zo štyridsiatich išlo až na 450 voltov.",
+   "tts": "Dvadsaťšesť zo štyridsiatich išlo až na štyristo päťdesiat voltov."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "color": "blue",
+     "face": "happy",
+     "at": "herec"
+    }
+   ],
+   "badge": {
+    "label": "Herec",
+    "value": "100 %",
+    "color": "green",
+    "at": "herec"
+   },
+   "say": "Háčik je v tom, že šoky boli falošné. Ten človek bol herec."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "color": "orange",
+     "face": "sad",
+     "look": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "button",
+     "x": 0.65,
+     "y": 0.69,
+     "at": 0.1
+    }
+   ],
+   "say": "Ale dobrovoľníci to nevedeli."
+  },
+  {
+   "bg": "room",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "color": "orange",
+     "face": "neutral",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.7,
+     "y": 0.69,
+     "open": 1,
+     "at": "odíde"
+    }
+   ],
+   "say": "A ty si myslíš, že by si bol ten tretí, čo odíde."
+  },
+  {
+   "bg": "dark",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ],
+   "say": "Odišiel by si? Napíš to do komentárov."
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 1961 vedec Stanley Milgram dokázal, že až 65 % bežných ľudí poslúchne príkaz ublížiť inému. Dokázal by si povedať nie autorite?",
+ "tt_caption": "65 % normálnych ľudí zašlo až na 450 voltov. #psychologia #experiment #fakty #zaujimavosti",
+ "pinned_yt": "Keď vedec dával príkazy len cez telefón a nestál v miestnosti, poslušnosť klesla zo 65 % na 20,5 %.",
+ "pinned_ig": "Keď vedec dával príkazy len cez telefón a nestál v miestnosti, poslušnosť klesla zo 65 % na 20,5 %.",
+ "pinned_tt": "Keď vedec dával príkazy len cez telefón a nestál v miestnosti, poslušnosť klesla zo 65 % na 20,5 %.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #fakty #experiment",
+ "hashtags_tt": "#psychologia #zaujimavosti #fakty #experiment",
+ "author": "Gemini batch (owner) + Claude rewrite, hand shot plan",
+ "trend": {
+  "title": "Why Good People Follow Dangerous Orders",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Stanley Milgram (1963), \"Behavioral Study of Obedience\", Journal of Abnormal and Social Psychology - https://psycnet.apa.org/record/1964-03472-001",
+  "Simply Psychology, \"Milgram Shock Experiment\" - https://www.simplypsychology.org/milgram.html",
+  "Britannica, \"Milgram experiment\" - https://www.britannica.com/science/Milgram-experiment"
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "skinner_superstition_1948",
+ "date": "2026-12-25",
+ "title": "Ako náhodné odmeny robia z holubov aj ľudí poverčivých",
+ "kicker": "SKINNEROV EXPERIMENT • 1948",
+ "cover": [
+  "75 % SI VYMYSLELO",
+  "FALOŠNÉ RITUÁLY"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 112
+ },
+ "beats": [
+  {
+   "say": "Tvoj mozog si vymyslí falošné pravidlá vždy, keď máš šťastie úplnou náhodou.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.34
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 1.38
+    }
+   ],
+   "badge": {
+    "label": "POVERČIVOSŤ",
+    "value": "75 %",
+    "color": "yellow",
+    "at": 1.03
+   }
+  },
+  {
+   "say": "V roku 1948 kŕmil psychológ B. F. Skinner osem hladných holubov.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "V roku tisíc deväťsto štyridsať osem kŕmil psychológ bí ef skiner osem hladných holubov.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.21
+    },
+    {
+     "who": "bird",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 4,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.48
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ROK",
+    "value": "1948",
+    "color": "white",
+    "at": 0.32
+   }
+  },
+  {
+   "say": "Stroj im nasypal zrno každých 15 sekúnd bez ohľadu na to, čo robili.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "Stroj im nasypal zrno každých pätnásť sekúnd bez ohľadu na to, čo robili.",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "peck",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 3.79
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.25,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 1.72,
+     "speed": 4
+    },
+    {
+     "kind": "bowl",
+     "x": 0.65,
+     "y": 0.69,
+     "size": 0.9,
+     "at": 1.03
+    }
+   ],
+   "badge": {
+    "label": "ČASOVAČ",
+    "value": "15 SEK",
+    "color": "white",
+    "at": 1.72
+   }
+  },
+  {
+   "say": "Jeden holub sa náhodou otočil doľava tesne predtým, než sa objavilo jedlo.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 1.38
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.68,
+     "y": 0.69,
+     "size": 0.9,
+     "at": 3.45
+    }
+   ]
+  },
+  {
+   "say": "Ďalší holub práve v tej chvíli mykol hlavou smerom do horného rohu.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.26
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Čoskoro až 75 % holubov opakovalo čudné tance neustále dokola.",
+   "bg": "lab",
+   "cam": "push",
+   "tts": "Čoskoro až sedemdesiat päť percent holubov opakovalo čudné tance neustále dokola.",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 3,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 2.59
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.72,
+     "y": 0.5,
+     "size": 1.0,
+     "at": 0.29,
+     "value": "75 %",
+     "sub": "rituals"
+    }
+   ],
+   "badge": {
+    "label": "POSTIHNUTÍ",
+    "value": "6 Z 8",
+    "color": "red",
+    "at": 0.29
+   }
+  },
+  {
+   "say": "Každý vták úprimne veril, že práve jeho čudný rituál privoláva jedlo.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.95
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.5,
+     "y": 0.69,
+     "size": 0.9,
+     "at": 3.16
+    }
+   ]
+  },
+  {
+   "say": "Ľudia robia presne to isté so šťastnými ponožkami, talizmanmi a rituálmi.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.65,
+     "y": 0.55,
+     "size": 0.9,
+     "at": 2.84
+    }
+   ]
+  },
+  {
+   "say": "Keď je život neistý, rituály nám dávajú upokojujúcu ilúziu kontroly.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 3.16
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.8,
+     "at": 0.86
+    }
+   ]
+  },
+  {
+   "say": "Lebo náš mozog neznáša náhodu oveľa viac než smiešny zvyk.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.63
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Aký je tvoj rituál pre šťastie? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 1948 kŕmil psychológ Skinner holuby každých 15 sekúnd úplne náhodne. Až 75 % z nich si vymyslelo čudné rituály. Aký rituál pre šťastie máš ty?",
+ "tt_caption": "75 % holubov si vymyslelo šťastné rituály, keď dostávali jedlo náhodne. #psychologia #povery #mozog #zaujimavosti",
+ "pinned_yt": "Jeden holub kýval hlavou ako kyvadlo tak urputne, že v tom pokračoval viac než 10 000-krát aj po vypnutí stroja.",
+ "pinned_ig": "Jeden holub kýval hlavou ako kyvadlo tak urputne, že v tom pokračoval viac než 10 000-krát aj po vypnutí stroja.",
+ "pinned_tt": "Jeden holub kýval hlavou ako kyvadlo tak urputne, že v tom pokračoval viac než 10 000-krát aj po vypnutí stroja.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #povery #fakty",
+ "hashtags_tt": "#psychologia #zaujimavosti #povery #fakty",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "How Random Rewards Turn Pigeons And Humans Superstitious",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "B. F. Skinner (1948), \"'Superstition' in the Pigeon\", Journal of Experimental Psychology - https://psycnet.apa.org/record/1948-04299-001",
+  "Simply Psychology, \"Superstition in the Pigeon\" - https://www.simplypsychology.org/skinner-box.html",
+  "Smithsonian Magazine, \"B.F. Skinner's Superstitious Pigeons\" - https://www.smithsonianmag.com/science-nature/bf-skinner-the-man-who-taught-pigeons-to-play-ping-pong-and-other-weird-feats-180949328/"
+ ]
+}

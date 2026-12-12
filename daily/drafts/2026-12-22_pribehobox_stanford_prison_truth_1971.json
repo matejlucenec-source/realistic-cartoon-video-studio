@@ -1,0 +1,457 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "stanford_prison_truth_1971",
+ "date": "2026-12-22",
+ "title": "Skrytá pravda o slávnom väzenskom experimente z roku 1971",
+ "kicker": "STANFORDSKÝ EXPERIMENT • 1971",
+ "cover": [
+  "ZASTAVENÝ PO 6 DŇOCH",
+  "VEDCI ICH NAVÁDZALI"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 109
+ },
+ "beats": [
+  {
+   "say": "Jeden z najslávnejších psychologických experimentov bol v zákulisí tajne režírovaný.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 3.18
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 1.33
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "UKONČENÝ",
+    "value": "6. DEŇ",
+    "color": "red",
+    "at": 1.06
+   }
+  },
+  {
+   "say": "V roku 1971 premenil Philip Zimbardo suterén univerzity na falošné väzenie.",
+   "bg": "dark",
+   "cam": "still",
+   "tts": "V roku tisíc deväťsto sedemdesiat jeden premenil filip zimbardo suterén univerzity na falošné väzenie.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 3.5
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 2.33
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 1.2,
+     "at": 3.5
+    }
+   ],
+   "badge": {
+    "label": "ROK",
+    "value": "1971",
+    "color": "white",
+    "at": 0.29
+   }
+  },
+  {
+   "say": "24 obyčajných študentov náhodne rozdelili na dozorcov a väzňov.",
+   "bg": "dark",
+   "cam": "still",
+   "tts": "Dvadsať štyri obyčajných študentov náhodne rozdelili na dozorcov a väzňov.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.82
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 2.26
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ŠTUDENTI",
+    "value": "24",
+    "color": "yellow",
+    "at": 0.0
+   }
+  },
+  {
+   "say": "Po pár dňoch začali byť dozorcovia krutí a štúdiu zastavili už po 6 dňoch.",
+   "bg": "blood",
+   "cam": "push",
+   "tts": "Po pár dňoch začali byť dozorcovia krutí a štúdiu zastavili už po šiestich dňoch.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.97
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "angry",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 0.74
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 0.37,
+     "speed": 4
+    }
+   ],
+   "badge": {
+    "label": "KONIEC",
+    "value": "6 DNÍ",
+    "color": "red",
+    "at": 4.08
+   }
+  },
+  {
+   "say": "Desaťročia učebnice tvrdili, že uniforma automaticky urobí z dobrých ľudí zlých.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.52
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.25,
+     "y": 0.5,
+     "size": 0.9,
+     "at": 0.76
+    }
+   ]
+  },
+  {
+   "say": "Potom však v roku 2018 archívne nahrávky odhalili, čo sa naozaj stalo.",
+   "bg": "lab",
+   "cam": "push",
+   "tts": "Potom však v roku dvetisíc osemnásť archívne nahrávky odhalili, čo sa naozaj stalo.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 2.48
+    }
+   ],
+   "props": [
+    {
+     "kind": "box",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 2.07
+    }
+   ],
+   "table": true,
+   "badge": {
+    "label": "ODHALENIE",
+    "value": "2018",
+    "color": "yellow",
+    "at": 0.83
+   }
+  },
+  {
+   "say": "Vedci dozorcom priamo povedali, aby boli tvrdí a vyvolávali strach.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 1.44
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 2.3,
+     "text": "Be tough",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Jeden väzeň dokonca priznal, že zrútenie len zahral, aby mohol ísť skôr domov.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.69
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.75,
+     "y": 0.55,
+     "size": 1.1,
+     "at": 3.79,
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "Ľudia sa nestanú monštrami len preto, že dostanú nejakú funkciu.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Krutosť vzniká vtedy, keď ju lídri aktívne odmeňujú a tvária sa, že je nutná.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.32
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Lebo aj slávne vedecké príbehy si zaslúžia bližší pohľad.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.03
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Ktorému slávnemu pokusu si vždy veril? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "Slávny Stanfordský väzenský experiment z roku 1971 skončil po 6 dňoch. Archívne nahrávky však ukázali, že vedci dozorcov k krutosti navádzali. Vedel si o tom?",
+ "tt_caption": "Stanfordský väzenský experiment nebol taký, ako písali učebnice. #psychologia #historia #fakty #zaujimavosti",
+ "pinned_yt": "Pôvodné zvukové nahrávky objavil v archívoch Stanfordovej univerzity v roku 2018 francúzsky výskumník Thibault Le Texier.",
+ "pinned_ig": "Pôvodné zvukové nahrávky objavil v archívoch Stanfordovej univerzity v roku 2018 francúzsky výskumník Thibault Le Texier.",
+ "pinned_tt": "Pôvodné zvukové nahrávky objavil v archívoch Stanfordovej univerzity v roku 2018 francúzsky výskumník Thibault Le Texier.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #historia #fakty",
+ "hashtags_tt": "#psychologia #zaujimavosti #historia #fakty",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Hidden Truth Behind The Famous 1971 Prison Experiment",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Philip G. Zimbardo (1971), \"The Stanford Prison Experiment\" - https://www.prisonexp.org/",
+  "Thibault Le Texier (2019), \"Debunking the Stanford Prison Experiment\", American Psychologist - https://psycnet.apa.org/record/2019-45337-001",
+  "BBC News, \"The real lesson of the Stanford Prison Experiment\" - https://www.bbc.com/news/world-us-canada-44472364"
+ ]
+}

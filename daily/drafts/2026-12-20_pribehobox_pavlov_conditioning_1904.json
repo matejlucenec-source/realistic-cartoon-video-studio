@@ -1,0 +1,416 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "pavlov_conditioning_1904",
+ "date": "2026-12-20",
+ "title": "Ako obyčajný zvuk oklame tvoje telo a vyvolá chuť",
+ "kicker": "PAVLOVOV OBJAV • 1904",
+ "cover": [
+  "JEDEN ZVUK",
+  "PREPROGRAMOVAL MOZOG"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 110
+ },
+ "beats": [
+  {
+   "say": "Tvoje telo reaguje na signály dávno predtým, než príde skutočná odmena.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 0.32
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 1.26
+    }
+   ],
+   "badge": {
+    "label": "REFLEX",
+    "value": "NAUČENÝ",
+    "color": "yellow",
+    "at": 0.63
+   }
+  },
+  {
+   "say": "Pred viac než storočím skúmal ruský vedec Ivan Pavlov trávenie psov.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.21
+    },
+    {
+     "who": "dog",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 3.48
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.55,
+     "y": 0.69,
+     "size": 0.9,
+     "at": 2.84
+    }
+   ],
+   "badge": {
+    "label": "NOBELOVA CENA",
+    "value": "1904",
+    "color": "white",
+    "at": 0.63
+   }
+  },
+  {
+   "say": "Všimol si, že psy začali slintať už pri zvuku krokov jeho asistentov.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.13
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.76
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Aby to otestoval, púšťal tikajúci zvuk tesne pred podaním jedla.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.01
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.55,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 1.72,
+     "speed": 4
+    },
+    {
+     "kind": "bowl",
+     "x": 0.65,
+     "y": 0.69,
+     "size": 0.9,
+     "at": 3.16,
+     "hand": "right"
+    }
+   ]
+  },
+  {
+   "say": "Po opakovaní vyvolal samotný zvuk presne tú istú telesnú reakciu.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 3.16
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.65,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 1.15,
+     "speed": 4
+    }
+   ]
+  },
+  {
+   "say": "Aj bez jedla na dohľad sa ich telá pripravili na kŕmenie.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.41
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Pavlov získal v roku 1904 Nobelovu cenu za objav podmienených reflexov.",
+   "bg": "room",
+   "cam": "push",
+   "tts": "Pavlov získal v roku tisíc deväťsto štyri nobelovu cenu za objav podmienených reflexov.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 2.21
+    }
+   ],
+   "badge": {
+    "label": "OBJAV",
+    "value": "REFLEXY",
+    "color": "green",
+    "at": 2.84
+   }
+  },
+  {
+   "say": "Každé pípnutie tvojho mobilu funguje na tvoj mozog úplne rovnako.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.06
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 0.27,
+     "text": "Ping!"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Siahneš po obrazovke skôr, než si vôbec uvedomíš, že sa tvoja ruka pohla.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.49
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 3.74,
+     "text": "1 New"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Vypni zbytočné upozornenia a okamžite zlomíš toto kúzlo.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.93
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.65,
+     "y": 0.55,
+     "size": 0.8,
+     "at": 0.83,
+     "text": "Muted"
+    }
+   ]
+  },
+  {
+   "say": "Lebo keď spoznáš spúšťač, sám rozhodneš, ako zareaguješ.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.76
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Pri ktorom pípnutí hneď siahneš po mobile? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "Pred viac než storočím Ivan Pavlov objavil, ako obyčajný zvuk spustí automatickú reakciu tela. Presne takto na teba fungujú notifikácie. Máš ich vypnuté?",
+ "tt_caption": "Pavlovove psy vysvetľujú, prečo kontroluješ mobil 100-krát denne. #psychologia #zvyky #mobil #zaujimavosti",
+ "pinned_yt": "Pavlov v experimentoch v skutočnosti používal metronóm, bzučiak alebo ladičku – klasický zvonček použil len výnimočne.",
+ "pinned_ig": "Pavlov v experimentoch v skutočnosti používal metronóm, bzučiak alebo ladičku – klasický zvonček použil len výnimočne.",
+ "pinned_tt": "Pavlov v experimentoch v skutočnosti používal metronóm, bzučiak alebo ladičku – klasický zvonček použil len výnimočne.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #zvyky #fakty",
+ "hashtags_tt": "#psychologia #zaujimavosti #zvyky #fakty",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "How A Simple Sound Tricks Your Body Into Craving",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Ivan P. Pavlov (1927), \"Conditioned Reflexes: An Investigation of the Physiological Activity of the Cerebral Cortex\" - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4116985/",
+  "Britannica, \"Ivan Pavlov\" - https://www.britannica.com/biography/Ivan-Pavlov",
+  "Nobel Prize Official Website, \"Ivan Pavlov – Biographical\" - https://www.nobelprize.org/prizes/medicine/1904/pavlov/biographical/"
+ ]
+}

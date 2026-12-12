@@ -1,0 +1,446 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "christmas_truce_1914",
+ "date": "2026-12-24",
+ "title": "The 1914 Christmas Truce: When 100,000 Enemy Soldiers Stopped Fighting",
+ "kicker": "TRUE WWI STORY • DEC 1914",
+ "cover": [
+  "100,000 ENEMIES",
+  "CALLED A TRUCE"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 121
+ },
+ "beats": [
+  {
+   "say": "On Christmas Eve, one hundred thousand enemy soldiers simply stopped fighting.",
+   "bg": "night",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "soldiers"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "stopped"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "TRUCE",
+    "value": "100,000 MEN",
+    "color": "green",
+    "at": "hundred"
+   }
+  },
+  {
+   "say": "In December nineteen fourteen, British and German troops sat freezing in muddy trenches.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "British"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "sad",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "German"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "YEAR",
+    "value": "1914",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "Suddenly, German soldiers placed lit candles along their trench walls and sang carols.",
+   "bg": "night",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "sang"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.55,
+     "y": 0.55,
+     "size": 0.9,
+     "at": "candles"
+    }
+   ]
+  },
+  {
+   "say": "Across the frozen mud, British soldiers recognized the tune and sang right back.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "British"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "sang"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "One by one, unarmed men climbed out and met in the middle.",
+   "bg": "dusk",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.38,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "climbed"
+    },
+    {
+     "who": "person",
+     "x": 0.62,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "happy",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "middle"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "They shook hands, shared food, showed family photos, and played football together.",
+   "bg": "dusk",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "played"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "together"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.4,
+     "y": 0.65,
+     "size": 0.8,
+     "at": "football",
+     "to": [
+      0.6,
+      0.65
+     ],
+     "move_at": "football",
+     "arc": 90
+    }
+   ]
+  },
+  {
+   "say": "Generals were furious and issued strict orders forbidding any future truces.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.1,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Generals"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "orders",
+     "text": "No truce!",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "For one brief night, ordinary people remembered they were never real enemies.",
+   "bg": "night",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.38,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "ordinary"
+    },
+    {
+     "who": "person",
+     "x": 0.62,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "people"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "remembered"
+    }
+   ]
+  },
+  {
+   "say": "Online algorithms profit by making you hate strangers you have never met.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "hate"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "algorithms",
+     "text": "Outrage"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Sit across from almost anyone in real life, and the anger melts away.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "Sit"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "anyone"
+    }
+   ],
+   "props": [],
+   "table": true
+  },
+  {
+   "say": "Because our shared humanity is always stronger than whatever divides us.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "humanity"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Who would you make peace with this Christmas? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "On Christmas Eve 1914, roughly 100,000 British and German soldiers climbed out of their trenches to sing carols, share food, and play football in No Man's Land.",
+ "ig_caption": "On Christmas Eve 1914, 100,000 enemy soldiers climbed out of the trenches to share food and play football. Humanity is stronger than division.",
+ "tt_caption": "100,000 enemy soldiers called a truce on Christmas Eve 1914. #history #ww1 #christmastruce #humanity",
+ "pinned_yt": "Some soldiers even gave each other haircuts in No Man's Land and buried their fallen comrades side by side during the truce.",
+ "pinned_ig": "Some soldiers even gave each other haircuts in No Man's Land and buried their fallen comrades side by side during the truce.",
+ "pinned_tt": "Some soldiers even gave each other haircuts in No Man's Land and buried their fallen comrades side by side during the truce.",
+ "hashtags_yt": "#Shorts #history #ww1 #humanity",
+ "hashtags_ig": "#Shorts #history #ww1 #humanity",
+ "hashtags_tt": "#Shorts #history #ww1 #humanity",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Night 100,000 Enemy Soldiers Stopped Fighting To Play Football",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Imperial War Museums (IWM), \"The Real Story of the Christmas Truce\" - https://www.iwm.org.uk/history/the-real-story-of-the-christmas-truce",
+  "Smithsonian Magazine, \"The Story of the WWI Christmas Truce\" - https://www.smithsonianmag.com/history/the-story-of-the-wwi-christmas-truce-11972213/",
+  "BBC History, \"Christmas Truce of 1914\" - https://www.bbc.co.uk/history/events/christmas_truce"
+ ]
+}

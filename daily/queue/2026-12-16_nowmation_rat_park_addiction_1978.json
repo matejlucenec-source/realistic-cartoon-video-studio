@@ -1,0 +1,410 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "rat_park_addiction_1978",
+ "date": "2026-12-16",
+ "title": "Why Happy Rats Rejected Drugs: The 1978 Rat Park Experiment",
+ "kicker": "THE 1978 RAT PARK STUDY",
+ "cover": [
+  "LONELY RATS DRANK",
+  "19X MORE DRUGS"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 105
+ },
+ "beats": [
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.42,
+     "color": "white",
+     "face": "sad",
+     "look": 0.6,
+     "size": 0.9
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.5,
+     "y": 0.69,
+     "at": 0
+    },
+    {
+     "kind": "bottle",
+     "x": 0.66,
+     "y": 0.66,
+     "size": 1.4,
+     "color": "purple",
+     "label": "DRUG",
+     "at": "drugged"
+    }
+   ],
+   "badge": {
+    "label": "Alone",
+    "value": "1 rat",
+    "color": "red"
+   },
+   "say": "A rat alone in a cage drinks the drugged water."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.62,
+     "color": "white",
+     "face": "sad",
+     "look": 0.6,
+     "size": 0.8
+    },
+    {
+     "who": "person",
+     "x": 0.25,
+     "color": "grey",
+     "face": "neutral",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "bottle",
+     "x": 0.78,
+     "y": 0.69,
+     "size": 1.4,
+     "color": "purple",
+     "label": "DRUG",
+     "at": 0
+    },
+    {
+     "kind": "bubble",
+     "text": "!!!",
+     "color": "white",
+     "x": 0.25,
+     "y": 0.5,
+     "at": "strong"
+    }
+   ],
+   "say": "Again and again. Scientists said: the drug is that strong."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "neutral",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.68,
+     "y": 0.69,
+     "at": 0.1
+    },
+    {
+     "kind": "bubble",
+     "text": "?",
+     "color": "yellow",
+     "x": 0.45,
+     "y": 0.5,
+     "at": "cage"
+    }
+   ],
+   "say": "Then Bruce Alexander in Canada asked: what if the problem is the cage?"
+  },
+  {
+   "bg": "dusk",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "count": 5,
+     "color": "white",
+     "face": "happy",
+     "size": 0.7,
+     "at": "park"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.2,
+     "y": 0.69,
+     "size": 0.6,
+     "open": 1,
+     "at": 0.1
+    }
+   ],
+   "badge": {
+    "label": "Rat Park",
+    "value": "200×",
+    "color": "green"
+   },
+   "say": "So he built a rat park, about two hundred times bigger."
+  },
+  {
+   "bg": "dusk",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "count": 6,
+     "color": "white",
+     "face": "happy",
+     "size": 0.7
+    }
+   ],
+   "props": [
+    {
+     "kind": "ball",
+     "x": 0.3,
+     "y": 0.69,
+     "size": 0.8,
+     "color": "red",
+     "at": "Toys"
+    },
+    {
+     "kind": "ball",
+     "x": 0.75,
+     "y": 0.69,
+     "size": 0.7,
+     "color": "yellow",
+     "at": "Toys"
+    }
+   ],
+   "say": "Toys, space, and lots of friends."
+  },
+  {
+   "bg": "dusk",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "count": 4,
+     "color": "white",
+     "face": "happy",
+     "size": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "bottle",
+     "x": 0.32,
+     "y": 0.69,
+     "size": 1.4,
+     "color": "blue",
+     "label": "WATER",
+     "at": "water"
+    },
+    {
+     "kind": "bottle",
+     "x": 0.68,
+     "y": 0.69,
+     "size": 1.4,
+     "color": "purple",
+     "label": "DRUG",
+     "at": 0.7
+    }
+   ],
+   "say": "And the same two bottles: water, and the drug."
+  },
+  {
+   "bg": "dusk",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.32,
+     "count": 3,
+     "color": "white",
+     "face": "happy",
+     "size": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "bottle",
+     "x": 0.32,
+     "y": 0.62,
+     "size": 1.4,
+     "color": "blue",
+     "label": "WATER",
+     "at": 0
+    },
+    {
+     "kind": "bottle",
+     "x": 0.75,
+     "y": 0.69,
+     "size": 1.4,
+     "color": "purple",
+     "label": "DRUG",
+     "at": 0,
+     "gone_at": "alone"
+    }
+   ],
+   "say": "The park rats mostly left the drug alone. They drank the water."
+  },
+  {
+   "bg": "lab",
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.75,
+     "values": [
+      4,
+      1
+     ],
+     "labels": [
+      "alone",
+      "park"
+     ],
+     "colors": [
+      "red",
+      "green"
+     ],
+     "at": 0.1
+    }
+   ],
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.3,
+     "color": "white",
+     "face": "sad",
+     "size": 0.6
+    }
+   ],
+   "say": "The lonely rats drank far more of it."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "color": "grey",
+     "face": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "text": "?",
+     "color": "yellow",
+     "x": 0.66,
+     "y": 0.5,
+     "at": "question"
+    }
+   ],
+   "say": "Not every lab got the same result later. But the question stuck."
+  },
+  {
+   "bg": "room",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "color": "orange",
+     "face": "sad",
+     "look": 0.5,
+     "sit": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.62,
+     "y": 0.62,
+     "size": 0.6,
+     "at": 0.1
+    },
+    {
+     "kind": "cage",
+     "x": 0.4,
+     "y": 0.69,
+     "size": 1.2,
+     "at": "cage"
+    }
+   ],
+   "say": "When you can not put your phone down, ask: what is my cage?"
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.42,
+     "color": "white",
+     "face": "sad",
+     "size": 0.9
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.5,
+     "y": 0.69,
+     "at": 0
+    }
+   ],
+   "say": "Because a rat alone in a cage drinks the drug."
+  },
+  {
+   "bg": "dark",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ],
+   "say": "What is your empty cage right now? Tell me in the comments."
+  }
+ ],
+ "yt_desc": "In 1978, psychologist Bruce Alexander showed that rats in a rich, social park drank 19 times less morphine than isolated rats. Here is what that means for human habits.",
+ "ig_caption": "In 1978, Bruce Alexander showed isolated rats drank 19x more morphine than rats in a social park. When did you last put your phone down to connect?",
+ "tt_caption": "Lonely rats drank 19x more morphine than happy rats in Rat Park. #psychology #ratpark #habits #mentalhealth",
+ "pinned_yt": "Even rats that were already dependent on morphine voluntarily switched back to plain water once moved into Rat Park.",
+ "pinned_ig": "Even rats that were already dependent on morphine voluntarily switched back to plain water once moved into Rat Park.",
+ "pinned_tt": "Even rats that were already dependent on morphine voluntarily switched back to plain water once moved into Rat Park.",
+ "hashtags_yt": "#Shorts #psychology #ratpark #mentalhealth",
+ "hashtags_ig": "#Shorts #psychology #ratpark #mentalhealth",
+ "hashtags_tt": "#Shorts #psychology #ratpark #mentalhealth",
+ "author": "Gemini batch (owner) + Claude rewrite, hand shot plan",
+ "trend": {
+  "title": "Why Happy Rats Rejected Drug Water",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Bruce K. Alexander et al. (1978), \"The effect of housing and gender on morphine self-administration in rats\", Psychopharmacology - https://link.springer.com/article/10.1007/BF00426903",
+  "Bruce K. Alexander (2001), \"The Myth of Drug-Induced Addiction\" - https://www.brucekalexander.com/articles-speeches/rat-park/148-addiction-the-view-from-rat-park",
+  "Smithsonian Magazine, \"What 'Rat Park' Taught Us About Addiction\" - https://www.smithsonianmag.com/history/what-rat-park-taught-us-about-addiction-180972551/",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results"
+ ]
+}

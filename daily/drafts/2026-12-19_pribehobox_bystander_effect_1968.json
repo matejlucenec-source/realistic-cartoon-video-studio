@@ -1,0 +1,432 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "bystander_effect_1968",
+ "date": "2026-12-19",
+ "title": "Prečo ti v dave pomôže menej ľudí než osamote",
+ "kicker": "ŠTÚDIA PRÍHLÍŽAJÚCEHO 1968",
+ "cover": [
+  "85 % POMOHLO SAMO",
+  "31 % V SKUPINE"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 107
+ },
+ "beats": [
+  {
+   "say": "Čím viac ľudí sleduje núdzovú situáciu, tým menej ochotne niekto pomôže.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 1.46
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 5,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 0.88
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "V DAVE",
+    "value": "31 % POMôŽE",
+    "color": "red",
+    "at": 2.04
+   }
+  },
+  {
+   "say": "V roku 1968 psychológovia Darley a Latané zinscenovali zdravotný kolaps.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "V roku tisíc deväťsto šesťdesiat osem psychológovia dárli a latané zinscenovali zdravotný kolaps.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.44
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.3
+    }
+   ],
+   "props": [],
+   "table": true,
+   "badge": {
+    "label": "ROK",
+    "value": "1968",
+    "color": "white",
+    "at": 0.29
+   }
+  },
+  {
+   "say": "Študenti sedeli v oddelených kabínkach a rozprávali sa cez mikrofón.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.65,
+     "y": 0.48,
+     "size": 0.9,
+     "at": 1.72,
+     "text": "Hello?",
+     "color": "white"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Zrazu sa jeden hlas zadrhol a začal kričať o pomoc pri záchvate.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.69
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.65,
+     "y": 0.48,
+     "size": 1.0,
+     "at": 2.76,
+     "text": "Help me!",
+     "color": "red"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Keď si študenti mysleli, že sú s ním sami, až 85 % vybehlo na pomoc.",
+   "bg": "room",
+   "cam": "still",
+   "tts": "Keď si študenti mysleli, že sú s ním sami, až osemdesiat päť percent vybehlo na pomoc.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 4.38
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.72,
+     "y": 0.55,
+     "size": 1.1,
+     "at": 4.77,
+     "open": 1
+    }
+   ],
+   "badge": {
+    "label": "OSAMOTE",
+    "value": "85 %",
+    "color": "green",
+    "at": 3.18
+   }
+  },
+  {
+   "say": "Keď verili, že počúvajú aj ďalší štyria ľudia, pomoc klesla na 31 %.",
+   "bg": "dark",
+   "cam": "push",
+   "tts": "Keď verili, že počúvajú aj ďalší štyria ľudia, pomoc klesla na tridsať jeden percent.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.64
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 0.9,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 0.96
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "SKUPINA 5",
+    "value": "31 %",
+    "color": "red",
+    "at": 3.52
+   }
+  },
+  {
+   "say": "Každý predpokladal, že sa zodpovednosti ujme niekto iný.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [],
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 1.1,
+     "at": 0.28,
+     "values": [
+      85,
+      31
+     ],
+     "labels": [
+      "Alone",
+      "Crowd"
+     ],
+     "colors": [
+      "green",
+      "red"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Psychológovia to nazývajú rozptýlenie zodpovednosti.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.44
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Ak niekedy budeš potrebovať pomoc na verejnosti, nekrič na celý dav.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.88
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.5
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Ukáž prstom na jedného konkrétneho človeka a daj mu jasnú úlohu.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 1.38
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 3.45,
+     "text": "You, call!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Lebo bezpečie v dave je často len nebezpečná ilúzia.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.79
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Zasiahol si už niekedy, keď ostatní len pozerali? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 1968 vedci zistili, že osamote pomôže až 85 % ľudí, no v skupine len 31 %. Vieš, čo treba urobiť, keď potrebuješ pomoc v dave?",
+ "tt_caption": "Osamote pomohlo 85 % ľudí, v skupine len 31 %. #psychologia #bezpecnost #fakty #zaujimavosti",
+ "pinned_yt": "Štúdiu inšpiroval prípad z roku 1964 v New Yorku, kde susedia počuli krik o pomoc, no každý si myslel, že políciu už zavolal niekto iný.",
+ "pinned_ig": "Štúdiu inšpiroval prípad z roku 1964 v New Yorku, kde susedia počuli krik o pomoc, no každý si myslel, že políciu už zavolal niekto iný.",
+ "pinned_tt": "Štúdiu inšpiroval prípad z roku 1964 v New Yorku, kde susedia počuli krik o pomoc, no každý si myslel, že políciu už zavolal niekto iný.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #bezpecnost #fakty",
+ "hashtags_tt": "#psychologia #zaujimavosti #bezpecnost #fakty",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Why Crowds Make People Less Likely To Help You",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "John M. Darley & Bibb Latané (1968), \"Bystander intervention in emergencies: Diffusion of responsibility\", Journal of Personality and Social Psychology - https://psycnet.apa.org/record/1968-08862-001",
+  "Simply Psychology, \"Bystander Effect\" - https://www.simplypsychology.org/bystander-effect.html",
+  "Britannica, \"Bystander effect\" - https://www.britannica.com/topic/bystander-effect"
+ ]
+}

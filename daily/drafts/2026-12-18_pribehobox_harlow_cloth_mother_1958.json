@@ -1,0 +1,434 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "harlow_cloth_mother_1958",
+ "date": "2026-12-18",
+ "title": "Prečo si mláďatá opíc vybrali mäkké objatie namiesto jedla",
+ "kicker": "HARLOWOV EXPERIMENT • 1958",
+ "cover": [
+  "18 HODÍN DENNE",
+  "OBJÍMALI LÁTKOVÚ MAMU"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 111
+ },
+ "beats": [
+  {
+   "say": "Teplo a neha sú pre dieťa ešte dôležitejšie než samotné jedlo.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 2.53
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 0.0
+    }
+   ],
+   "badge": {
+    "label": "NEHA",
+    "value": "18 HOD/DEŇ",
+    "color": "green",
+    "at": 0.63
+   }
+  },
+  {
+   "say": "V roku 1958 psychológ Harry Harlow skúmal mláďatá opíc.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "V roku tisíc deväťsto päťdesiat osem psychológ heri harlou skúmal mláďatá opíc.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.55
+    },
+    {
+     "who": "monkey",
+     "x": 0.7,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.79
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ROK",
+    "value": "1958",
+    "color": "white",
+    "at": 0.31
+   }
+  },
+  {
+   "say": "Každé mláďa malo v klietke dve umelé mamy.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.55
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.25,
+     "y": 0.58,
+     "size": 0.9,
+     "at": 1.1
+    },
+    {
+     "kind": "heart",
+     "x": 0.75,
+     "y": 0.58,
+     "size": 0.9,
+     "at": 1.66
+    }
+   ]
+  },
+  {
+   "say": "Jedna bola zo studeného drôtu, no držala fľašu s mliekom.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.65,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 1.25
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.3,
+     "y": 0.58,
+     "size": 1.0,
+     "at": 0.63
+    },
+    {
+     "kind": "water",
+     "x": 0.35,
+     "y": 0.55,
+     "size": 0.7,
+     "at": 3.13
+    }
+   ]
+  },
+  {
+   "say": "Druhá nemala žiadne jedlo, no bola obalená v teplej mäkkej látke.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.35,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 3.48
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.68,
+     "y": 0.55,
+     "size": 1.0,
+     "at": 3.16
+    }
+   ]
+  },
+  {
+   "say": "Mláďatá chodili k drôtenej mame len na chvíľu, aby sa napili.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.45,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.48
+    }
+   ],
+   "props": [
+    {
+     "kind": "water",
+     "x": 0.25,
+     "y": 0.55,
+     "size": 0.8,
+     "at": 1.58
+    }
+   ]
+  },
+  {
+   "say": "Potom sa túlili k mäkkej látkovej mame až 18 hodín denne.",
+   "bg": "room",
+   "cam": "push",
+   "tts": "Potom sa túlili k mäkkej látkovej mame až osemnásť hodín denne.",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.85,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 0.54
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 1.0,
+     "at": 2.98,
+     "value": "18 HRS",
+     "sub": "every day"
+    }
+   ],
+   "badge": {
+    "label": "LÁTKOVÁ MAMA",
+    "value": "18 HOD",
+    "color": "green",
+    "at": 2.98
+   }
+  },
+  {
+   "say": "Keď sa zľakli, vždy utekali hľadať bezpečie k mäkkej mame.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.35,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.15
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.7,
+     "y": 0.55,
+     "size": 1.0,
+     "at": 3.16
+    }
+   ]
+  },
+  {
+   "say": "Môžeš svojej rodine zaplatiť každý účet a kúpiť každý darček.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.57
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 1.15
+    },
+    {
+     "kind": "box",
+     "x": 0.68,
+     "y": 0.62,
+     "size": 0.8,
+     "at": 2.3
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "No ľudia, ktorých miluješ, si pamätajú tvoju nehu, nie len peniaze.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 2.04
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 0.7,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 1.17
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 1.46
+    }
+   ]
+  },
+  {
+   "say": "Lebo láska stojí na blízkosti a dotyku, nie len na plnom bruchu.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.85,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 0.38
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Koho objatie ti dáva najväčší pocit bezpečia? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 1958 Harry Harlow dokázal, že mláďatá opíc sa túlili k mäkkej látkovej mame až 18 hodín denne a k drôtenej chodili len jesť. Koho dnes objímeš?",
+ "tt_caption": "Mláďatá opíc si vybrali mäkké objatie na 18 hodín denne pred mamou s mliekom. #psychologia #laska #rodina #zaujimavosti",
+ "pinned_yt": "Harlowov výskum vyvrátil rady z 50. rokov, ktoré rodičov varovali, aby deti príliš neobjímali a nebozkávali.",
+ "pinned_ig": "Harlowov výskum vyvrátil rady z 50. rokov, ktoré rodičov varovali, aby deti príliš neobjímali a nebozkávali.",
+ "pinned_tt": "Harlowov výskum vyvrátil rady z 50. rokov, ktoré rodičov varovali, aby deti príliš neobjímali a nebozkávali.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #laska #rodina",
+ "hashtags_tt": "#psychologia #zaujimavosti #laska #rodina",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Why Baby Monkeys Chose A Soft Hug Over Food",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Harry F. Harlow (1958), \"The Nature of Love\", American Psychologist - https://psycnet.apa.org/record/1959-07504-001",
+  "Association for Psychological Science (APS), \"Harlow's Classic Studies Revealed the Importance of Maternal Contact\" - https://www.psychologicalscience.org/publications/observer/obsonline/harlows-classic-studies-revealed-the-importance-of-maternal-contact.html",
+  "Simply Psychology, \"Harry Harlow's Monkey Experiment\" - https://www.simplypsychology.org/harlow-monkey.html"
+ ]
+}

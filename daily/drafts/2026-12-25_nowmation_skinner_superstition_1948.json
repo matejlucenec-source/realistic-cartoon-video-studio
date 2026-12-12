@@ -1,0 +1,374 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "skinner_superstition_1948",
+ "date": "2026-12-25",
+ "title": "How B.F. Skinner Made Pigeons Superstitious in 1948",
+ "kicker": "SKINNER'S 1948 EXPERIMENT",
+ "cover": [
+  "75 % INVENTED",
+  "FAKE LUCKY RITUALS"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 112
+ },
+ "beats": [
+  {
+   "say": "Your brain invents fake rules whenever good luck happens by pure chance.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "brain"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "rules"
+    }
+   ],
+   "badge": {
+    "label": "SUPERSTITION",
+    "value": "75 %",
+    "color": "yellow",
+    "at": "fake"
+   }
+  },
+  {
+   "say": "In nineteen forty eight, psychologist B F Skinner fed eight hungry pigeons.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Skinner"
+    },
+    {
+     "who": "bird",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 4,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "pigeons"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "YEAR",
+    "value": "1948",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "A machine dropped grain every fifteen seconds no matter what the birds did.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "peck",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "birds"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.25,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "fifteen",
+     "speed": 4
+    },
+    {
+     "kind": "bowl",
+     "x": 0.65,
+     "y": 0.69,
+     "size": 0.9,
+     "at": "grain"
+    }
+   ],
+   "badge": {
+    "label": "TIMER",
+    "value": "15 SEC",
+    "color": "white",
+    "at": "fifteen"
+   }
+  },
+  {
+   "say": "One bird happened to turn counter clockwise right before the food appeared.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "turn"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.68,
+     "y": 0.69,
+     "size": 0.9,
+     "at": "food"
+    }
+   ]
+  },
+  {
+   "say": "Another bird happened to thrust its head toward the upper corner.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "head"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Soon, seventy five percent of the pigeons repeated strange dances non stop.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 3,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "dances"
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.72,
+     "y": 0.5,
+     "size": 1.0,
+     "at": "seventy",
+     "value": "75 %",
+     "sub": "rituals"
+    }
+   ],
+   "badge": {
+    "label": "AFFECTED",
+    "value": "6 OF 8",
+    "color": "red",
+    "at": "seventy"
+   }
+  },
+  {
+   "say": "Each bird truly believed its weird ritual was making the food drop.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "believed"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.5,
+     "y": 0.69,
+     "size": 0.9,
+     "at": "food"
+    }
+   ]
+  },
+  {
+   "say": "Humans do the exact same thing with lucky socks, charms, and routines.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Humans"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.65,
+     "y": 0.55,
+     "size": 0.9,
+     "at": "charms"
+    }
+   ]
+  },
+  {
+   "say": "When life feels uncertain, rituals give us a comforting illusion of control.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "control"
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.8,
+     "at": "uncertain"
+    }
+   ]
+  },
+  {
+   "say": "Because our minds hate coincidence far more than a silly habit.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "minds"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "What is your lucky ritual? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 1948, B.F. Skinner fed pigeons every 15 seconds at random, causing 75% of them to invent bizarre superstitious dances. Here is why humans do the exact same thing.",
+ "ig_caption": "In 1948, B.F. Skinner fed pigeons every 15 seconds at random, and 75% invented bizarre lucky rituals. What superstition do you still follow?",
+ "tt_caption": "75% of pigeons invented weird lucky dances when fed at random. #psychology #skinner #superstition #brain",
+ "pinned_yt": "One pigeon swung its head like a pendulum so hard that it kept doing it over 10,000 times even after the food machine was turned off.",
+ "pinned_ig": "One pigeon swung its head like a pendulum so hard that it kept doing it over 10,000 times even after the food machine was turned off.",
+ "pinned_tt": "One pigeon swung its head like a pendulum so hard that it kept doing it over 10,000 times even after the food machine was turned off.",
+ "hashtags_yt": "#Shorts #psychology #skinner #superstition",
+ "hashtags_ig": "#Shorts #psychology #skinner #superstition",
+ "hashtags_tt": "#Shorts #psychology #skinner #superstition",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "How Random Rewards Turn Pigeons And Humans Superstitious",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "B. F. Skinner (1948), \"'Superstition' in the Pigeon\", Journal of Experimental Psychology - https://psycnet.apa.org/record/1948-04299-001",
+  "Simply Psychology, \"Superstition in the Pigeon\" - https://www.simplypsychology.org/skinner-box.html",
+  "Smithsonian Magazine, \"B.F. Skinner's Superstitious Pigeons\" - https://www.smithsonianmag.com/science-nature/bf-skinner-the-man-who-taught-pigeons-to-play-ping-pong-and-other-weird-feats-180949328/"
+ ]
+}

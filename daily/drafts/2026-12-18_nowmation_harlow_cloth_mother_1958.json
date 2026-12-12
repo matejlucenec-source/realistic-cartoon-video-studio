@@ -1,0 +1,432 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "harlow_cloth_mother_1958",
+ "date": "2026-12-18",
+ "title": "Why Baby Monkeys Chose a Soft Hug Over Food (Harlow 1958)",
+ "kicker": "HARLOW'S LOVE STUDY • 1958",
+ "cover": [
+  "18 HOURS A DAY",
+  "HUGGING SOFT CLOTH"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 111
+ },
+ "beats": [
+  {
+   "say": "Warmth and comfort matter even more to a child than food alone.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "child"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "Warmth"
+    }
+   ],
+   "badge": {
+    "label": "COMFORT",
+    "value": "18 HRS/DAY",
+    "color": "green",
+    "at": "comfort"
+   }
+  },
+  {
+   "say": "In nineteen fifty eight, psychologist Harry Harlow tested infant monkeys.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Harry"
+    },
+    {
+     "who": "monkey",
+     "x": 0.7,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "monkeys"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "YEAR",
+    "value": "1958",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "Each baby monkey had two fake mothers inside its cage.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "monkey"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.25,
+     "y": 0.58,
+     "size": 0.9,
+     "at": "two"
+    },
+    {
+     "kind": "heart",
+     "x": 0.75,
+     "y": 0.58,
+     "size": 0.9,
+     "at": "mothers"
+    }
+   ]
+  },
+  {
+   "say": "One was cold bare wire that held a bottle of milk.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.65,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "wire"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.3,
+     "y": 0.58,
+     "size": 1.0,
+     "at": "cold"
+    },
+    {
+     "kind": "water",
+     "x": 0.35,
+     "y": 0.55,
+     "size": 0.7,
+     "at": "milk"
+    }
+   ]
+  },
+  {
+   "say": "The other had zero food, but was wrapped in warm, soft cloth.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.35,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "cloth"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.68,
+     "y": 0.55,
+     "size": 1.0,
+     "at": "soft"
+    }
+   ]
+  },
+  {
+   "say": "The babies went to the wire mother only long enough to drink.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.45,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "drink"
+    }
+   ],
+   "props": [
+    {
+     "kind": "water",
+     "x": 0.25,
+     "y": 0.55,
+     "size": 0.8,
+     "at": "wire"
+    }
+   ]
+  },
+  {
+   "say": "Then they clung to the soft cloth mother for up to eighteen hours daily.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.85,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "clung"
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 1.0,
+     "at": "eighteen",
+     "value": "18 HRS",
+     "sub": "every day"
+    }
+   ],
+   "badge": {
+    "label": "CLOTH MOTHER",
+    "value": "18 HRS",
+    "color": "green",
+    "at": "eighteen"
+   }
+  },
+  {
+   "say": "When scared, they always ran straight to the soft mother for safety.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.35,
+     "size": 0.8,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "ran"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.7,
+     "y": 0.55,
+     "size": 1.0,
+     "at": "safety"
+    }
+   ]
+  },
+  {
+   "say": "You can pay every bill and buy every gift for your family.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "pay"
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "bill"
+    },
+    {
+     "kind": "box",
+     "x": 0.68,
+     "y": 0.62,
+     "size": 0.8,
+     "at": "gift"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Yet the people you love remember your warmth, not just what you provided.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "warmth"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 0.7,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "love"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "remember"
+    }
+   ]
+  },
+  {
+   "say": "Because love is built on touch and presence, not just survival.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "monkey",
+     "x": 0.5,
+     "size": 0.85,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "love"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Whose hug makes you feel safest? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 1958, Harry Harlow proved that infant monkeys clung to a soft cloth mother for 18 hours a day, visiting a wire mother with milk only briefly to eat.",
+ "ig_caption": "In 1958, Harry Harlow showed baby monkeys hugged a soft cloth mother 18 hours a day, only leaving briefly for milk. Who needs your warmth today?",
+ "tt_caption": "Baby monkeys chose a soft hug 18 hours a day over the mother with milk. #psychology #harlow #love #family",
+ "pinned_yt": "Harlow's work overturned the 1950s parenting advice that warned parents against hugging or kissing their children too much.",
+ "pinned_ig": "Harlow's work overturned the 1950s parenting advice that warned parents against hugging or kissing their children too much.",
+ "pinned_tt": "Harlow's work overturned the 1950s parenting advice that warned parents against hugging or kissing their children too much.",
+ "hashtags_yt": "#Shorts #psychology #harlow #family",
+ "hashtags_ig": "#Shorts #psychology #harlow #family",
+ "hashtags_tt": "#Shorts #psychology #harlow #family",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Why Baby Monkeys Chose A Soft Hug Over Food",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Harry F. Harlow (1958), \"The Nature of Love\", American Psychologist - https://psycnet.apa.org/record/1959-07504-001",
+  "Association for Psychological Science (APS), \"Harlow's Classic Studies Revealed the Importance of Maternal Contact\" - https://www.psychologicalscience.org/publications/observer/obsonline/harlows-classic-studies-revealed-the-importance-of-maternal-contact.html",
+  "Simply Psychology, \"Harry Harlow's Monkey Experiment\" - https://www.simplypsychology.org/harlow-monkey.html"
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "pavlov_conditioning_1904",
+ "date": "2026-12-20",
+ "title": "How Pavlov's Dogs Explain Your Phone Addiction (1904 Discovery)",
+ "kicker": "PAVLOV'S DISCOVERY • 1904",
+ "cover": [
+  "ONE SOUND",
+  "REWIRED THE BRAIN"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 110
+ },
+ "beats": [
+  {
+   "say": "Your body reacts to reminders long before the real reward ever arrives.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "body"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "reminders"
+    }
+   ],
+   "badge": {
+    "label": "REFLEX",
+    "value": "LEARNED",
+    "color": "yellow",
+    "at": "reacts"
+   }
+  },
+  {
+   "say": "Over a century ago, Russian scientist Ivan Pavlov studied digestion in dogs.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Pavlov"
+    },
+    {
+     "who": "dog",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "dogs"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bowl",
+     "x": 0.55,
+     "y": 0.69,
+     "size": 0.9,
+     "at": "digestion"
+    }
+   ],
+   "badge": {
+    "label": "NOBEL PRIZE",
+    "value": "1904",
+    "color": "white",
+    "at": "century"
+   }
+  },
+  {
+   "say": "He noticed the dogs started drooling just from hearing assistants' footsteps.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "dogs"
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "footsteps"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "To test this, Pavlov played a ticking sound right before serving food.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "sound"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.55,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "ticking",
+     "speed": 4
+    },
+    {
+     "kind": "bowl",
+     "x": 0.65,
+     "y": 0.69,
+     "size": 0.9,
+     "at": "food",
+     "hand": "right"
+    }
+   ]
+  },
+  {
+   "say": "After repeating this, the sound alone triggered the exact same physical reaction.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "reaction"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.65,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "sound",
+     "speed": 4
+    }
+   ]
+  },
+  {
+   "say": "Even with no food in sight, their bodies prepared to eat.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "bodies"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Pavlov won the nineteen oh four Nobel Prize for uncovering conditioned reflexes.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "Pavlov"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "Prize"
+    }
+   ],
+   "badge": {
+    "label": "DISCOVERY",
+    "value": "REFLEXES",
+    "color": "green",
+    "at": "uncovering"
+   }
+  },
+  {
+   "say": "Every ping on your phone works the exact same way on your brain.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "phone"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "ping",
+     "text": "Ping!"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "You reach for the screen before you even realize your hand moved.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "screen"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "hand",
+     "text": "1 New"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Turn off unnecessary notifications, and you instantly break the spell.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "break"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.65,
+     "y": 0.55,
+     "size": 0.8,
+     "at": "notifications",
+     "text": "Muted"
+    }
+   ]
+  },
+  {
+   "say": "Because once you spot the trigger, you decide how you respond.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "decide"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Which sound makes you grab your phone instantly? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "Over a century ago, Ivan Pavlov discovered how simple cues trigger automatic physical cravings. Here is how phone notifications use the exact same brain loop.",
+ "ig_caption": "Over a century ago, Ivan Pavlov showed how a simple sound triggers automatic cravings. Phone pings use the exact same loop. Have you muted yours?",
+ "tt_caption": "Pavlov's dogs explain why you check your phone 100 times a day. #psychology #pavlov #habits #phoneaddiction",
+ "pinned_yt": "Pavlov actually used metronomes, buzzers, and tuning forks in his experiments—he rarely used a hand bell.",
+ "pinned_ig": "Pavlov actually used metronomes, buzzers, and tuning forks in his experiments—he rarely used a hand bell.",
+ "pinned_tt": "Pavlov actually used metronomes, buzzers, and tuning forks in his experiments—he rarely used a hand bell.",
+ "hashtags_yt": "#Shorts #psychology #pavlov #habits",
+ "hashtags_ig": "#Shorts #psychology #pavlov #habits",
+ "hashtags_tt": "#Shorts #psychology #pavlov #habits",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "How A Simple Sound Tricks Your Body Into Craving",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Ivan P. Pavlov (1927), \"Conditioned Reflexes: An Investigation of the Physiological Activity of the Cerebral Cortex\" - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4116985/",
+  "Britannica, \"Ivan Pavlov\" - https://www.britannica.com/biography/Ivan-Pavlov",
+  "Nobel Prize Official Website, \"Ivan Pavlov – Biographical\" - https://www.nobelprize.org/prizes/medicine/1904/pavlov/biographical/"
+ ]
+}

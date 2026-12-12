@@ -1,0 +1,409 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "cher_ami_pigeon_1918",
+ "date": "2026-12-21",
+ "title": "How One Wounded Pigeon Saved 194 Soldiers in 1918 (Cher Ami)",
+ "kicker": "TRUE WWI STORY • 1918",
+ "cover": [
+  "194 SOLDIERS",
+  "SAVED BY 1 BIRD"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 104
+ },
+ "beats": [
+  {
+   "say": "One wounded pigeon saved nearly two hundred trapped soldiers from friendly fire.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "pigeon"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "SAVED",
+    "value": "194 MEN",
+    "color": "green",
+    "at": "hundred"
+   }
+  },
+  {
+   "say": "In October nineteen eighteen, five hundred American soldiers were trapped in France.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 6,
+     "color": "green",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "soldiers"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "YEAR",
+    "value": "1918",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "Their own artillery began shelling them by mistake because radios were dead.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 0.9,
+     "count": 4,
+     "color": "green",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "shelling"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.65,
+     "y": 0.45,
+     "size": 1.1,
+     "at": "artillery"
+    }
+   ]
+  },
+  {
+   "say": "They tied a tiny note to their last carrier pigeon, Cher Ami.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "green",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "They"
+    },
+    {
+     "who": "bird",
+     "x": 0.65,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "pigeon"
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.45,
+     "y": 0.55,
+     "size": 0.6,
+     "at": "note",
+     "to": [
+      0.65,
+      0.58
+     ],
+     "move_at": "tied",
+     "arc": 60
+    }
+   ]
+  },
+  {
+   "say": "Enemy bullets hit the bird, blinding one eye and shattering a leg.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "bird"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "The pigeon fell to the ground, yet somehow rose back into the sky.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "rose"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Cher Ami flew twenty five miles in twenty five minutes and delivered the note.",
+   "bg": "dusk",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "flew"
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "green",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "delivered"
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.35,
+     "y": 0.55,
+     "size": 0.6,
+     "at": "note",
+     "to": [
+      0.7,
+      0.55
+     ],
+     "move_at": "delivered",
+     "arc": 80
+    }
+   ],
+   "badge": {
+    "label": "DISTANCE",
+    "value": "25 MILES",
+    "color": "yellow",
+    "at": "twenty"
+   }
+  },
+  {
+   "say": "The shelling stopped immediately, saving one hundred ninety four survivors.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 5,
+     "color": "green",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "survivors"
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 1.1,
+     "at": "hundred",
+     "value": "194",
+     "sub": "lives saved"
+    }
+   ],
+   "badge": {
+    "label": "SURVIVORS",
+    "value": "194",
+    "color": "green",
+    "at": "saving"
+   }
+  },
+  {
+   "say": "You often feel too small or exhausted to make any real difference.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "exhausted"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Yet pushing through one hard moment can rescue someone counting on you.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "pushing"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "someone"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "rescue"
+    }
+   ]
+  },
+  {
+   "say": "Because courage does not depend on your size.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "courage"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "What small thing once saved your day? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In October 1918, a carrier pigeon named Cher Ami flew 25 miles despite severe bullet wounds to stop friendly fire and save 194 trapped soldiers.",
+ "ig_caption": "In October 1918, a wounded pigeon flew 25 miles under fire to save 194 trapped soldiers. Who is the person who never gives up on you?",
+ "tt_caption": "One wounded pigeon saved 194 soldiers in 25 minutes. #history #ww1 #cherami #truestory",
+ "pinned_yt": "Army medics saved Cher Ami's life and carved a tiny wooden leg for him; he received the French Croix de Guerre medal.",
+ "pinned_ig": "Army medics saved Cher Ami's life and carved a tiny wooden leg for him; he received the French Croix de Guerre medal.",
+ "pinned_tt": "Army medics saved Cher Ami's life and carved a tiny wooden leg for him; he received the French Croix de Guerre medal.",
+ "hashtags_yt": "#Shorts #history #truestory #animals",
+ "hashtags_ig": "#Shorts #history #truestory #animals",
+ "hashtags_tt": "#Shorts #history #truestory #animals",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Wounded Pigeon That Saved 194 Soldiers",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Smithsonian National Museum of American History, \"Cher Ami\" - https://americanhistory.si.edu/collections/object/nmah_425415",
+  "BBC News, \"The animals that helped win World War One\" - https://www.bbc.com/news/uk-england-26564526",
+  "Britannica, \"Cher Ami\" - https://www.britannica.com/topic/Cher-Ami"
+ ]
+}

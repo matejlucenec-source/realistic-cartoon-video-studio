@@ -1,0 +1,453 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "stanford_prison_truth_1971",
+ "date": "2026-12-22",
+ "title": "The Dark Secret Behind the 1971 Stanford Prison Experiment",
+ "kicker": "STANFORD EXPERIMENT • 1971",
+ "cover": [
+  "STOPPED IN 6 DAYS",
+  "COACHED BY SCIENTISTS"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 109
+ },
+ "beats": [
+  {
+   "say": "One of psychology's most famous experiments was secretly coached from behind the scenes.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "scenes"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "experiment"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ENDED EARLY",
+    "value": "DAY 6",
+    "color": "red",
+    "at": "famous"
+   }
+  },
+  {
+   "say": "In nineteen seventy one, Philip Zimbardo turned a basement into a fake prison.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "prison"
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "basement"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 1.2,
+     "at": "prison"
+    }
+   ],
+   "badge": {
+    "label": "YEAR",
+    "value": "1971",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "Twenty four ordinary students were randomly split into guards and prisoners.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "prisoners"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "guards"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "STUDENTS",
+    "value": "24",
+    "color": "yellow",
+    "at": "Twenty"
+   }
+  },
+  {
+   "say": "Within days, guards grew cruel and the study stopped after just six days.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "stopped"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "angry",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "guards"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "days",
+     "speed": 4
+    }
+   ],
+   "badge": {
+    "label": "STOPPED",
+    "value": "6 DAYS",
+    "color": "red",
+    "at": "six"
+   }
+  },
+  {
+   "say": "For decades, textbooks claimed uniforms automatically turn good people evil.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "uniforms"
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.25,
+     "y": 0.5,
+     "size": 0.9,
+     "at": "textbooks"
+    }
+   ]
+  },
+  {
+   "say": "Then in twenty eighteen, archived tapes revealed what really happened.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "revealed"
+    }
+   ],
+   "props": [
+    {
+     "kind": "box",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "tapes"
+    }
+   ],
+   "table": true,
+   "badge": {
+    "label": "EXPOSED",
+    "value": "2018",
+    "color": "yellow",
+    "at": "twenty"
+   }
+  },
+  {
+   "say": "Researchers had explicitly told the guards to act tough and create fear.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Researchers"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "guards"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "tough",
+     "text": "Be tough",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Even one prisoner admitted he faked a breakdown just to go home early.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "prisoner"
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.75,
+     "y": 0.55,
+     "size": 1.1,
+     "at": "home",
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "People do not simply become monsters because of a job title.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "People"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Cruelty happens when leaders actively reward it and call it necessary.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "leaders"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "Cruelty"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Because even famous science stories deserve a closer look.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "science"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Which famous study did you always believe? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 1971, the Stanford Prison Experiment was stopped after 6 days. Decades later, archived tapes revealed researchers actually coached the guards to be cruel.",
+ "ig_caption": "The 1971 Stanford Prison Experiment ended in 6 days—but hidden tapes revealed researchers coached the guards to act cruel. Did you know this twist?",
+ "tt_caption": "The 1971 Stanford Prison Experiment wasn't what textbooks claimed. #psychology #stanford #history #facts",
+ "pinned_yt": "French researcher Thibault Le Texier uncovered the original audio recordings in the Stanford archives in 2018.",
+ "pinned_ig": "French researcher Thibault Le Texier uncovered the original audio recordings in the Stanford archives in 2018.",
+ "pinned_tt": "French researcher Thibault Le Texier uncovered the original audio recordings in the Stanford archives in 2018.",
+ "hashtags_yt": "#Shorts #psychology #stanford #history",
+ "hashtags_ig": "#Shorts #psychology #stanford #history",
+ "hashtags_tt": "#Shorts #psychology #stanford #history",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Hidden Truth Behind The Famous 1971 Prison Experiment",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Philip G. Zimbardo (1971), \"The Stanford Prison Experiment\" - https://www.prisonexp.org/",
+  "Thibault Le Texier (2019), \"Debunking the Stanford Prison Experiment\", American Psychologist - https://psycnet.apa.org/record/2019-45337-001",
+  "BBC News, \"The real lesson of the Stanford Prison Experiment\" - https://www.bbc.com/news/world-us-canada-44472364"
+ ]
+}

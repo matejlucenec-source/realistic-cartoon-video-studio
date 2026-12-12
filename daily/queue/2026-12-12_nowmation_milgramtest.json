@@ -1,0 +1,373 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "milgram_obedience_1961",
+ "date": "2026-12-15",
+ "title": "Why 65% of Normal People Pressed the Lethal Button (Milgram 1961)",
+ "kicker": "THE 1961 YALE EXPERIMENT",
+ "cover": [
+  "65 % PRESSED",
+  "THE FINAL BUTTON"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 101
+ },
+ "beats": [
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "worried",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "button",
+     "x": 0.55,
+     "y": 0.69,
+     "at": "pressed"
+    },
+    {
+     "kind": "bolt",
+     "x": 0.78,
+     "y": 0.55,
+     "at": "pressed"
+    }
+   ],
+   "badge": {
+    "label": "Pressed",
+    "value": "65 %",
+    "color": "red"
+   },
+   "say": "Two out of three ordinary people pressed the strongest shock."
+  },
+  {
+   "bg": "room",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.68,
+     "color": "grey",
+     "face": "neutral",
+     "facing": -1
+    },
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "happy",
+     "at": "volunteers",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.3,
+     "y": 0.69,
+     "open": 1,
+     "at": 0.1
+    }
+   ],
+   "badge": {
+    "label": "Yale",
+    "value": "1961",
+    "color": "yellow"
+   },
+   "say": "In 1961, Stanley Milgram invited volunteers to Yale."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "neutral",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "neutral",
+     "size": 0.85,
+     "facing": -1,
+     "at": "stranger"
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0.1
+    },
+    {
+     "kind": "button",
+     "x": 0.36,
+     "y": 0.69,
+     "at": 0.15
+    }
+   ],
+   "say": "You sit at a button. Behind a wall sits a stranger."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "worried",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "scared",
+     "size": 0.85,
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0
+    },
+    {
+     "kind": "button",
+     "x": 0.36,
+     "y": 0.69,
+     "at": "shock"
+    },
+    {
+     "kind": "bolt",
+     "x": 0.78,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "shock"
+    }
+   ],
+   "badge": {
+    "label": "Shock",
+    "value": "15 → 450 V",
+    "color": "red"
+   },
+   "say": "Every wrong answer means a stronger shock."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.22,
+     "color": "orange",
+     "face": "scared",
+     "size": 0.85
+    },
+    {
+     "who": "person",
+     "x": 0.78,
+     "color": "blue",
+     "face": "scared",
+     "size": 0.85,
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "wall",
+     "x": 0.5,
+     "y": 0.72,
+     "at": 0
+    },
+    {
+     "kind": "bubble",
+     "text": "STOP!",
+     "color": "red",
+     "x": 0.78,
+     "y": 0.5,
+     "at": "begs"
+    }
+   ],
+   "say": "He screams. He begs you to stop."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "color": "orange",
+     "face": "worried",
+     "look": 0.7
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "color": "grey",
+     "face": "neutral",
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "text": "Continue.",
+     "color": "white",
+     "x": 0.7,
+     "y": 0.5,
+     "at": "continue"
+    }
+   ],
+   "say": "You turn around. The man in the grey coat says: please continue."
+  },
+  {
+   "bg": "lab",
+   "badge": {
+    "label": "All the way",
+    "value": "450 V",
+    "color": "red",
+    "at": "volts"
+   },
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.78,
+     "values": [
+      26,
+      14
+     ],
+     "labels": [
+      "26",
+      "14"
+     ],
+     "colors": [
+      "red",
+      "green"
+     ],
+     "at": 0.1
+    }
+   ],
+   "say": "Twenty-six of forty went all the way to 450 volts."
+  },
+  {
+   "bg": "lab",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "color": "blue",
+     "face": "happy",
+     "at": "actor"
+    }
+   ],
+   "badge": {
+    "label": "Actor",
+    "value": "100 %",
+    "color": "green",
+    "at": "actor"
+   },
+   "say": "The twist: the shocks were fake. The stranger was an actor."
+  },
+  {
+   "bg": "lab",
+   "table": true,
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "color": "orange",
+     "face": "sad",
+     "look": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "button",
+     "x": 0.65,
+     "y": 0.69,
+     "at": 0.1
+    }
+   ],
+   "say": "But the volunteers did not know that."
+  },
+  {
+   "bg": "room",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "color": "orange",
+     "face": "neutral",
+     "look": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.7,
+     "y": 0.69,
+     "open": 1,
+     "at": "walks"
+    }
+   ],
+   "say": "And you think you would be the one in three who walks out."
+  },
+  {
+   "bg": "dark",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ],
+   "say": "Would you have walked out? Tell me in the comments."
+  }
+ ],
+ "yt_desc": "In 1961, Stanley Milgram discovered how easily ordinary people obey harmful orders from authority. Here is how a white lab coat silenced human empathy.",
+ "ig_caption": "In 1961, Stanley Milgram proved 65% of ordinary people will obey orders to hurt a stranger. Would you walk out or press the button?",
+ "tt_caption": "65% of normal people went all the way to 450 volts. #psychology #milgram #experiment #humanbehavior",
+ "pinned_yt": "When the experimenter gave orders by phone instead of in person, obedience dropped from 65% to 20.5%.",
+ "pinned_ig": "When the experimenter gave orders by phone instead of in person, obedience dropped from 65% to 20.5%.",
+ "pinned_tt": "When the experimenter gave orders by phone instead of in person, obedience dropped from 65% to 20.5%.",
+ "hashtags_yt": "#Shorts #psychology #milgram #humanbehavior",
+ "hashtags_ig": "#Shorts #psychology #milgram #humanbehavior",
+ "hashtags_tt": "#Shorts #psychology #milgram #humanbehavior",
+ "author": "Gemini batch (owner) + Claude rewrite, hand shot plan",
+ "trend": {
+  "title": "Why Good People Follow Dangerous Orders",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Stanley Milgram (1963), \"Behavioral Study of Obedience\", Journal of Abnormal and Social Psychology - https://psycnet.apa.org/record/1964-03472-001",
+  "Simply Psychology, \"Milgram Shock Experiment\" - https://www.simplypsychology.org/milgram.html",
+  "Britannica, \"Milgram experiment\" - https://www.britannica.com/science/Milgram-experiment"
+ ]
+}

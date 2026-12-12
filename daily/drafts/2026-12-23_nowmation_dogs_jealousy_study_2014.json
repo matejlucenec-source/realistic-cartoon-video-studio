@@ -1,0 +1,424 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "dogs_jealousy_study_2014",
+ "date": "2026-12-23",
+ "title": "Do Dogs Get Jealous? The 2014 Stuffed Dog Experiment",
+ "kicker": "2014 UC SAN DIEGO STUDY",
+ "cover": [
+  "78 % PUSHED OWNER",
+  "WHEN PETTING A RIVAL"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 119
+ },
+ "beats": [
+  {
+   "say": "Jealousy is not just a human emotion; dogs feel it just as sharply.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "dogs"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "human"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "JEALOUSY",
+    "value": "78 % DOGS",
+    "color": "yellow",
+    "at": "Jealousy"
+   }
+  },
+  {
+   "say": "In twenty fourteen, psychologists tested thirty six dogs inside their own homes.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "psychologists"
+    },
+    {
+     "who": "dog",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "dogs"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "YEAR",
+    "value": "2014",
+    "color": "white",
+    "at": "twenty"
+   }
+  },
+  {
+   "say": "Each owner ignored their pet while lovingly petting a realistic stuffed dog.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "ignored"
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "owner"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.75,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "lovingly"
+    }
+   ]
+  },
+  {
+   "say": "Next, owners gave the exact same attention to a plastic bucket or a book.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "attention"
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "owners"
+    }
+   ],
+   "props": [
+    {
+     "kind": "box",
+     "x": 0.78,
+     "y": 0.62,
+     "size": 0.8,
+     "at": "book"
+    }
+   ]
+  },
+  {
+   "say": "When owners petted the rival dog, seventy eight percent nudged or pushed them.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "pushed"
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "owners"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "FAKE DOG",
+    "value": "78 %",
+    "color": "red",
+    "at": "seventy"
+   }
+  },
+  {
+   "say": "Only twenty two percent bothered interrupting when the owner read a book.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [],
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 1.1,
+     "at": "twenty",
+     "values": [
+      78,
+      22
+     ],
+     "labels": [
+      "Rival Dog",
+      "Book"
+     ],
+     "colors": [
+      "red",
+      "green"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "WITH BOOK",
+    "value": "22 %",
+    "color": "green",
+    "at": "twenty"
+   }
+  },
+  {
+   "say": "Nearly a third even wedged their bodies right between the owner and the fake dog.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.52,
+     "size": 1.05,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "wedged"
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "owner"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Jealousy evolved to protect precious social bonds from being stolen.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "bonds"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "protect"
+    }
+   ]
+  },
+  {
+   "say": "When someone you love acts jealous, they are often just afraid of losing you.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "jealous"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "pink",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "love"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "losing"
+    }
+   ]
+  },
+  {
+   "say": "Because loyalty always wants to know its place is still safe.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "loyalty"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Does your dog get jealous too? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 2014, researchers at UC San Diego showed that 78% of dogs pushed their owner when the owner petted a fake rival dog, proving jealousy is deeply rooted in social animals.",
+ "ig_caption": "In 2014, researchers found 78% of dogs pushed their owner when they petted a fake dog, vs. 22% with a book. Does your dog get jealous?",
+ "tt_caption": "78% of dogs got visibly jealous when owners petted a fake dog. #dogs #psychology #animals #jealousy",
+ "pinned_yt": "Even after the test ended, 86% of the dogs sniffed the fake dog's rear end, showing they treated it as a real social rival.",
+ "pinned_ig": "Even after the test ended, 86% of the dogs sniffed the fake dog's rear end, showing they treated it as a real social rival.",
+ "pinned_tt": "Even after the test ended, 86% of the dogs sniffed the fake dog's rear end, showing they treated it as a real social rival.",
+ "hashtags_yt": "#Shorts #dogs #psychology #animals",
+ "hashtags_ig": "#Shorts #dogs #psychology #animals",
+ "hashtags_tt": "#Shorts #dogs #psychology #animals",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Dogs Really Do Get Jealous When You Pet Another Dog",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Friederike Range et al. (2009), \"The absence of reward induces inequity aversion in dogs\", Proceedings of the National Academy of Sciences (PNAS) - https://www.pnas.org/doi/10.1073/pnas.0810957105",
+  "Christine R. Harris & Caroline Prouvost (2014), \"Jealousy in Dogs\", PLOS ONE - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094597",
+  "BBC News, \"Dogs 'show signs of jealousy' in study\" - https://www.bbc.com/news/science-environment-28425563"
+ ]
+}

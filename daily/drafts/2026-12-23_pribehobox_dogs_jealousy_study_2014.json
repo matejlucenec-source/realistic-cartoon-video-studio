@@ -1,0 +1,427 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "dogs_jealousy_study_2014",
+ "date": "2026-12-23",
+ "title": "Psy naozaj žiarlia, keď hladkáš iného psa",
+ "kicker": "ŠTÚDIA Z ROKU 2014",
+ "cover": [
+  "78 % ŠTUCHLO MAJITEĽA",
+  "PRI HLADKANÍ SÚPERA"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 119
+ },
+ "beats": [
+  {
+   "say": "Žiarlivosť nie je len ľudská emócia; psy ju prežívajú úplne rovnako ostro.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 2.23
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 1.59
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ŽIARLIVOSŤ",
+    "value": "78 % PSOV",
+    "color": "yellow",
+    "at": 0.0
+   }
+  },
+  {
+   "say": "V roku 2014 otestovali psychológovia 36 psov priamo v ich domovoch.",
+   "bg": "room",
+   "cam": "still",
+   "tts": "V roku dvetisíc štrnásť otestovali psychológovia tridsať šesť psov priamo v ich domovoch.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.95
+    },
+    {
+     "who": "dog",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.21
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ROK",
+    "value": "2014",
+    "color": "white",
+    "at": 0.32
+   }
+  },
+  {
+   "say": "Majitelia ignorovali svojho psa a s láskou hladkali realistického plyšového psa.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.63
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.32
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.75,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "say": "Potom venovali majitelia rovnakú pozornosť plastovému vedru alebo knihe.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.33
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.22
+    }
+   ],
+   "props": [
+    {
+     "kind": "box",
+     "x": 0.78,
+     "y": 0.62,
+     "size": 0.8,
+     "at": 2.88
+    }
+   ]
+  },
+  {
+   "say": "Keď hladkali cudzieho psa, až 78 % psov do majiteľa štuchlo alebo ho odstrčilo.",
+   "bg": "room",
+   "cam": "push",
+   "tts": "Keď hladkali cudzieho psa, až sedemdesiat osem percent psov do majiteľa štuchlo alebo ho odstrčilo.",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.45,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 4.08
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 0.37
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "CUDZÍ PES",
+    "value": "78 %",
+    "color": "red",
+    "at": 2.23
+   }
+  },
+  {
+   "say": "Iba 22 % psov zasiahlo, keď si majiteľ len čítal knihu.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "Iba dvadsať dva percent psov zasiahlo, keď si majiteľ len čítal knihu.",
+   "cast": [],
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 1.1,
+     "at": 0.32,
+     "values": [
+      78,
+      22
+     ],
+     "labels": [
+      "Rival Dog",
+      "Book"
+     ],
+     "colors": [
+      "red",
+      "green"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "PRI KNIHE",
+    "value": "22 %",
+    "color": "green",
+    "at": 0.32
+   }
+  },
+  {
+   "say": "Takmer tretina sa dokonca natlačila priamo medzi majiteľa a falošného psa.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.52,
+     "size": 1.05,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 1.01
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.53
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Žiarlivosť sa vyvinula na ochranu vzácnych vzťahov pred ich stratou.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.07
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 1.03
+    }
+   ]
+  },
+  {
+   "say": "Keď niekto blízky žiarli, často sa len bojí, že o teba príde.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.48
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "pink",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 0.89
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 3.55
+    }
+   ]
+  },
+  {
+   "say": "Lebo vernosť chce mať vždy istotu, že jej miesto je stále bezpečné.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "dog",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 0.38
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Žiarli aj tvoj pes? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 2014 vedci zistili, že 78 % psov odstrčilo majiteľa, keď hladkal plyšového psa, no pri knihe to urobilo len 22 %. Žiarli aj tvoj pes?",
+ "tt_caption": "78 % psov začalo žiarliť, keď majiteľ hladkal plyšového psa. #psy #psychologia #zvierata #zaujimavosti",
+ "pinned_yt": "Aj po skončení testu 86 % psov oňuchalo zadnú časť plyšového psa, čo dokazuje, že ho brali ako skutočného rivala.",
+ "pinned_ig": "Aj po skončení testu 86 % psov oňuchalo zadnú časť plyšového psa, čo dokazuje, že ho brali ako skutočného rivala.",
+ "pinned_tt": "Aj po skončení testu 86 % psov oňuchalo zadnú časť plyšového psa, čo dokazuje, že ho brali ako skutočného rivala.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #psy #zvierata",
+ "hashtags_tt": "#psychologia #zaujimavosti #psy #zvierata",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Dogs Really Do Get Jealous When You Pet Another Dog",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Friederike Range et al. (2009), \"The absence of reward induces inequity aversion in dogs\", Proceedings of the National Academy of Sciences (PNAS) - https://www.pnas.org/doi/10.1073/pnas.0810957105",
+  "Christine R. Harris & Caroline Prouvost (2014), \"Jealousy in Dogs\", PLOS ONE - https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094597",
+  "BBC News, \"Dogs 'show signs of jealousy' in study\" - https://www.bbc.com/news/science-environment-28425563"
+ ]
+}

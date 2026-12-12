@@ -1,0 +1,412 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "cher_ami_pigeon_1918",
+ "date": "2026-12-21",
+ "title": "Zranený holub, ktorý zachránil 194 vojakov",
+ "kicker": "SKUTOČNÝ PRÍBEH • 1918",
+ "cover": [
+  "194 VOJAKOV",
+  "ZACHRÁNIL 1 HOLUB"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 104
+ },
+ "beats": [
+  {
+   "say": "Jeden zranený holub zachránil takmer dvesto obkľúčených vojakov pred vlastnou paľbou.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.63
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ZACHRÁNENÍ",
+    "value": "194 MUŽOV",
+    "color": "green",
+    "at": 1.9
+   }
+  },
+  {
+   "say": "V októbri 1918 uviazlo 500 amerických vojakov vo francúzskom lese.",
+   "bg": "night",
+   "cam": "still",
+   "tts": "V októbri tisíc deväťsto osemnásť uviazlo päťsto amerických vojakov vo francúzskom lese.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 6,
+     "color": "green",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.01
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ROK",
+    "value": "1918",
+    "color": "white",
+    "at": 0.57
+   }
+  },
+  {
+   "say": "Vlastné delostrelectvo ich omylom ostreľovalo, lebo vysielačky nefungovali.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 0.9,
+     "count": 4,
+     "color": "green",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.92
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.65,
+     "y": 0.45,
+     "size": 1.1,
+     "at": 0.46
+    }
+   ]
+  },
+  {
+   "say": "Posledný odkaz priviazali na nohu svojho posledného poštového holuba.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "green",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    },
+    {
+     "who": "bird",
+     "x": 0.65,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 2.33
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.45,
+     "y": 0.55,
+     "size": 0.6,
+     "at": 1.03,
+     "to": [
+      0.65,
+      0.58
+     ],
+     "move_at": 0.26,
+     "arc": 60
+    }
+   ]
+  },
+  {
+   "say": "Nepriateľské guľky holuba zasiahli, oslepili mu jedno oko a rozdrvili nohu.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.26
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Holub spadol na zem, no aj tak sa znova vzniesol do vzduchu.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 2.55
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Preletel 40 kilometrov za 25 minút a doručil záchrannú správu.",
+   "bg": "dusk",
+   "cam": "push",
+   "tts": "Preletel štyridsať kilometrov za dvadsať päť minút a doručil záchrannú správu.",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.49
+    },
+    {
+     "who": "person",
+     "x": 0.75,
+     "size": 1.0,
+     "count": 1,
+     "color": "green",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 2.71
+    }
+   ],
+   "props": [
+    {
+     "kind": "card",
+     "x": 0.35,
+     "y": 0.55,
+     "size": 0.6,
+     "at": 3.2,
+     "to": [
+      0.7,
+      0.55
+     ],
+     "move_at": 2.71,
+     "arc": 80
+    }
+   ],
+   "badge": {
+    "label": "VZDIALENOSŤ",
+    "value": "40 KM",
+    "color": "yellow",
+    "at": 0.74
+   }
+  },
+  {
+   "say": "Ostreľovanie okamžite prestalo a zachránilo sa 194 preživších vojakov.",
+   "bg": "room",
+   "cam": "pull",
+   "tts": "Ostreľovanie okamžite prestalo a zachránilo sa sto deväťdesiat štyri preživších vojakov.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 5,
+     "color": "green",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.79
+    }
+   ],
+   "props": [
+    {
+     "kind": "counter",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 1.1,
+     "at": 1.86,
+     "value": "194",
+     "sub": "lives saved"
+    }
+   ],
+   "badge": {
+    "label": "PREŽIVŠÍ",
+    "value": "194",
+    "color": "green",
+    "at": 1.24
+   }
+  },
+  {
+   "say": "Často sa cítiš príliš malý alebo vyčerpaný na to, aby si niečo zmenil.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 2.24
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "No prekonanie jednej ťažkej chvíle môže zachrániť niekoho, kto sa na teba spolieha.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.37
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 2.99
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": 2.61
+    }
+   ]
+  },
+  {
+   "say": "Lebo odvaha vôbec nezávisí od tvojej veľkosti.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "bird",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "flap",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.3
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Ktorá malá vec ti raz zachránila deň? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V októbri 1918 preletel zranený poštový holub 40 kilometrov pod paľbou a zachránil 194 obkľúčených vojakov. Komu v živote najviac veríš?",
+ "tt_caption": "Jeden zranený holub zachránil 194 vojakov za 25 minút. #historia #pribeh #odvaha #zaujimavosti",
+ "pinned_yt": "Vojenskí lekári holubovi zachránili život, vyrezali mu malú drevenú nohu a dostal francúzsky vojnový kríž.",
+ "pinned_ig": "Vojenskí lekári holubovi zachránili život, vyrezali mu malú drevenú nohu a dostal francúzsky vojnový kríž.",
+ "pinned_tt": "Vojenskí lekári holubovi zachránili život, vyrezali mu malú drevenú nohu a dostal francúzsky vojnový kríž.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#historia #zaujimavosti #pribeh #zvierata",
+ "hashtags_tt": "#historia #zaujimavosti #pribeh #zvierata",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Wounded Pigeon That Saved 194 Soldiers",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Smithsonian National Museum of American History, \"Cher Ami\" - https://americanhistory.si.edu/collections/object/nmah_425415",
+  "BBC News, \"The animals that helped win World War One\" - https://www.bbc.com/news/uk-england-26564526",
+  "Britannica, \"Cher Ami\" - https://www.britannica.com/topic/Cher-Ami"
+ ]
+}

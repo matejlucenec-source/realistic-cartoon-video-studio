@@ -1,0 +1,429 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "bystander_effect_1968",
+ "date": "2026-12-19",
+ "title": "Why Crowds Freeze During Emergencies: The 1968 Bystander Effect",
+ "kicker": "THE 1968 BYSTANDER STUDY",
+ "cover": [
+  "85 % HELPED ALONE",
+  "31 % IN A GROUP"
+ ],
+ "music": {
+  "mood": "tense",
+  "seed": 107
+ },
+ "beats": [
+  {
+   "say": "The more people watch an emergency, the less likely anyone is to help.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "emergency"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 5,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "watch"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "IN CROWD",
+    "value": "31 % HELP",
+    "color": "red",
+    "at": "less"
+   }
+  },
+  {
+   "say": "In nineteen sixty eight, psychologists Darley and Latane staged a medical crisis.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Darley"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "staged"
+    }
+   ],
+   "props": [],
+   "table": true,
+   "badge": {
+    "label": "YEAR",
+    "value": "1968",
+    "color": "white",
+    "at": "nineteen"
+   }
+  },
+  {
+   "say": "Students sat in private booths talking over an intercom system.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "Students"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.65,
+     "y": 0.48,
+     "size": 0.9,
+     "at": "talking",
+     "text": "Hello?",
+     "color": "white"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Suddenly, one voice choked and cried out for help during a seizure.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "voice"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.65,
+     "y": 0.48,
+     "size": 1.0,
+     "at": "help",
+     "text": "Help me!",
+     "color": "red"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "When students thought they were alone with him, eighty five percent rushed out.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "rushed"
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.72,
+     "y": 0.55,
+     "size": 1.1,
+     "at": "out",
+     "open": 1
+    }
+   ],
+   "badge": {
+    "label": "ALONE",
+    "value": "85 %",
+    "color": "green",
+    "at": "eighty"
+   }
+  },
+  {
+   "say": "When they believed four others were also listening, help dropped to thirty one percent.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "believed"
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 0.9,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "four"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "GROUP OF 5",
+    "value": "31 %",
+    "color": "red",
+    "at": "thirty"
+   }
+  },
+  {
+   "say": "Everyone assumed somebody else would step up and handle it.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [],
+   "props": [
+    {
+     "kind": "bars",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 1.1,
+     "at": "assumed",
+     "values": [
+      85,
+      31
+     ],
+     "labels": [
+      "Alone",
+      "Crowd"
+     ],
+     "colors": [
+      "green",
+      "red"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Psychologists call this diffusion of responsibility.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "responsibility"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "If you ever need help in public, never shout to the whole crowd.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "need"
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 4,
+     "color": "grey",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "crowd"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Point directly at one person and give them a clear job.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Point"
+    },
+    {
+     "who": "person",
+     "x": 0.72,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "worried",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "person"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "job",
+     "text": "You, call!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Because safety in numbers is often just a dangerous illusion.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "illusion"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Have you ever been the one who stepped in? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 1968, John Darley and Bibb Latané proved that 85% of people help when alone, while only 31% help in a group. Here is the one rule that saves lives in a crowd.",
+ "ig_caption": "In 1968, psychologists found 85% of people help when alone, compared to just 31% in a group. Always single out one person when you need help.",
+ "tt_caption": "85% helped when alone. Only 31% helped in a group. #psychology #bystandereffect #safety #lifehack",
+ "pinned_yt": "The study was inspired by the 1964 murder of Kitty Genovese in New York, where neighbors heard cries but assumed others had called police.",
+ "pinned_ig": "The study was inspired by the 1964 murder of Kitty Genovese in New York, where neighbors heard cries but assumed others had called police.",
+ "pinned_tt": "The study was inspired by the 1964 murder of Kitty Genovese in New York, where neighbors heard cries but assumed others had called police.",
+ "hashtags_yt": "#Shorts #psychology #bystandereffect #safety",
+ "hashtags_ig": "#Shorts #psychology #bystandereffect #safety",
+ "hashtags_tt": "#Shorts #psychology #bystandereffect #safety",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Why Crowds Make People Less Likely To Help You",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "John M. Darley & Bibb Latané (1968), \"Bystander intervention in emergencies: Diffusion of responsibility\", Journal of Personality and Social Psychology - https://psycnet.apa.org/record/1968-08862-001",
+  "Simply Psychology, \"Bystander Effect\" - https://www.simplypsychology.org/bystander-effect.html",
+  "Britannica, \"Bystander effect\" - https://www.britannica.com/topic/bystander-effect"
+ ]
+}

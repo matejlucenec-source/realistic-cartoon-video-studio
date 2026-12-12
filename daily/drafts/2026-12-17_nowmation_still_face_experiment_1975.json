@@ -1,0 +1,474 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "still_face_experiment_1975",
+ "date": "2026-12-17",
+ "title": "The Still Face Experiment: What Happens When You Ignore Someone",
+ "kicker": "THE STILL FACE EXPERIMENT",
+ "cover": [
+  "3 MINUTES OF",
+  "ZERO REACTION"
+ ],
+ "music": {
+  "mood": "dark",
+  "seed": 103
+ },
+ "beats": [
+  {
+   "say": "A blank, silent face hurts a baby more than yelling ever could.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "baby"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "blank"
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "STILL FACE",
+    "value": "3 MIN",
+    "color": "red",
+    "at": "silent"
+   }
+  },
+  {
+   "say": "In the nineteen seventies, psychologist Edward Tronick filmed mothers and babies.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "Edward"
+    },
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "babies"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "First, the mother smiled, talked, and played happily with her child.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": "child"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "mother"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "happily"
+    }
+   ]
+  },
+  {
+   "say": "Then she turned away and turned back with a completely frozen face.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "turned"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "frozen"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "face",
+     "speed": 4
+    }
+   ],
+   "badge": {
+    "label": "NO RESPONSE",
+    "value": "0 %",
+    "color": "red",
+    "at": "frozen"
+   }
+  },
+  {
+   "say": "For three full minutes, she did not smile, touch, or speak.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "three"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "speak"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "minutes",
+     "speed": 4
+    }
+   ]
+  },
+  {
+   "say": "Within seconds, the baby pointed, smiled, and tried desperately to connect.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "jump",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "baby"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "connect"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "When nothing worked, the baby panicked, cried, and pulled away in distress.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "panicked"
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "distress"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Even babies feel sudden emotional abandonment as a real physical threat.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 0.7,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "babies"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.8,
+     "at": "threat"
+    }
+   ]
+  },
+  {
+   "say": "We never outgrow that need for warm human feedback.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "need"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "feedback"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.7,
+     "y": 0.55,
+     "size": 0.8,
+     "at": "warm",
+     "text": "..."
+    }
+   ]
+  },
+  {
+   "say": "Every time you stare at your phone during dinner, you become that blank face.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "phone"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "pink",
+     "face": "sad",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "dinner"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.4,
+     "y": 0.62,
+     "size": 0.8,
+     "at": "stare",
+     "text": "Scroll"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Because silence from someone you love speaks louder than words.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "silence"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Who gave you their full attention when you needed it? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In the 1970s, Dr. Edward Tronick showed how quickly a baby breaks down when a parent stops reacting for just 3 minutes. Here is what it reveals about modern relationships.",
+ "ig_caption": "In the 1970s, Dr. Edward Tronick showed how 3 minutes of a blank face distresses a baby. Are you giving your loved ones your full presence?",
+ "tt_caption": "3 minutes of zero reaction breaks a baby's heart. And it hurts adults too. #psychology #stillface #relationships #parenting",
+ "pinned_yt": "As soon as the mother smiled and re-engaged after the 3 minutes, the baby quickly recovered and calmed down.",
+ "pinned_ig": "As soon as the mother smiled and re-engaged after the 3 minutes, the baby quickly recovered and calmed down.",
+ "pinned_tt": "As soon as the mother smiled and re-engaged after the 3 minutes, the baby quickly recovered and calmed down.",
+ "hashtags_yt": "#Shorts #psychology #stillface #relationships",
+ "hashtags_ig": "#Shorts #psychology #stillface #relationships",
+ "hashtags_tt": "#Shorts #psychology #stillface #relationships",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "What Happens When A Parent Stops Reacting For Three Minutes",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Edward Tronick et al. (1978), \"The Infant's Response to Entrapment between Contradictory Messages in Face-to-Face Interaction\", Journal of the American Academy of Child Psychiatry - https://www.sciencedirect.com/science/article/abs/pii/S0002713809622731",
+  "Harvard University Center on the Developing Child, \"InBrief: The Science of Neglect\" - https://developingchild.harvard.edu/resources/inbrief-the-science-of-neglect/",
+  "Zero to Three / Tronick Still Face Paradigm overview - https://www.zerotothree.org/"
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "christmas_truce_1914",
+ "date": "2026-12-24",
+ "title": "Noc, keď 100 000 nepriateľských vojakov prestalo bojovať a hralo futbal",
+ "kicker": "SKUTOČNÝ PRÍBEH • VIANOCE 1914",
+ "cover": [
+  "100 000 NEPRIATEĽOV",
+  "ZASTAVILO VOJNU"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 121
+ },
+ "beats": [
+  {
+   "say": "Na Štedrý večer 100 000 nepriateľských vojakov jednoducho prestalo bojovať.",
+   "bg": "night",
+   "cam": "push",
+   "tts": "Na Štedrý večer sto tisíc nepriateľských vojakov jednoducho prestalo bojovať.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 2.19
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 2.82
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "PRÍMERIE",
+    "value": "100 000 MUŽOV",
+    "color": "green",
+    "at": 1.25
+   }
+  },
+  {
+   "say": "V decembri 1914 mrzli britskí a nemeckí vojaci v zablatených zákopoch.",
+   "bg": "night",
+   "cam": "still",
+   "tts": "V decembri tisíc deväťsto štrnásť mrzli britskí a nemeckí vojaci v zablatených zákopoch.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "sad",
+     "do": "shiver",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.17
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "sad",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 1.75
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "ROK",
+    "value": "1914",
+    "color": "white",
+    "at": 0.58
+   }
+  },
+  {
+   "say": "Zrazu nemeckí vojaci rozsvietili na okraji zákopov sviečky a začali spievať koledy.",
+   "bg": "night",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.65,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 3.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "bulb",
+     "x": 0.55,
+     "y": 0.55,
+     "size": 0.9,
+     "at": 1.59
+    }
+   ]
+  },
+  {
+   "say": "Na druhej strane zamrznutého blata Briti spoznali melódiu a pridali sa.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 1.0,
+     "count": 3,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.17
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 3,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 2.92
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Jeden po druhom vyliezli neozbrojení muži von a stretli sa uprostred.",
+   "bg": "dusk",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.38,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 1.58
+    },
+    {
+     "who": "person",
+     "x": 0.62,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "happy",
+     "do": "run",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.48
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Podali si ruky, delili sa o jedlo, ukazovali fotky rodín a hrali spolu futbal.",
+   "bg": "dusk",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.32,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 3.62
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 2,
+     "color": "blue",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 4.43
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.4,
+     "y": 0.65,
+     "size": 0.8,
+     "at": 4.02,
+     "to": [
+      0.6,
+      0.65
+     ],
+     "move_at": 4.02,
+     "arc": 90
+    }
+   ]
+  },
+  {
+   "say": "Generáli zúrili a vydali prísne rozkazy zakazujúce akékoľvek ďalšie prímerie.",
+   "bg": "blood",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.1,
+     "count": 1,
+     "color": "white",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 1.88,
+     "text": "No truce!",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Na jednu krátku noc si obyčajní ľudia spomenuli, že nikdy neboli skutoční nepriatelia.",
+   "bg": "night",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.38,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.49
+    },
+    {
+     "who": "person",
+     "x": 0.62,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 1.87
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 2.24
+    }
+   ]
+  },
+  {
+   "say": "Internetové algoritmy zarábajú na tom, že ťa nútia nenávidieť cudzích ľudí.",
+   "bg": "dark",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "angry",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 1.9
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 0.32,
+     "text": "Outrage"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Sadni si oproti takmer komukoľvek v reálnom živote a hnev sa rozplynie.",
+   "bg": "room",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": true,
+     "glow": true,
+     "at": 0.0
+    },
+    {
+     "who": "person",
+     "x": 0.68,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 1.27
+    }
+   ],
+   "props": [],
+   "table": true
+  },
+  {
+   "say": "Lebo naša spoločná ľudskosť je vždy silnejšia než čokoľvek, čo nás rozdeľuje.",
+   "bg": "dusk",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.13
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "S kým by si sa tieto Vianoce udobril? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "Na Štedrý večer v roku 1914 vyliezlo 100 000 britských a nemeckých vojakov zo zákopov, aby si zaspievali koledy a zahrali futbal. Čo spája ľudí podľa teba?",
+ "tt_caption": "100 000 nepriateľských vojakov zastavilo vojnu na Štedrý večer 1914. #historia #pribeh #ludskost #zaujimavosti",
+ "pinned_yt": "Niektorí vojaci sa počas prímeria v území nikoho dokonca navzájom ostrihali a spoločne pochovali padlých kamarátov.",
+ "pinned_ig": "Niektorí vojaci sa počas prímeria v území nikoho dokonca navzájom ostrihali a spoločne pochovali padlých kamarátov.",
+ "pinned_tt": "Niektorí vojaci sa počas prímeria v území nikoho dokonca navzájom ostrihali a spoločne pochovali padlých kamarátov.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#historia #zaujimavosti #pribeh #ludskost",
+ "hashtags_tt": "#historia #zaujimavosti #pribeh #ludskost",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "The Night 100,000 Enemy Soldiers Stopped Fighting To Play Football",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Imperial War Museums (IWM), \"The Real Story of the Christmas Truce\" - https://www.iwm.org.uk/history/the-real-story-of-the-christmas-truce",
+  "Smithsonian Magazine, \"The Story of the WWI Christmas Truce\" - https://www.smithsonianmag.com/history/the-story-of-the-wwi-christmas-truce-11972213/",
+  "BBC History, \"Christmas Truce of 1914\" - https://www.bbc.co.uk/history/events/christmas_truce"
+ ]
+}

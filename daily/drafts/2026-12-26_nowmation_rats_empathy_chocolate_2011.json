@@ -1,0 +1,491 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "rats_empathy_chocolate_2011",
+ "date": "2026-12-26",
+ "title": "Rats Freed a Trapped Friend Before Eating Chocolate (2011 Study)",
+ "kicker": "2011 UNIVERSITY OF CHICAGO STUDY",
+ "cover": [
+  "THEY FREED A FRIEND",
+  "AND SHARED TREATS"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 108
+ },
+ "beats": [
+  {
+   "say": "Even rats will pause their favorite treat to rescue a trapped friend.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.3,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "rats"
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "friend"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": "trapped"
+    }
+   ],
+   "badge": {
+    "label": "EMPATHY",
+    "value": "PROVEN",
+    "color": "green",
+    "at": "rescue"
+   }
+  },
+  {
+   "say": "In twenty eleven, neuroscientists at Chicago placed a rat inside a clear tube.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "neuroscientists"
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "rat"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": "tube"
+    }
+   ],
+   "badge": {
+    "label": "YEAR",
+    "value": "2011",
+    "color": "white",
+    "at": "twenty"
+   }
+  },
+  {
+   "say": "The door could only be opened from the outside by a free cagemate.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "cagemate"
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "sad",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "door"
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": "opened"
+    }
+   ]
+  },
+  {
+   "say": "Even with zero food reward, the free rat worked hard until the door popped open.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.45,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "worked"
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "open"
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.6,
+     "y": 0.6,
+     "size": 0.9,
+     "at": "popped",
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "Next, researchers added a second tube filled with delicious chocolate chips.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.25,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "added"
+    },
+    {
+     "who": "mouse",
+     "x": 0.75,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": "tube"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.9,
+     "at": "chocolate"
+    },
+    {
+     "kind": "cage",
+     "x": 0.75,
+     "y": 0.6,
+     "size": 1.0,
+     "at": "second"
+    }
+   ]
+  },
+  {
+   "say": "The free rat could have easily eaten every single piece alone.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": "rat"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.55,
+     "y": 0.65,
+     "size": 1.0,
+     "at": "eaten"
+    }
+   ]
+  },
+  {
+   "say": "Instead, the rats still freed their friend and shared the chocolate together.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "freed"
+    },
+    {
+     "who": "mouse",
+     "x": 0.65,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": "friend"
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.8,
+     "at": "shared"
+    }
+   ],
+   "badge": {
+    "label": "CHOICE",
+    "value": "SHARED",
+    "color": "green",
+    "at": "shared"
+   }
+  },
+  {
+   "say": "Helping another in distress is wired deep into social brains.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "brains"
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": "Helping"
+    }
+   ]
+  },
+  {
+   "say": "Yet adult life often tricks us into guarding our own tiny pile of treats.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": "adult"
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": "treats"
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Success tastes hollow when you leave everyone else locked outside.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "Success"
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": "everyone"
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.52,
+     "y": 0.55,
+     "size": 1.0,
+     "at": "locked",
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "Because kindness is older and stronger than selfishness.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": "kindness"
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Who always shares their chocolate with you? Tell me in the comments.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Comment",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "In 2011, neuroscientists at the University of Chicago discovered that rats will open a door to free a trapped companion and even share chocolate with them.",
+ "ig_caption": "In 2011, researchers found rats free a trapped companion first and even share chocolate chips with them. Tag the friend who always has your back.",
+ "tt_caption": "Rats chose to rescue a trapped friend and share their chocolate. #psychology #animals #empathy #science",
+ "pinned_yt": "Rats did not open the tube when it was empty or held a toy rat—they only acted to relieve real distress.",
+ "pinned_ig": "Rats did not open the tube when it was empty or held a toy rat—they only acted to relieve real distress.",
+ "pinned_tt": "Rats did not open the tube when it was empty or held a toy rat—they only acted to relieve real distress.",
+ "hashtags_yt": "#Shorts #psychology #animals #empathy",
+ "hashtags_ig": "#Shorts #psychology #animals #empathy",
+ "hashtags_tt": "#Shorts #psychology #animals #empathy",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Rats Chose To Free A Trapped Friend Before Eating Chocolate",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Inbal Ben-Ami Bartal, Jean Decety, & Peggy Mason (2011), \"Empathy and Pro-Social Behavior in Rats\", Science - https://www.science.org/doi/10.1126/science.1210789",
+  "University of Chicago Press Release, \"Rats free trapped companions, even when given chocolate instead\" - https://www.uchicagomedicine.org/forefront/neurosciences-articles/rats-free-trapped-companions-even-when-given-chocolate-instead",
+  "NIH / PubMed Central, \"Empathy and Pro-Social Behavior in Rats\" - https://pmc.ncbi.nlm.nih.gov/articles/PMC3760221/"
+ ]
+}

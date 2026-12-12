@@ -1,0 +1,492 @@
+{
+ "channel": "pribehobox",
+ "lang": "sk",
+ "look": "minimal",
+ "topic_id": "rats_empathy_chocolate_2011",
+ "date": "2026-12-26",
+ "title": "Potkany najprv oslobodili kamaráta a až potom jedli čokoládu",
+ "kicker": "ŠTÚDIA Z ROKU 2011",
+ "cover": [
+  "OSLOBODILI KAMARÁTA",
+  "A PODELILI SA"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 108
+ },
+ "beats": [
+  {
+   "say": "Aj potkany odložia svoju obľúbenú maškrtu, aby zachránili uväzneného kamaráta.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.3,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "run",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.29
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 3.16
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": 2.87
+    }
+   ],
+   "badge": {
+    "label": "EMPATIA",
+    "value": "DOKÁZANÁ",
+    "color": "green",
+    "at": 2.3
+   }
+  },
+  {
+   "say": "V roku 2011 zavreli vedci v Chicagu potkana do priehľadnej rúrky.",
+   "bg": "lab",
+   "cam": "still",
+   "tts": "V roku dvetisíc jedenásť zavreli vedci v šikágu potkana do priehľadnej rúrky.",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.25,
+     "size": 1.0,
+     "count": 1,
+     "color": "white",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.88
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "shiver",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 2.33
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": 3.5
+    }
+   ],
+   "badge": {
+    "label": "ROK",
+    "value": "2011",
+    "color": "white",
+    "at": 0.29
+   }
+  },
+  {
+   "say": "Dvierka mohol zvonku otvoriť iba jeho voľný kamarát.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 2.55
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "sad",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 0.21
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 1.1,
+     "at": 1.06
+    }
+   ]
+  },
+  {
+   "say": "Aj bez akejkoľvek odmeny voľný potkan pracoval, kým dvierka neotvoril.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.45,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.84
+    },
+    {
+     "who": "mouse",
+     "x": 0.7,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "happy",
+     "do": "jump",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 3.22
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.6,
+     "y": 0.6,
+     "size": 0.9,
+     "at": 2.99,
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "Potom vedci pridali druhú rúrku plnú chutných kúskov čokolády.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.25,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.56
+    },
+    {
+     "who": "mouse",
+     "x": 0.75,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "scared",
+     "do": "idle",
+     "facing": -1,
+     "sit": true,
+     "glow": false,
+     "at": 1.41
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.9,
+     "at": 2.54
+    },
+    {
+     "kind": "cage",
+     "x": 0.75,
+     "y": 0.6,
+     "size": 1.0,
+     "at": 1.13
+    }
+   ]
+  },
+  {
+   "say": "Voľný potkan mohol celú čokoládu bez problémov zjesť úplne sám.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false,
+     "at": 0.63
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.55,
+     "y": 0.65,
+     "size": 1.0,
+     "at": 1.88
+    }
+   ]
+  },
+  {
+   "say": "Namiesto toho potkany kamaráta oslobodili a o čokoládu sa spolu podelili.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.35,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 1.26
+    },
+    {
+     "who": "mouse",
+     "x": 0.65,
+     "size": 0.9,
+     "count": 1,
+     "color": "brown",
+     "face": "happy",
+     "do": "nod",
+     "facing": -1,
+     "sit": false,
+     "glow": true,
+     "at": 1.9
+    }
+   ],
+   "props": [
+    {
+     "kind": "token",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.8,
+     "at": 2.53
+    }
+   ],
+   "badge": {
+    "label": "VOĽBA",
+    "value": "PODELILI SA",
+    "color": "green",
+    "at": 2.53
+   }
+  },
+  {
+   "say": "Pomoc druhému v núdzi je hlboko zapísaná v mozgoch spoločenských tvorov.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 3.41
+    }
+   ],
+   "props": [
+    {
+     "kind": "heart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.9,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "Dospelý život nás však často prinúti strážiť si len vlastnú kôpku výhod.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": true,
+     "glow": false,
+     "at": 0.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "coins",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.9,
+     "at": 3.84
+    }
+   ],
+   "table": true
+  },
+  {
+   "say": "Úspech chutí prázdno, ak necháš všetkých ostatných zamknutých vonku.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.35,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.0
+    },
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "blue",
+     "face": "happy",
+     "do": "idle",
+     "facing": -1,
+     "sit": false,
+     "glow": false,
+     "at": 1.86
+    }
+   ],
+   "props": [
+    {
+     "kind": "door",
+     "x": 0.52,
+     "y": 0.55,
+     "size": 1.0,
+     "at": 2.48,
+     "open": 1
+    }
+   ]
+  },
+  {
+   "say": "Lebo láskavosť je staršia a silnejšia než sebectvo.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "mouse",
+     "x": 0.5,
+     "size": 0.9,
+     "count": 2,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": true,
+     "at": 0.34
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Kto sa s tebou vždy podelí o čokoládu? Napíš to do komentárov.",
+   "bg": "dark",
+   "cam": "push",
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.5,
+     "y": 0.74,
+     "text": "Komentár",
+     "at": 0.2
+    },
+    {
+     "kind": "bubble",
+     "text": "...",
+     "color": "white",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "yt_desc": "",
+ "ig_caption": "V roku 2011 vedci zistili, že potkany najprv oslobodia uväzneného kamaráta a až potom sa spolu podelia o čokoládu. Komu by si hneď pomohol ty?",
+ "tt_caption": "Potkany najprv zachránili kamaráta a podelili sa o čokoládu. #psychologia #zvierata #empatia #zaujimavosti",
+ "pinned_yt": "Potkany rúrku neotvorili, keď bola prázdna alebo v nej bol len plyšový potkan – konali len vtedy, keď išlo o živého kamaráta.",
+ "pinned_ig": "Potkany rúrku neotvorili, keď bola prázdna alebo v nej bol len plyšový potkan – konali len vtedy, keď išlo o živého kamaráta.",
+ "pinned_tt": "Potkany rúrku neotvorili, keď bola prázdna alebo v nej bol len plyšový potkan – konali len vtedy, keď išlo o živého kamaráta.",
+ "hashtags_yt": "",
+ "hashtags_ig": "#psychologia #zaujimavosti #zvierata #empatia",
+ "hashtags_tt": "#psychologia #zaujimavosti #zvierata #empatia",
+ "author": "Gemini batch (owner) + Claude review",
+ "trend": {
+  "title": "Rats Chose To Free A Trapped Friend Before Eating Chocolate",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": [
+  "Inbal Ben-Ami Bartal, Jean Decety, & Peggy Mason (2011), \"Empathy and Pro-Social Behavior in Rats\", Science - https://www.science.org/doi/10.1126/science.1210789",
+  "University of Chicago Press Release, \"Rats free trapped companions, even when given chocolate instead\" - https://www.uchicagomedicine.org/forefront/neurosciences-articles/rats-free-trapped-companions-even-when-given-chocolate-instead",
+  "NIH / PubMed Central, \"Empathy and Pro-Social Behavior in Rats\" - https://pmc.ncbi.nlm.nih.gov/articles/PMC3760221/"
+ ]
+}
