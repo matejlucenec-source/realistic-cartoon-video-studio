@@ -32,13 +32,13 @@
      "kind": "button",
      "x": 0.55,
      "y": 0.69,
-     "at": "prúdom"
+     "at": "prúd"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.55,
-     "at": "prúdom"
+     "at": "prúd"
     }
    ],
    "badge": {
@@ -46,7 +46,7 @@
     "value": "2 / 3",
     "color": "red"
    },
-   "say": "Dvaja z troch obyčajných ľudí zasiahli cudzieho človeka najsilnejším prúdom. Len preto, že im to niekto prikázal."
+   "say": "Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal."
   },
   {
    "bg": "room",
@@ -267,8 +267,8 @@
      "at": 0.1
     }
    ],
-   "say": "Dvadsaťšesť zo štyridsiatich išlo až na koniec, na 450 voltov.",
-   "tts": "Dvadsaťšesť zo štyridsiatich išlo až na koniec, na štyristo päťdesiat voltov."
+   "say": "Dvadsaťšesť zo štyridsiatich išlo až do konca, na 450 voltov.",
+   "tts": "Dvadsaťšesť zo štyridsiatich išlo až do konca, na štyristo päťdesiat voltov."
   },
   {
    "bg": "lab",
@@ -328,10 +328,10 @@
      "x": 0.7,
      "y": 0.69,
      "open": 1,
-     "at": "odíde"
+     "at": "odišiel"
     }
    ],
-   "say": "Dvaja z troch poslúchli. Bol by si ten tretí, čo odíde?"
+   "say": "Dvaja z troch poslúchli. Bol by si ten tretí, čo by odišiel?"
   },
   {
    "bg": "dark",
