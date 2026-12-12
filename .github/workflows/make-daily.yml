@@ -58,7 +58,7 @@ jobs:
         run: |
           exec > >(tee -a out/run.log) 2>&1
           TODAY=$(TZ=Europe/Bratislava date +%F)
-          CH="${{ github.event.inputs.channels }}"; [ -z "$CH" ] && CH="nowmation storybox"   # pribehobox paused (owner 2026-12-12) until its new format is approved
+          CH="${{ github.event.inputs.channels }}"; [ -z "$CH" ] && CH="nowmation pribehobox storybox"   # nowmation + pribehobox = one story in EN + SK, minimal look (owner 2026-12-12)
           tg() { [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$1" >/dev/null || true; }
           mkdir -p daily/done
           for c in $CH; do

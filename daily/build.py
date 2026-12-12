@@ -161,9 +161,29 @@ Súbor: {slug}.mp4 · Obálka: cover_vertical.png alebo záber 0:01
 {item.get('pinned_tt', '')}
 """
 
+def main_minimal(item, outdir, slug):
+    """Nowmation + Príbehobox (owner, 2026-12-12): the minimal-documentary look, engine/minimal/story.py (voice, music, render, QA)."""
+    deliver = os.path.abspath(outdir); os.makedirs(deliver, exist_ok=True)
+    ip = os.path.join(deliver, 'item.json'); json.dump(item, open(ip, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    r = subprocess.run(['python3', os.path.join(ENG, 'minimal', 'story.py'), ip, deliver], cwd=os.path.join(ENG, 'minimal'), capture_output=True, text=True)
+    print(r.stdout[-2500:], r.stderr[-2500:], flush=True)
+    for f in ('kontrola.jpg', 'qa.json'):   # review files stay out of the Telegram package
+        if os.path.exists(os.path.join(deliver, f)): shutil.move(os.path.join(deliver, f), os.path.join(deliver, 'proj', f))
+    if os.path.exists(os.path.join(deliver, 'short.mp4')): shutil.move(os.path.join(deliver, 'short.mp4'), os.path.join(deliver, slug + '.mp4'))
+    open(os.path.join(deliver, 'popisy.md'), 'w', encoding='utf8').write(popisy(item, slug))
+    ok = os.path.exists(os.path.join(deliver, 'KONTROLA_OK'))
+    json.dump({'ok': ok, 'slug': slug, 'title': item['title'], 'channel': item['channel'], 'qa': r.stdout[-1200:]},
+              open(os.path.join(deliver, 'result.json'), 'w'), ensure_ascii=False)
+    print('RESULT', 'OK' if ok else 'QA FAILED', slug, flush=True)
+    return 0 if ok else 3
+
+
 def main(item_path, outdir):
     item = json.load(open(item_path, encoding='utf8'))
-    slug = re.sub(r'[^a-z0-9]+', '_', (item['channel'] + '_' + item.get('title', 'short')).lower())[:48].strip('_')
+    import unicodedata
+    slug = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFKD', item['channel'] + '_' + item.get('title', 'short')).encode('ascii', 'ignore').decode().lower())[:48].strip('_')
+    if item.get('look') == 'minimal' or (item['channel'] in ('nowmation', 'pribehobox') and item['beats'] and 'bg' in item['beats'][0]):
+        return main_minimal(item, outdir, slug)
     proj = os.path.abspath(os.path.join(outdir, 'proj')); os.makedirs(proj, exist_ok=True)
     json.dump([{'text': b['say'], 'say': b['tts']} if (b.get('tts') or '').strip() else b['say'] for b in item['beats']],
               open(os.path.join(proj, 'script.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)

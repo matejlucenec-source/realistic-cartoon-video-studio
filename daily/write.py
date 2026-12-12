@@ -134,8 +134,34 @@ GOALS = ['counting to five with apples', 'colours of the rainbow', 'big and smal
          'washing hands', 'brushing teeth', 'helping a friend', 'counting ducklings', 'day and night', 'the four seasons',
          'taking turns', 'kind words', 'counting stars', 'full and empty', 'in and out', 'loud and quiet', 'naming fruits']
 
+def batch_stories():
+    """StoryBox scripts written offline (owner pastes Gemini batches; daily/storybox_batch*.md). Each: (title, block text)."""
+    out = []
+    for f in sorted(os.listdir(HERE)):
+        if f.startswith('storybox_batch') and f.endswith('.md'):
+            txt = open(os.path.join(HERE, f), encoding='utf8').read()
+            for m in re.finditer(r'=== STORY \d+: (.+?) ===\n(.*?)(?=\n---|\n=== STORY|\Z)', txt, re.S):
+                out.append((m.group(1).strip(), m.group(2)))
+    return out
+
+
+BATCH_PROMPT = """Turn this finished children's story into the JSON plan of the system prompt. Keep every numbered SCRIPT line as one beat
+"say", word for word (drop nothing, add nothing). Use the [brackets] to choose each beat's "show" (set, animal, prop, text). title = the
+YOUTUBE TITLE line; hook_text = 3-5 words from line 1; cover_l1/cover_l2 = 2-3 friendly words each."""
+
+
 def write_story(cfg, day):
     done = done_subjects()
+    for title, block in batch_stories():
+        if title.lower() in done: continue
+        sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang='en')
+        item = parse_json(llm(sysmsg, BATCH_PROMPT + '\n\nSTORY: ' + title + '\n' + block))
+        lines = re.findall(r'^\d+\. (.+?) \[', block, re.M)
+        if lines and len(item.get('beats', [])) == len(lines):
+            for b, l in zip(item['beats'], lines): b['say'] = l.strip()   # the reviewed text wins over any model rewording
+        item.update(channel='storybox', lang='en', date=f'{day:%Y-%m-%d}', author='Gemini batch (owner) + Cloudflare AI picture plan',
+                    trend={'title': title, 'views': 0, 'wiki': ''}, sources=[])
+        return item
     goal = next((g for g in GOALS[day.toordinal() % len(GOALS):] + GOALS if g not in done), GOALS[0])
     sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang='en')
     sysmsg = sysmsg.replace('FACTS: use ONLY facts stated in the ARTICLE below', 'FACTS: only true, simple things a small child can learn')
@@ -186,12 +212,162 @@ def write(channel, day):
                 sources=[f'https://{src_lang}.wikipedia.org/wiki/' + urllib.parse.quote(title.replace(' ', '_'))])
     return item
 
+
+# ================= PAIR: one story, Nowmation (EN) + Príbehobox (SK), minimal-documentary look (owner, 2026-12-12) =================
+# Owner: "nech tam sú hlavne tie pokusy" + "jedno video vždy po anglicky aj slovensky" + any viral topic (history, what-if, animals).
+EXPERIMENTS = [
+    'Asch conformity experiments', 'Milgram experiment', 'Stanford prison experiment', 'Marshmallow experiment', 'Still face experiment',
+    'Rat Park', 'Behavioral sink', 'Bystander effect', 'Little Albert experiment', 'Robbers Cave experiment', 'Pygmalion effect',
+    'Hawthorne effect', 'Cognitive dissonance', 'Invisible gorilla test', 'Mere-exposure effect', 'Ultimatum game', 'Dunning–Kruger effect',
+    'Ben Franklin effect', 'Zeigarnik effect', 'IKEA effect', 'Endowment effect', 'Halo effect', 'Bobo doll experiment',
+    'Facial feedback hypothesis', 'Placebo', 'Randy Gardner (sleep)', 'Ringelmann effect', 'Hedonic treadmill', 'Learned helplessness',
+    'Super-chicken model', 'Pecking order', 'Mirror test', 'Capuchin monkey fairness experiment', 'Pavlovian conditioning',
+    'Superstition in the pigeon', 'Good Samaritan experiment', 'Harlow\'s monkeys', 'Loftus and Palmer', 'Misinformation effect',
+    'Spotlight effect', 'Choice overload', 'Decoy effect', 'Anchoring effect', 'Framing effect (psychology)', 'Broken windows theory',
+    'Wolves of Yellowstone', 'Clever Hans', 'Lazarus taxon', 'Pratfall effect', 'Benjamin Libet', 'Split-brain', 'Phineas Gage',
+    'Kitty Genovese', 'Sleep deprivation', 'Rosenhan experiment', 'Third Wave (experiment)', 'Blue eyes–brown eyes exercise']
+
+PAIR_SYSTEM = """You write ONE viral vertical Short (35-45 seconds) told twice: in English for the channel Nowmation and in Slovak for
+the Instagram channel Príbehobox. Look: calm, minimal, cinematic cartoon (soft characters with faces, dark lab with a spotlight or a
+night/dusk landscape), ONE word of caption at a time, a small badge top-left with one key fact, emotional piano.
+STORY SHAPE (like the best "experiment" reels):
+1. HOOK (sentence 1, 6-12 words): the paradox or the shocking result, mid-action ("You can see the right answer. And you still say the wrong one.").
+2. The experiment / event step by step: who, when, what they did (sentences 2-6), concrete and visual.
+3. The RESULT with a real number from the ARTICLE (badge shows it).
+4. A real QUOTE only if the ARTICLE contains it word for word (then copy it exactly into "quote_exact"), otherwise no quote.
+5. The TURN TO THE VIEWER (2-3 sentences): the same thing in YOUR life: work, school, love, family, phone, money. Second person.
+6. One SEND line naming a specific person ("Send this to the friend who never says no.").
+7. The LAST sentence flows back into the first sentence (loop). No subscribe/follow/like ask. Never "thanks for watching".
+RULES: 12-14 sentences, English 95-118 words in total, each sentence 4-16 words. Facts ONLY from the ARTICLE (numbers exactly as written);
+general common sense allowed for the "your life" part. Neutral wording about real people; no gore, no graphic animal suffering
+(say what happened calmly), no medical advice, no political sides.
+SCENE PLAN for every sentence (the renderer only knows these words):
+ bg: lab | dark | night | dusk | blood | room
+ cast: up to 2 groups: {{"who": person|mouse|cat|dog|monkey|bird|hen, "x": 0.1-0.9, "size": 0.6-1.3, "count": 1-9,
+        "color": orange|white|blue|green|pink|grey|brown|yellow|red|purple, "face": neutral|happy|sad|worried|scared|sleep|angry,
+        "do": idle|run|jump|shiver|peck|flap|nod|throw, "facing": 1|-1, "sit": true|false, "glow": true|false, "at": "a word of this sentence"}}
+ table: true when people sit at a table
+ props: up to 2: {{"kind": card|cage|bowl|water|door|button|bars|counter|phone|clock|coins|bulb|box|heart|eggs|bubble|quote, "x": 0.1-0.9,
+        "y": 0.45-0.72, "size": 0.6-1.4, "at": "a word"}} plus: counter {{"value": "75 %", "sub": "2 words"}}; bars {{"values": [4, 1],
+        "labels": ["..", ".."], "colors": ["red", "green"]}}; bubble {{"text": "max 6 chars", "over": 0, "color": "red|green|white"}};
+        door/cage {{"open": 1}}; phone {{"text": "Send"}}; quote {{"lines": ["2-4 short lines"], "author": "Name, year"}}
+ badge: {{"label": "1-3 words", "value": "max 12 characters", "color": "green|red|yellow|white", "at": "a word"}} on about half the sentences
+ cam: push | pull | still
+Use the main character (the person in the experiment = color orange) consistently; never the same bg+cast+props twice in a row.
+Return ONLY JSON:
+{{"subject": "...", "title_en": "<=60 chars", "title_sk": "<=60 chars", "kicker_en": "3-6 words", "kicker_sk": "3-6 words",
+ "cover_en": ["line 1", "line 2 (red)"], "cover_sk": ["..", ".."], "quote_exact": "" ,
+ "beats": [{{"say_en": "...", "say_sk": "...", "tts_sk": "", "bg": "...", "cast": [...], "table": false, "props": [...],
+            "badge": {{"label_en": "..", "label_sk": "..", "value_en": "..", "value_sk": "..", "color": "..", "at_en": "word", "at_sk": "slovo"}}, "cam": "push"}}],
+ "yt_desc_en": "2 sentences", "ig_caption_sk": "138-150 znakov + otázka", "ig_caption_en": "...", "tt_caption_en": "...",
+ "pinned_en": "one extra fact", "pinned_sk": "...", "hashtags_en": "#Shorts #psychology ...", "hashtags_sk": "#psychologia #zaujimavosti ..."}}
+SLOVAK: natural spoken Slovak written by a native speaker (correct cases and gender, no calques), 2nd person "ty", the hook as hard as
+English (not a translation of a soft line). tts_sk = the Slovak sentence spelled the way it is spoken whenever it has digits, years,
+foreign names, abbreviations or symbols (e.g. "1951" -> "tisíc deväťsto päťdesiat jeden", "Milgram" -> "milgram", "%" -> "percent");
+otherwise "". In tts_sk write years and numbers as separate words."""
+
+BG_OK = {'lab', 'dark', 'night', 'dusk', 'blood', 'room'}
+WHO_OK = {'person', 'mouse', 'rat', 'cat', 'dog', 'monkey', 'bird', 'hen', 'chicken'}
+KIND_OK = {'card', 'cage', 'bowl', 'water', 'door', 'button', 'bars', 'counter', 'phone', 'clock', 'coins', 'bulb', 'box', 'heart', 'eggs', 'bubble', 'quote'}
+
+
+def _clean_beat(b, lang, quote_ok):
+    out = {'say': (b.get('say_' + lang) or '').strip(), 'bg': b.get('bg') if b.get('bg') in BG_OK else 'dark', 'cam': b.get('cam', 'push')}
+    if lang == 'sk' and (b.get('tts_sk') or '').strip(): out['tts'] = b['tts_sk'].strip()
+    out['cast'] = [a for a in (b.get('cast') or [])[:2] if isinstance(a, dict) and a.get('who') in WHO_OK]
+    for a in out['cast']:
+        if a.get('at') and lang == 'sk': a.pop('at')   # the word is English; pop in shortly after the sentence starts instead
+    props = []
+    for p in (b.get('props') or [])[:2]:
+        if not isinstance(p, dict) or p.get('kind') not in KIND_OK: continue
+        if p['kind'] == 'quote' and not quote_ok: continue
+        p = dict(p)
+        if lang == 'sk' and p.get('at'): p.pop('at')
+        for k in ('text', 'sub', 'author'):
+            if isinstance(p.get(k + '_' + lang), str): p[k] = p[k + '_' + lang]
+        if p['kind'] == 'quote' and isinstance(p.get('lines_' + lang), list): p['lines'] = p['lines_' + lang]
+        props.append(p)
+    out['props'] = props
+    if b.get('table'): out['table'] = True
+    bd = b.get('badge') or {}
+    if bd.get('value_' + lang):
+        out['badge'] = {'label': bd.get('label_' + lang, ''), 'value': str(bd['value_' + lang])[:14], 'color': bd.get('color', 'yellow'),
+                        'at': bd.get('at_' + lang) or 0.2}
+    if not (out['cast'] or out['props'] or out.get('badge')): out['props'] = [{'kind': 'bulb', 'x': 0.5, 'y': 0.6, 'size': 0.8}]
+    return out
+
+
+def pick_pair_topic(day):
+    done = done_subjects()
+    if day.toordinal() % 3 != 2:   # two days of three: a famous experiment, one day: today's top trend
+        pool = [e for e in EXPERIMENTS if e.lower() not in done]
+        if pool: return pool[day.toordinal() % len(pool)], 0, 'en', 'experiment'
+    cands = [('en', t, v) for t, v in trends('en', day)]
+    cands = [c for c in cands if c[1].lower() not in done]
+    listing = '\n'.join(f'{t} ({v})' for _, t, v in cands[:30])
+    rules = ('A calm cartoon Short that tells a REAL experiment, historical moment, animal behaviour or "what would happen if" story '
+             'and turns it to the viewer\'s own life. Skip pure sports results, deaths of private people, porn, gore.')
+    pick = parse_json(llm(PICK.format(rules=rules), listing, 600))
+    hit = next((c for c in cands if c[1].lower() == pick.get('title', '').lower()), cands[0])
+    return hit[1], hit[2], 'en', 'trend'
+
+
+def write_pair(day):
+    title, views, src_lang, kind = pick_pair_topic(day)
+    text = article(src_lang, title)
+    if len(text) < 800: raise RuntimeError(f'article too short: {title}')
+    print(f'  pair subject: {title} ({kind}, {views} views)', flush=True)
+    plan = parse_json(llm(PAIR_SYSTEM, f'SUBJECT: {title}\n\nARTICLE ({src_lang}.wikipedia.org):\n{text}', 6000))
+    for attempt in range(3):
+        sents = '\n'.join(f'{i}. {b.get("say_en", "")}' for i, b in enumerate(plan['beats']))
+        bad = parse_json(llm(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}\n(Sentences that speak to the viewer about their own life are ok.)', 1500)).get('bad', [])
+        if not bad: break
+        if attempt == 2: raise RuntimeError('fact check still failing: ' + '; '.join(b.get('why', '') for b in bad)[:300])
+        fixed = {int(b['i']): b.get('fix', '') for b in bad if str(b.get('i', '')).isdigit()}
+        print(f'  fact check: {len(fixed)} sentence(s) rewritten', flush=True)
+        fix_list = '\n'.join(f'{i}. {f}' for i, f in fixed.items() if f)
+        sk = parse_json(llm('Translate each numbered English sentence into natural spoken Slovak (2nd person "ty", correct grammar). '
+                            'Return ONLY JSON {"sk": {"<number>": "slovak sentence"}}.', fix_list, 1200)).get('sk', {}) if fix_list else {}
+        for i in sorted(fixed, reverse=True):
+            if not 0 <= i < len(plan['beats']): continue
+            if fixed[i]:
+                plan['beats'][i]['say_en'] = fixed[i]; plan['beats'][i]['say_sk'] = sk.get(str(i), plan['beats'][i].get('say_sk', '')); plan['beats'][i]['tts_sk'] = ''
+            elif i not in (0, len(plan['beats']) - 1): plan['beats'].pop(i)
+    q = (plan.get('quote_exact') or '').strip().strip('"“”„')
+    quote_ok = bool(q) and q.lower()[:40] in text.lower()
+    items = {}
+    for lang, ch in (('en', 'nowmation'), ('sk', 'pribehobox')):
+        beats = [_clean_beat(b, lang, quote_ok) for b in plan['beats']]
+        beats = [b for b in beats if b['say']]
+        words = sum(len(b['say'].split()) for b in beats)
+        if not 60 <= words <= 125: raise RuntimeError(f'{lang}: {words} words (needs 60-125)')
+        if any(re.search(r'\b(subscribe|follow (us|for)|daj odber|sleduj nás)\b', b['say'], re.I) for b in beats): raise RuntimeError('CTA in script')
+        items[lang] = dict(channel=ch, lang=lang, look='minimal', topic_id=re.sub(r'\W+', '_', title.lower()), date=f'{day:%Y-%m-%d}',
+                           title=plan.get('title_' + lang) or title, kicker=plan.get('kicker_' + lang, ''), cover=plan.get('cover_' + lang) or [title],
+                           music={'mood': ['dark', 'tense', 'warm'][day.toordinal() % 3], 'seed': day.toordinal() % 997}, beats=beats,
+                           yt_desc=plan.get('yt_desc_en', '') if lang == 'en' else '', ig_caption=plan.get('ig_caption_' + lang, ''),
+                           tt_caption=plan.get('tt_caption_en', '') if lang == 'en' else plan.get('ig_caption_sk', ''),
+                           pinned_yt=plan.get('pinned_' + lang, ''), pinned_ig=plan.get('pinned_' + lang, ''), pinned_tt=plan.get('pinned_' + lang, ''),
+                           hashtags_yt=plan.get('hashtags_en', '#Shorts') if lang == 'en' else '', hashtags_ig=plan.get('hashtags_' + lang, ''),
+                           hashtags_tt=plan.get('hashtags_' + lang, ''), author='auto (Cloudflare AI)',
+                           trend={'title': title, 'views': views, 'wiki': src_lang},
+                           sources=[f'https://{src_lang}.wikipedia.org/wiki/' + urllib.parse.quote(title.replace(' ', '_'))])
+    return items
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('channel', choices=list(CHANNELS)); ap.add_argument('out'); ap.add_argument('--date')
     a = ap.parse_args()
     day = datetime.date.fromisoformat(a.date) if a.date else datetime.date.today()
     try:
-        item = write(a.channel, day - datetime.timedelta(days=1))   # yesterday's top list is the newest complete one
+        if a.channel in ('nowmation', 'pribehobox'):   # one story, two languages (cached so the second channel reuses it)
+            lang = 'en' if a.channel == 'nowmation' else 'sk'
+            cache = os.path.join('/tmp', f'pair_{day:%Y-%m-%d}.json')
+            if os.path.exists(cache): pair = json.load(open(cache, encoding='utf8'))
+            else:
+                pair = write_pair(day - datetime.timedelta(days=1)); json.dump(pair, open(cache, 'w', encoding='utf8'), ensure_ascii=False)
+            item = pair[lang]
+        else:
+            item = write(a.channel, day - datetime.timedelta(days=1))   # yesterday's top list is the newest complete one
     except Exception as e:
         print('WRITE FAILED:', e, flush=True); sys.exit(2)
     item['date'] = f'{day:%Y-%m-%d}'
