@@ -46,7 +46,7 @@
     "value": "2 / 3",
     "color": "red"
    },
-   "say": "Two out of three ordinary people gave a stranger the strongest electric shock. Just because someone told them to."
+   "say": "Two out of three ordinary people pressed the strongest shock button. Just because someone told them to."
   },
   {
    "bg": "room",
@@ -120,7 +120,7 @@
      "at": "student"
     }
    ],
-   "say": "The volunteer played the teacher. Behind a wall, a student answered questions."
+   "say": "The volunteer was the teacher. Behind a wall, a student answered questions."
   },
   {
    "bg": "lab",
@@ -169,7 +169,7 @@
     "color": "red",
     "at": "shock"
    },
-   "say": "For every mistake, the teacher gave him a shock. Each one stronger."
+   "say": "Every mistake meant a shock. Each one stronger."
   },
   {
    "bg": "lab",
@@ -236,7 +236,7 @@
      "at": "continue"
     }
    ],
-   "say": "When the teacher wanted to quit, the scientist said: please continue."
+   "say": "The teacher wanted to quit. The scientist said: please continue."
   },
   {
    "bg": "lab",
@@ -266,7 +266,7 @@
      "at": 0.1
     }
    ],
-   "say": "Twenty-six out of forty went to the very end: 450 volts."
+   "say": "Twenty-six of forty went all the way to 450 volts."
   },
   {
    "bg": "lab",
@@ -285,7 +285,7 @@
     "color": "green",
     "at": "actor"
    },
-   "say": "But the shocks were fake. The student was an actor. The volunteers did not know that."
+   "say": "But the shocks were fake. The student was an actor."
   },
   {
    "bg": "lab",
@@ -307,7 +307,7 @@
      "at": "boss"
     }
    ],
-   "say": "They were not bad people. They just obeyed someone who looked like the boss."
+   "say": "They were not bad people. They obeyed someone who looked like the boss."
   },
   {
    "bg": "room",
@@ -326,10 +326,10 @@
      "x": 0.7,
      "y": 0.69,
      "open": 1,
-     "at": "walks"
+     "at": "walk"
     }
    ],
-   "say": "Two out of three obeyed. Would you be the one who walks out?"
+   "say": "Two out of three obeyed. Would you walk out?"
   },
   {
    "bg": "dark",
