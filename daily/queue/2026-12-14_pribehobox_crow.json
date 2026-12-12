@@ -241,7 +241,7 @@
      "arc": 100
     }
    ],
-   "say": "Iný vynálezca dokonca postavil vranám automat: vrana hodí mincu a dostane oriešok."
+   "say": "Jeden vynálezca dokonca postavil vranám automat: vrana hodí mincu a dostane oriešok."
   },
   {
    "bg": "lab",
@@ -259,7 +259,7 @@
     "color": "red",
     "at": "nikdy"
    },
-   "say": "Vedci však hovoria, že na divokých vranách to on nikdy poriadne nevyskúšal."
+   "say": "Vedci však hovoria, že to na divokých vranách nikdy poriadne nevyskúšal."
   },
   {
    "bg": "lab",

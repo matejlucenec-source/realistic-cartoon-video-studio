@@ -32,13 +32,13 @@
      "kind": "button",
      "x": 0.55,
      "y": 0.69,
-     "at": "prúd"
+     "at": "prúdom"
     },
     {
      "kind": "bolt",
      "x": 0.78,
      "y": 0.55,
-     "at": "prúd"
+     "at": "prúdom"
     }
    ],
    "badge": {
@@ -46,7 +46,7 @@
     "value": "2 / 3",
     "color": "red"
    },
-   "say": "Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal."
+   "say": "Dvaja z troch obyčajných ľudí zasiahli cudzieho človeka najsilnejším prúdom. Len preto, že im to niekto prikázal."
   },
   {
    "bg": "room",

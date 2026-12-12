@@ -203,7 +203,7 @@
      "size": 1.4,
      "color": "blue",
      "label": "VODA",
-     "at": "water"
+     "at": "obyčajná"
     },
     {
      "kind": "bottle",
@@ -215,8 +215,7 @@
      "at": 0.7
     }
    ],
-   "say": "Two bottles to choose from: plain water, and water with the drug.",
-   "tts": "obyčajná"
+   "say": "A dve fľaše na výber: obyčajná voda a voda s drogou."
   },
   {
    "bg": "dusk",
@@ -400,6 +399,8 @@
   "Bruce K. Alexander et al. (1978), \"The effect of housing and gender on morphine self-administration in rats\", Psychopharmacology - https://link.springer.com/article/10.1007/BF00426903",
   "Bruce K. Alexander (2001), \"The Myth of Drug-Induced Addiction\" - https://www.brucekalexander.com/articles-speeches/rat-park/148-addiction-the-view-from-rat-park",
   "Smithsonian Magazine, \"What 'Rat Park' Taught Us About Addiction\" - https://www.smithsonianmag.com/history/what-rat-park-taught-us-about-addiction-180972551/",
+  "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
+  "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",
   "Petrie (1996), Addiction Research: replication attempt with mixed results",
   "Alexander, Coambs & Hadaway (1978), Psychopharmacology 58: 175-179",

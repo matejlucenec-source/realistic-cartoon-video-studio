@@ -26,7 +26,7 @@ OR, BL, GR = 'orange', 'blue', 'grey'
 
 MILGRAM = [
  B('Two out of three ordinary people gave a stranger the strongest electric shock. Just because someone told them to.',
-   'Dvaja z troch obyčajných ľudí pustili do cudzieho človeka najsilnejší prúd. Len preto, že im to niekto prikázal.', 'shock', 'prúd',
+   'Dvaja z troch obyčajných ľudí zasiahli cudzieho človeka najsilnejším prúdom. Len preto, že im to niekto prikázal.', 'shock', 'prúdom',
    bg='lab', table=True, cast=[{'who': 'person', 'x': 0.3, 'color': OR, 'face': 'worried', 'look': 0.6}],
    props=[{'kind': 'button', 'x': 0.55, 'y': 0.69, 'at': 'AT'}, {'kind': 'bolt', 'x': 0.78, 'y': 0.55, 'at': 'AT'}],
    badge={'label': ['Obeyed', 'Poslúchli'], 'value': '2 / 3', 'color': 'red'}),
@@ -76,7 +76,7 @@ RATPARK = [
  B('Toys, space, and lots of friends.', 'Hračky, miesto a kopa kamarátov.', 'Toys', 'Hračky',
    bg='dusk', cast=[{'who': 'mouse', 'x': 0.5, 'count': 6, 'color': 'white', 'face': 'happy', 'size': 0.7}],
    props=[{'kind': 'ball', 'x': 0.3, 'y': 0.69, 'size': 0.8, 'color': 'red', 'at': 'AT'}, {'kind': 'ball', 'x': 0.75, 'y': 0.69, 'size': 0.7, 'color': 'yellow', 'at': 'AT'}]),
- B('And the same two bottles: water, and the drug.', 'Two bottles to choose from: plain water, and water with the drug.', 'A dve fľaše na výber: obyčajná voda a voda s drogou.', 'water', 'obyčajná',
+ B('Two bottles to choose from: plain water, and water with the drug.', 'A dve fľaše na výber: obyčajná voda a voda s drogou.', 'water', 'obyčajná',
    bg='dusk', cast=[{'who': 'mouse', 'x': 0.5, 'count': 4, 'color': 'white', 'face': 'happy', 'size': 0.6}],
    props=[{'kind': 'bottle', 'x': 0.32, 'y': 0.69, 'size': 1.4, 'color': 'blue', 'label': ['WATER', 'VODA'], 'at': 'AT'}, {'kind': 'bottle', 'x': 0.68, 'y': 0.69, 'size': 1.4, 'color': 'purple', 'label': ['DRUG', 'DROGA'], 'at': 0.7}]),
  B('The park rats mostly left the drug alone. They drank the water.', 'Potkany v parku drogu takmer nepili. Pili obyčajnú vodu.', 'alone', 'nepili',
