@@ -67,6 +67,8 @@ jobs:
             if [ -n "$Q" ]; then ITEM="$Q"; echo "queue item $Q"
             else
               ITEM="out/${c}_item.json"
+              # owner 2026-12-12: AI-written shot plans do not match the words; Nowmation + Príbehobox only from reviewed queue items
+              if [ "$c" = "nowmation" ] || [ "$c" = "pribehobox" ]; then tg "ℹ️ $c: na dnes nie je pripravený scenár vo fronte (daily/queue). Pošli Claudovi ďalšie scenáre z Gemini."; echo "::endgroup::"; continue; fi
               if ! python3 daily/write.py "$c" "$ITEM" --date "$TODAY"; then tg "⚠️ $c: scenár sa dnes nepodarilo napísať (AI alebo kontrola faktov). Video nebude. Napíš Claudovi: doplň $c."; echo "::endgroup::"; continue; fi
             fi
             if python3 daily/build.py "$ITEM" "out/$c"; then
