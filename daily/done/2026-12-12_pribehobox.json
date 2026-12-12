@@ -1,0 +1,182 @@
+{
+ "subject": "The Game Awards 2026",
+ "angle": "Prezentácia víťazov a najzaujímavejších momentov",
+ "title": "Game Awards 2026: GTA VI dominovať osem cien",
+ "hook_text": "GTA VI dominuje!",
+ "cover_l1": "GTA VI",
+ "cover_l2": "dominuje",
+ "cover_prop": "trophy",
+ "beats": [
+  {
+   "say": "Grand Theft Auto VI ovládlo Game Awards 2026!",
+   "show": {
+    "set": "city",
+    "prop": "scroll",
+    "sticker": "",
+    "you": {
+     "pose": "point",
+     "expr": "wow"
+    },
+    "text": "GTA VI",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Ceremoniu hostoval Geoff Keighley v Los Angeles.",
+   "show": {
+    "set": "studio",
+    "prop": "mic",
+    "sticker": "",
+    "you": {
+     "pose": "present",
+     "expr": "happy"
+    },
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Hlavným prekvapením bolo, že GTA VI získalo deväť nominácií.",
+   "show": {
+    "set": "office",
+    "prop": "scale",
+    "sticker": "",
+    "you": {
+     "pose": "think",
+     "expr": "flat"
+    },
+    "text": "9",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Ale získalo osem ocenení, vrátane Game of the Year.",
+   "show": {
+    "set": "office",
+    "prop": "trophy",
+    "sticker": "",
+    "you": {
+     "pose": "up",
+     "expr": "grin"
+    },
+    "text": "8",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Oslávna výhra priniesla aj ocenenie Best Performance pre Manni L. Perez.",
+   "show": {
+    "set": "room",
+    "prop": "head",
+    "sticker": "",
+    "you": {
+     "pose": "point",
+     "expr": "smug"
+    },
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Manni L. Perez získal cenu za výkon.",
+   "show": {
+    "set": "bedroom",
+    "prop": "mic",
+    "sticker": "actor",
+    "you": {
+     "pose": "present",
+     "expr": "cool"
+    },
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Hra prehrala Ocarinu v kategórii Best Art Direction.",
+   "show": {
+    "set": "library",
+    "prop": "paintpot",
+    "sticker": "",
+    "you": {
+     "pose": "shrug",
+     "expr": "sad"
+    },
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Live stream sa šíril cez viac ako 20 čínskych platforiem.",
+   "show": {
+    "set": "plain",
+    "prop": "phone",
+    "sticker": "",
+    "you": {
+     "pose": "up",
+     "expr": "wow"
+    },
+    "text": "20+",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Hlasovanie: 10 % verejnosť, 90 % porota.",
+   "show": {
+    "set": "lab",
+    "prop": "scale",
+    "sticker": "",
+    "you": {
+     "pose": "think",
+     "expr": "think"
+    },
+    "text": "10%",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Takto GTA VI dokázalo, že ovládlo Game Awards 2026.",
+   "show": {
+    "set": "city",
+    "prop": "trophy",
+    "sticker": "",
+    "you": {
+     "pose": "point",
+     "expr": "wow"
+    },
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  }
+ ],
+ "yt_desc": "Grand Theft Auto VI získalo osem cien na Game Awards 2026. Sleduj najzaujímavejšie momenty ocenenia.",
+ "ig_caption": "Grand Theft Auto VI prekvapilo fanúšikov a získalo osem ocenení na Game Awards 2026, vrátane Game of the Year. Ktoré ocenenie ťa najviac prekvapilo?",
+ "tt_caption": "GTA VI získalo 8 cien na Game Awards 2026 – prekvapivé výsledky!",
+ "pinned_yt": "Grand Theft Auto VI ovládlo Game Awards 2026!",
+ "pinned_ig": "Grand Theft Auto VI ovládlo Game Awards 2026!",
+ "pinned_tt": "Grand Theft Auto VI ovládlo Game Awards 2026!",
+ "hashtags_yt": "#Shorts #GameAwards2026 #GTA6",
+ "hashtags_ig": "#GameAwards #GTA6 #Gaming",
+ "hashtags_tt": "#GameAwards #GTA6 #Gaming",
+ "channel": "pribehobox",
+ "lang": "sk",
+ "date": "2026-12-12",
+ "author": "auto (Cloudflare AI)",
+ "trend": {
+  "title": "The Game Awards 2026",
+  "views": 403393,
+  "wiki": "en"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/The_Game_Awards_2026"
+ ]
+}
