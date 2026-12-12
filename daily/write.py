@@ -297,6 +297,58 @@ def _clean_beat(b, lang, quote_ok):
     return out
 
 
+
+# ---- Slovak helpers: numbers as separate spoken words (the SK voice says "jedeň" in long compounds), plain-Slovak editor pass ----
+_SK1 = ['nula', 'jeden', 'dva', 'tri', 'štyri', 'päť', 'šesť', 'sedem', 'osem', 'deväť', 'desať', 'jedenásť', 'dvanásť', 'trinásť',
+        'štrnásť', 'pätnásť', 'šestnásť', 'sedemnásť', 'osemnásť', 'devätnásť']
+_SK10 = {2: 'dvadsať', 3: 'tridsať', 4: 'štyridsať', 5: 'päťdesiat', 6: 'šesťdesiat', 7: 'sedemdesiat', 8: 'osemdesiat', 9: 'deväťdesiat'}
+_SK100 = {1: 'sto', 2: 'dvesto', 3: 'tristo', 4: 'štyristo', 5: 'päťsto', 6: 'šesťsto', 7: 'sedemsto', 8: 'osemsto', 9: 'deväťsto'}
+
+
+def sk_number(n):
+    """integer -> Slovak words, each part a separate word ('tisíc deväťsto päťdesiat jeden')"""
+    if n < 20: return _SK1[n]
+    if n < 100: return _SK10[n // 10] + ('' if n % 10 == 0 else ' ' + _SK1[n % 10])
+    if n < 1000: return _SK100[n // 100] + ('' if n % 100 == 0 else ' ' + sk_number(n % 100))
+    if n < 1000000:
+        t = n // 1000
+        head = 'tisíc' if t == 1 else ('dvetisíc' if t == 2 else sk_number(t) + ' tisíc')
+        return head + ('' if n % 1000 == 0 else ' ' + sk_number(n % 1000))
+    m = n // 1000000
+    head = 'milión' if m == 1 else (sk_number(m) + (' milióny' if m < 5 else ' miliónov'))
+    return head + ('' if n % 1000000 == 0 else ' ' + sk_number(n % 1000000))
+
+
+def sk_tts(text):
+    """spell digits for the Slovak voice; % -> percent; keeps everything else"""
+    def num(m):
+        raw = m.group(0).replace(' ', ' ').replace(' ', '')
+        if ',' in raw or '.' in raw:
+            a, b = re.split(r'[.,]', raw, 1)
+            return (sk_number(int(a)) + (' celá ' if int(a) == 1 else ' celé ' if int(a) in (2, 3, 4) else ' celých ') + ' '.join(_SK1[int(d)] for d in b)) if a.isdigit() and b.isdigit() else raw
+        return sk_number(int(raw)) if raw.isdigit() and len(raw) < 10 else raw
+    t = re.sub(r'\d[\d  ]*(?:[.,]\d+)?', lambda m: num(m) + ' ', text)
+    return re.sub(r'\s+', ' ', t.replace('%', ' percent')).replace(' .', '.').replace(' ,', ',').strip()
+
+
+SK_EDITOR = """Si slovenský redaktor. Dostaneš očíslované vety videa. Prepíš KAŽDÚ vetu do prirodzenej hovorovej slovenčiny, akou hovorí
+normálny človek doma alebo v krčme: len bežné slová, ktoré pozná 99 % ľudí, správne pády a rody, žiadne knižné, zriedkavé ani doslova
+preložené slová (napr. nikdy "uklovať", "neklove"). Zachovaj význam, všetky čísla, mená a dĺžku vety (rovnaký počet slov ±2).
+Vráť IBA JSON {"sk": {"<číslo>": "veta"}}."""
+
+
+def sk_polish(beats):
+    lines = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(beats))
+    try:
+        fixed = parse_json(llm(SK_EDITOR, lines, 2000)).get('sk', {})
+    except Exception as e:
+        print('  sk editor skipped:', e, flush=True); return beats
+    for i, b in enumerate(beats):
+        new = (fixed.get(str(i)) or '').strip()
+        if new and abs(len(new.split()) - len(b['say'].split())) <= 4: b['say'] = new
+    return beats
+
+
 def pick_pair_topic(day):
     done = done_subjects()
     if day.toordinal() % 3 != 2:   # two days of three: a famous experiment, one day: today's top trend
@@ -339,6 +391,10 @@ def write_pair(day):
     for lang, ch in (('en', 'nowmation'), ('sk', 'pribehobox')):
         beats = [_clean_beat(b, lang, quote_ok) for b in plan['beats']]
         beats = [b for b in beats if b['say']]
+        if lang == 'sk':
+            beats = sk_polish(beats)
+            for b in beats:   # the SK voice needs every number as separate words
+                if re.search(r'\d', b['say']): b['tts'] = sk_tts(b.get('tts') or b['say']) if not re.search(r'\d', b.get('tts', '') or '') or not b.get('tts') else sk_tts(b['tts'])
         words = sum(len(b['say'].split()) for b in beats)
         if not 60 <= words <= 125: raise RuntimeError(f'{lang}: {words} words (needs 60-125)')
         if any(re.search(r'\b(subscribe|follow (us|for)|daj odber|sleduj nás)\b', b['say'], re.I) for b in beats): raise RuntimeError('CTA in script')
