@@ -261,7 +261,7 @@ Return ONLY JSON:
             "badge": {{"label_en": "..", "label_sk": "..", "value_en": "..", "value_sk": "..", "color": "..", "at_en": "word", "at_sk": "slovo"}}, "cam": "push"}}],
  "yt_desc_en": "2 sentences", "ig_caption_sk": "138-150 znakov + otázka", "ig_caption_en": "...", "tt_caption_en": "...",
  "pinned_en": "one extra fact", "pinned_sk": "...", "hashtags_en": "#Shorts #psychology ...", "hashtags_sk": "#psychologia #zaujimavosti ..."}}
-SLOVAK: natural spoken Slovak written by a native speaker (correct cases and gender, no calques), 2nd person "ty", the hook as hard as
+SLOVAK: natural spoken Slovak written by a native speaker (correct cases and gender, no calques), ONLY plain everyday words that 99 % of Slovaks use (never rare, bookish or literally translated words such as "uklovať", "neklove"; translate the MEANING of English idioms, not the words), 2nd person "ty", the hook as hard as
 English (not a translation of a soft line). tts_sk = the Slovak sentence spelled the way it is spoken whenever it has digits, years,
 foreign names, abbreviations or symbols (e.g. "1951" -> "tisíc deväťsto päťdesiat jeden", "Milgram" -> "milgram", "%" -> "percent");
 otherwise "". In tts_sk write years and numbers as separate words."""
