@@ -1,0 +1,27 @@
+::group::nowmation
+queue item daily/queue/2026-12-12_nowmation_capuchin.json
+13 sentences, 118 words, 43.0 s, 2.78 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/proj/audio/vo.wav
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 42.8, "words": 118}
+ 
+  0%|                                               | 0.00/139M [00:00<?, ?iB/s]
+ 11%|████▍                                  | 15.7M/139M [00:00<00:00, 164MiB/s]
+ 23%|████████▊                              | 31.3M/139M [00:00<00:00, 160MiB/s]
+ 34%|█████████████                          | 46.6M/139M [00:00<00:00, 151MiB/s]
+ 45%|█████████████████▌                     | 62.4M/139M [00:00<00:00, 157MiB/s]
+ 56%|█████████████████████▊                 | 77.4M/139M [00:00<00:00, 126MiB/s]
+ 65%|█████████████████████████▎             | 90.1M/139M [00:00<00:00, 126MiB/s]
+ 75%|██████████████████████████████▏         | 105M/139M [00:00<00:00, 133MiB/s]
+ 86%|██████████████████████████████████▍     | 119M/139M [00:00<00:00, 139MiB/s]
+ 96%|██████████████████████████████████████▎ | 133M/139M [00:01<00:00, 131MiB/s]
+100%|████████████████████████████████████████| 139M/139M [00:01<00:00, 136MiB/s]
+
+RESULT OK nowmation_monkeys_reject_unequal_pay_cucumber_vs
+::endgroup::
+::group::pribehobox
+queue item daily/queue/2026-12-12_pribehobox_capuchin.json
+13 sentences, 98 words, 50.1 s, 1.97 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/proj/audio/vo.wav
+13 sentences, 98 words, 45.5 s, 2.17 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/proj/audio/vo.wav
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/short.mp4", "qa_errors": [], "seconds": 45.6, "words": 98}
+ 
+RESULT OK pribehobox_opice_odmietli_nerovnu_mzdu_uhorka_vs
+::endgroup::
