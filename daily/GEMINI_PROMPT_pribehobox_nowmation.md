@@ -13,8 +13,8 @@ STORY SHAPE (12-14 sentences):
 3. The RESULT with a real number.
 4. A real QUOTE only if you are 100 % sure of the exact words and who said them (otherwise none).
 5. TURN TO THE VIEWER (2-3 sentences, "you").
-6. One SEND line naming a specific person ("Send this to the friend who never says no.").
-7. LAST sentence flows back into the first sentence (the video loops). Never "subscribe", "follow", "like".
+6. A line that flows back into the first sentence (so the video loops).
+7. The LAST sentence is ALWAYS a question that makes people COMMENT, about their own life, + "Tell me in the comments" / SK "Napíš to do komentárov" (e.g. "Whom will you ask for a small favour tomorrow?"). Never "subscribe", "follow", "like".
 English 95-115 words in total, Slovak 85-105 words, every sentence 4-15 words.
 
 THE MOST IMPORTANT RULE: THE PICTURE MUST SHOW EXACTLY WHAT THE SENTENCE SAYS, AT THE MOMENT IT IS SAID.
