@@ -1,0 +1,588 @@
+{
+ "slug": "apollo12_lightning_long",
+ "kind": "long",
+ "grade": "none",
+ "grate": 0.95,
+ "script": [
+  "Thirty-six and a half seconds after liftoff, lightning flashed down the side of a rocket carrying three men to the Moon.",
+  "About fifteen seconds later, it happened again.",
+  "Inside the spacecraft, warning lights came on all over the panel.",
+  "The commander, Pete Conrad, radioed: I don't know what happened here. We had everything in the world drop out.",
+  "Down in Houston, the numbers on the screens had turned into nonsense.",
+  "And the fix would come from one young controller who remembered an odd old test.",
+  "This is the story of Apollo 12, the second Moon landing, the one most people have forgotten.",
+  "It survived two lightning strikes, landed beside a robot that had waited on the Moon for two and a half years, and brought pieces of it home.",
+  "But first, it had to survive its first minute.",
+  "It was the fourteenth of November, nineteen sixty-nine, at the Kennedy Space Center in Florida.",
+  "Storms had passed through that morning, and low grey clouds still hung over the launch pad.",
+  "Among the crowd that came to watch was President Richard Nixon.",
+  "The crew were all Navy men.",
+  "Conrad was the commander. Dick Gordon flew the command module, Yankee Clipper. Alan Bean flew the lunar module, Intrepid.",
+  "At eleven twenty-two in the morning, the Saturn Five rose into the clouds.",
+  "Then lightning struck. The leading explanation is that the rocket and its exhaust trail made a path for electricity through the charged clouds.",
+  "The first strike knocked all three fuel cells, the spacecraft's main power sources, off line.",
+  "The second strike, at fifty-two seconds, knocked the guidance platform out of alignment.",
+  "Batteries kept the spacecraft alive, and the rocket kept flying.",
+  "But in Mission Control, the data was a jumble.",
+  "The man watching those numbers was John Aaron, the electrical systems officer, call sign EECOM.",
+  "Aaron had seen this exact jumble once before, in a ground test about a year earlier, when the power to one small box of electronics dropped.",
+  "That box was called the Signal Conditioning Equipment, or S. C. E.",
+  {
+   "text": "So Aaron told the flight director: try SCE to AUX.",
+   "say": "So Aaron told the flight director: try S. C. E. to aux."
+  },
+  "The call went up to the crew. Conrad was not even sure which switch they meant.",
+  "Alan Bean was. With a gloved finger, he flipped it to auxiliary, and the data came back.",
+  "The crew brought the fuel cells back on line, and Apollo 12 kept climbing all the way to orbit.",
+  "In orbit, Dick Gordon realigned the guidance platform by the stars, and Houston ran extra checks.",
+  "Everything passed. Apollo 12 was cleared for the Moon.",
+  "Five days after launch, Conrad and Bean undocked from Gordon in lunar orbit and flew Intrepid down.",
+  "Their target was not just a region. It was one spot, next to an old robot lander called Surveyor 3.",
+  "Surveyor 3 had touched down in the Ocean of Storms in April nineteen sixty-seven.",
+  "NASA wanted to prove a pinpoint landing, and to bring back robot parts to see what the Moon had done to them.",
+  "The crew did not want to land closer than about five hundred feet, so their engine would not blast dust over it.",
+  "Near the end, the planned spot looked too rough, so Conrad flew around a crater and set Intrepid down nearby.",
+  "In the end, Intrepid stood about five hundred and thirty-five feet from Surveyor, about one hundred sixty meters.",
+  "Conrad climbed down first. A short man, he poked fun at Neil Armstrong's famous line.",
+  "Whoopie! Man, that may have been a small one for Neil, but that's a long one for me.",
+  "Then came a setback.",
+  "While Bean was setting up the color TV camera, it pointed at the Sun for a few seconds.",
+  "Bean said: and it's pointing toward the Sun. That's bad.",
+  "The sunlight burned part of the camera's tube, and the live pictures were gone.",
+  "So the world saw Apollo 12 on the Moon mostly through the crew's photographs.",
+  "Conrad and Bean went outside twice.",
+  "They set up science instruments, collected rocks and drove core tubes into the soil.",
+  "And on the second moonwalk, they went to visit their neighbor.",
+  "Surveyor 3 sat on the slope of a small crater, exactly where it had landed thirty-one months before.",
+  "No astronauts had ever walked up to a spacecraft sent ahead of them, and no one has done it since.",
+  "Conrad used cutters to remove its television camera, its scoop and pieces of cable and tubing.",
+  "The camera alone weighed seventeen pounds, about eight kilograms.",
+  "Back in lunar orbit, Intrepid rejoined Dick Gordon, who had been circling alone in Yankee Clipper.",
+  "On the way home, they saw the Earth itself slide in front of the Sun.",
+  "On the twenty-fourth of November, Yankee Clipper splashed down in the Pacific, a few miles from the recovery ship U. S. S. Hornet.",
+  "The splashdown was rough. A film camera broke loose and hit Alan Bean on the forehead.",
+  "He was cut and dazed, and the capsule flipped upside down until its balloons turned it upright.",
+  "Then the crew went into quarantine, in case they had brought anything alive back from the Moon.",
+  "So what do we really know about Apollo 12, and what has grown in the retelling?",
+  "The lightning is completely real. Both strikes, at thirty-six and fifty-two seconds, are in the flight records.",
+  "So is the switch, and the call came from John Aaron. But he did not save the mission alone. Bean knew the switch, and a whole team checked the spacecraft.",
+  "Conrad's first words are on the tapes. The bet behind them, with a journalist who thought NASA scripted what astronauts said, comes from later retellings, and the details vary.",
+  "And then there is the most famous legend of all.",
+  "Back on Earth, scientists reported finding common mouth bacteria inside the Surveyor camera.",
+  "Headlines said that germs had survived two and a half years on the Moon.",
+  "But in two thousand eleven, a team including a former NASA planetary protection officer reviewed the old records and film.",
+  "The camera had not been handled in a fully sterile way, and they concluded the bacteria most likely came from people on Earth.",
+  "The claim never passed peer review. Today it is widely seen as contamination.",
+  "Apollo 12 is often called the forgotten Moon landing.",
+  "But it proved a crew could hit a chosen spot on another world, and that one memory of an old test could save a mission.",
+  "If you had been John Aaron, with seconds to decide, would you have trusted a memory from one old test? Tell me in the comments."
+ ],
+ "images": {
+  "liftoff2": {
+   "nasa": "S69-58883"
+  },
+  "launch": {
+   "nasa": "S69-58884"
+  },
+  "nixon": {
+   "nasa": "69PC0657"
+  },
+  "crew": {
+   "nasa": "7002297"
+  },
+  "walk": {
+   "nasa": "KSC-69PC-0663"
+  },
+  "insignia": {
+   "nasa": "S69-52336"
+  },
+  "firing": {
+   "nasa": "69P-856"
+  },
+  "mocr": {
+   "nasa": "S69-59525"
+  },
+  "lmview": {
+   "nasa": "as12-50-7328"
+  },
+  "site": {
+   "nasa": "S69-57076"
+  },
+  "ladder": {
+   "nasa": "as12-46-6726"
+  },
+  "tv": {
+   "nasa": "AS12-46-6780"
+  },
+  "core": {
+   "nasa": "as12-49-7286"
+  },
+  "magneto": {
+   "nasa": "6903633"
+  },
+  "surv": {
+   "nasa": "as12-48-7121"
+  },
+  "conradsurv": {
+   "nasa": "as12-48-7136"
+  },
+  "twocraft": {
+   "nasa": "as12-48-7099"
+  },
+  "footpad": {
+   "nasa": "as12-48-7110"
+  },
+  "gordon": {
+   "nasa": "6903572"
+  },
+  "eclipse": {
+   "nasa": "S80-37406"
+  },
+  "hornet": {
+   "nasa": "S69-22897"
+  },
+  "raft": {
+   "nasa": "S69-22271"
+  },
+  "mqf": {
+   "nasa": "6903665"
+  },
+  "rocks": {
+   "nasa": "s69-60424"
+  },
+  "beansuit": {
+   "nasa": "S69-58880"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "launch",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   2,
+   "firing",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Launch Control, 14 November 1969"
+  ],
+  [
+   4,
+   "mocr",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   "Mission Control, Houston"
+  ],
+  [
+   6,
+   "conradsurv",
+   "in",
+   [
+    0.45,
+    0.5
+   ],
+   1.25,
+   "Apollo 12"
+  ],
+  [
+   8,
+   "liftoff2",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   null
+  ],
+  [
+   9,
+   "walk",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Kennedy Space Center, Florida"
+  ],
+  [
+   11,
+   "nixon",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   "President Richard Nixon"
+  ],
+  [
+   12,
+   "insignia",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ],
+  [
+   13,
+   "crew",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.25,
+   "Conrad, Gordon, Bean"
+  ],
+  [
+   14,
+   "launch",
+   "up",
+   [
+    0.5,
+    0.35
+   ],
+   1.5,
+   "11:22 a.m."
+  ],
+  [
+   16,
+   "beansuit",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   19,
+   "mocr",
+   "left",
+   [
+    0.35,
+    0.5
+   ],
+   1.6,
+   null
+  ],
+  [
+   21,
+   "firing",
+   "in",
+   [
+    0.5,
+    0.35
+   ],
+   1.6,
+   null
+  ],
+  [
+   24,
+   "beansuit",
+   "in",
+   [
+    0.45,
+    0.3
+   ],
+   1.6,
+   "Alan Bean"
+  ],
+  [
+   26,
+   "lmview",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   29,
+   "site",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Ocean of Storms"
+  ],
+  [
+   31,
+   "footpad",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Surveyor 3"
+  ],
+  [
+   33,
+   "twocraft",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   36,
+   "ladder",
+   "down",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "19 November 1969"
+  ],
+  [
+   38,
+   "tv",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   42,
+   "core",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Alan Bean"
+  ],
+  [
+   44,
+   "magneto",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   45,
+   "surv",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Surveyor Crater"
+  ],
+  [
+   47,
+   "conradsurv",
+   "in",
+   [
+    0.55,
+    0.45
+   ],
+   1.5,
+   "Pete Conrad"
+  ],
+  [
+   50,
+   "gordon",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Yankee Clipper"
+  ],
+  [
+   51,
+   "eclipse",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ],
+  [
+   52,
+   "hornet",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Pacific Ocean, 24 November 1969"
+  ],
+  [
+   54,
+   "raft",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   55,
+   "mqf",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   "USS Hornet"
+  ],
+  [
+   56,
+   "liftoff2",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.5,
+   null
+  ],
+  [
+   58,
+   "mocr",
+   "right",
+   [
+    0.6,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   59,
+   "ladder",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.6,
+   null
+  ],
+  [
+   60,
+   "footpad",
+   "in",
+   [
+    0.45,
+    0.5
+   ],
+   1.5,
+   null
+  ],
+  [
+   61,
+   "rocks",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   null
+  ],
+  [
+   63,
+   "surv",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.5,
+   null
+  ],
+  [
+   65,
+   "conradsurv",
+   "left",
+   [
+    0.4,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   66,
+   "twocraft",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   68,
+   "mocr",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "conradsurv",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "l1": "THE ROBOT",
+  "l2": "WAITED.",
+  "kicker": "APOLLO 12"
+ },
+ "popisy": "# Apollo 12: lightning, SCE to AUX and Surveyor 3 (Quietly Legendary, long video, EN)\n\n## YouTube\n### Info\nSúbor: apollo12_lightning_long.mp4 · Miniatúra: thumbnail.png · Čas: 20:00 (Get New Infos) · Naplánuj v YouTube Studio: Viditeľnosť > Naplánovať. Dnešný Short o blesku (22:00) na toto video odkazuje, preto ho zverejni skôr.\n### Názov\nApollo 12: Struck by Lightning Twice, Then a Pinpoint Moon Landing\n### Popis\nApollo 12 was struck by lightning twice in its first minute, then landed next to a robot that had waited on the Moon for two and a half years. This is the forgotten second Moon landing: the strikes at 36 and 52 seconds, John Aaron's call \"SCE to AUX\", Alan Bean's switch, Pete Conrad's pinpoint landing beside Surveyor 3, the TV camera that burned out, the Surveyor parts the crew brought home, and the rough splashdown.\n\nAt the end: what we really know, and what grew in the retelling, including the famous \"microbe that survived on the Moon\" story that is now widely seen as contamination.\n\nSources:\n- NASA Apollo Flight Journal, The Apollo 12 lightning strike: https://www.nasa.gov/history/afj/ap12fj/a12-lightningstrike.html\n- NASA History, Apollo 12: The Pinpoint Mission: https://www.nasa.gov/history/apollo-12-the-pinpoint-mission/\n- NASA History, 55 Years Ago: Apollo 12 Makes a Pinpoint Landing on the Moon: https://www.nasa.gov/history/55-years-ago-apollo-12-makes-a-pinpoint-landing-on-the-moon\n- NASA SP-350, Apollo Expeditions to the Moon, ch. 12: https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-12-1.html\n- Apollo Lunar Surface Journal, Apollo 12 TV troubles: https://www.nasa.gov/wp-content/uploads/static/history/alsj/a12/a12.tvtrbls.html\n- NASA History, Three More Like Before: the recovery of Apollo 12: https://www.nasa.gov/history/50-years-ago-three-more-like-before-the-recovery-of-apollo-12\n- Space.com, Moon Microbe Mystery Finally Solved: https://www.space.com/11536-moon-microbe-mystery-solved-apollo-12.html\n\nPhotos (NASA, public domain):\n{CREDITS}\n\n#apollo12 #nasahistory #spacehistory #moonlanding\n### Tagy\napollo 12, apollo 12 lightning, sce to aux, john aaron, pete conrad, alan bean, dick gordon, surveyor 3, second moon landing, nasa history, space history, moon landing, apollo program, quietly legendary\n## YouTube: pripnutý komentár\n### Text\nThe pinpoint landing was not luck: the crew did not want to land closer than about 500 feet to Surveyor 3, so their engine would not blast dust over it. They ended up about 535 feet away, and Conrad still had to steer around a crater at the last moment because the planned spot looked too rough.\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Apollo Flight Journal (a12-lightningstrike); NASA History, Apollo 12: The Pinpoint Mission; NASA History, 55 Years Ago: Apollo 12 Makes a Pinpoint Landing; NASA SP-350 kap. 12; Apollo Lunar Surface Journal (TV troubles); NASA History, recovery of Apollo 12; Space.com, Moon Microbe Mystery Finally Solved; NPR (2019), the second Moon landing (stávka Conrada).\nFotky (public domain):\n{CREDITS}\n"
+}

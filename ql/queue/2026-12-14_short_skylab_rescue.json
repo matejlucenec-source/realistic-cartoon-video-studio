@@ -1,0 +1,184 @@
+{
+ "slug": "skylab_rescue_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "script": [
+  "America's first space station was baking at one hundred thirty degrees.",
+  "Its sun shield had ripped off during launch.",
+  "One solar wing was gone, the other stuck.",
+  "So NASA sent three astronauts up with a giant umbrella.",
+  "They opened it through a tiny airlock. The heat dropped.",
+  "But the station was still starving for power.",
+  "On day fourteen, Conrad and Kerwin went outside.",
+  "Kerwin cut the strap. The wing barely moved.",
+  "So both men grabbed a rope and pulled.",
+  "It snapped open so hard it sent them tumbling.",
+  "And Skylab came back to life."
+ ],
+ "images": {
+  "station": {
+   "nasa": "sl2-04-248"
+  },
+  "launch": {
+   "nasa": "S73-26912"
+  },
+  "array": {
+   "nasa": "sl2-001-120"
+  },
+  "crew": {
+   "nasa": "S73-24303"
+  },
+  "parasol": {
+   "nasa": "s73-26775"
+  },
+  "kerwin": {
+   "nasa": "s73-27562"
+  },
+  "art": {
+   "nasa": "S75-21432"
+  },
+  "eva": {
+   "nasa": "sl2-100-799"
+  },
+  "open": {
+   "nasa": "sl2-07-651"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "station",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   1,
+   "launch",
+   "up",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   "Skylab launch, 14 May 1973"
+  ],
+  [
+   2,
+   "array",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   3,
+   "crew",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.25,
+   "Kerwin, Conrad, Weitz"
+  ],
+  [
+   4,
+   "parasol",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "26 May 1973"
+  ],
+  [
+   5,
+   "station",
+   "left",
+   [
+    0.55,
+    0.5
+   ],
+   1.6,
+   null
+  ],
+  [
+   6,
+   "kerwin",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "7 June 1973"
+  ],
+  [
+   7,
+   "art",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Illustration"
+  ],
+  [
+   8,
+   "eva",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   9,
+   "open",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   10,
+   "open",
+   "out",
+   [
+    0.5,
+    0.5
+   ],
+   1.5,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "eva",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "l1": "ONE ROPE.",
+  "l2": "TWO MEN.",
+  "kicker": "SKYLAB 2"
+ },
+ "popisy": "# Skylab rescue (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: skylab_rescue_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 (Get New Infos) · Short odkazuje na dnešné dlhé video o Skylabe (20:00): po zverejnení daj odkaz na dlhé video do pripnutého komentára alebo cez \"Súvisiace video\".\n### Názov\nThe Spacewalk That Saved Skylab\n### Popis\nSkylab, America's first space station, was baking at 130°F with one solar wing gone. Two astronauts and one rope saved it. #Shorts #skylab #nasahistory #spacehistory\n## YouTube Shorts: pripnutý komentár\n### Text\nThe full story is in our long video about the Skylab rescue (link). One detail the Short skipped: the \"giant umbrella\" was about 22 by 24 feet, yet it was folded into a box only 8 inches square so it could go out through a scientific airlock.\n\n## Instagram\n### Info\nSúbor: skylab_rescue_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nSkylab lost its sun shield 63 seconds after launch and baked at 130°F. The fix: an umbrella, a 25-foot pole and one rope. Which job would you take?\n#skylab #nasahistory #spacehistory #spacestation #nasa\n\n## Instagram: pripnutý komentár\n### Text\nBefore the spacewalk, Paul Weitz tried to free the wing from the open hatch with a 10-foot pole while Joe Kerwin held his legs. The strap held. The full story is the long video on our YouTube channel.\n\n## TikTok\n### Info\nSúbor: skylab_rescue_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nAmerica's first space station was cooking at 130°F. One rope saved it.\n#skylab #nasahistory #spacehistory #spacestation\n\n## Zdroje a fotky\n### Info\nZdroje: NASA History, Skylab 2: We Can Fix Anything; NASA History, Skylab 2: First Repair Spacewalk; NASA History, 50 Years Ago: Skylab 2 astronauts deploy jammed solar array; Smithsonian NASM, Saving Skylab.\nFotky (public domain; maľba Paula Fjelda je označená ako ilustrácia):\n{CREDITS}\n",
+ "hook": "SPACE STATION AT 130°F",
+ "cta": "The full story is the long video on our channel."
+}
