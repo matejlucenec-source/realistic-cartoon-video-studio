@@ -18,7 +18,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true; pip install -q numpy
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY secret missing"; exit 1; fi
-          python3 daily/voice_samples/make.py | tee daily/voice_samples/log.txt
+          python3 daily/voice_samples/make.py 2>&1 | sed "s/AQ\.[A-Za-z0-9_.-]*/***/g; s/AIza[A-Za-z0-9_-]*/***/g" | tee daily/voice_samples/log.txt
           for f in daily/voice_samples/*.m4a; do
             [ -f "$f" ] && curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F audio=@"$f" -F caption="Hlas s emóciami: $(basename $f .m4a)" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendAudio" >/dev/null || true
           done
