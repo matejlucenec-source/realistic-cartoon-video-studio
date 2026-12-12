@@ -42,7 +42,26 @@ def llm(system, user, max_tokens=3500):
 def parse_json(txt):
     m = re.search(r'\{.*\}', txt, re.S)
     if not m: raise ValueError('no JSON in answer')
-    return json.loads(m.group(0))
+    raw = m.group(0)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        fixed = re.sub(r',\s*([}\]])', r'\1', raw)                         # trailing commas
+        fixed = re.sub(r'}\s*\n\s*{', '},\n{', fixed)                        # missing comma between objects
+        fixed = re.sub(r'"\s*\n\s*"', '",\n"', fixed)                        # missing comma between strings
+        return json.loads(fixed)
+
+
+def llm_json(system, user, max_tokens=3500, tries=3):
+    """ask, parse; on broken JSON ask again (models sometimes drop a comma in long answers)"""
+    last = None
+    for k in range(tries):
+        txt = llm(system, user if k == 0 else user + '\n\nIMPORTANT: answer with ONE complete, valid JSON object only (check every comma).', max_tokens)
+        try:
+            return parse_json(txt)
+        except Exception as e:
+            last = e; print(f'  broken JSON ({e}), asking again', flush=True)
+    raise RuntimeError(f'model kept returning broken JSON: {last}')
 
 # ---------- trends + article ----------
 SKIP = ('Main Page', 'Hlavná stránka', 'Special:', 'Špeciálne:', 'Wikipedia:', 'Wikipédia:', 'Portal:', 'File:', 'Deaths in', 'Úmrtia', 'List of', 'Zoznam')
@@ -155,7 +174,7 @@ def write_story(cfg, day):
     for title, block in batch_stories():
         if title.lower() in done: continue
         sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang='en')
-        item = parse_json(llm(sysmsg, BATCH_PROMPT + '\n\nSTORY: ' + title + '\n' + block))
+        item = llm_json(sysmsg, BATCH_PROMPT + '\n\nSTORY: ' + title + '\n' + block)
         lines = re.findall(r'^\d+\. (.+?) \[', block, re.M)
         if lines and len(item.get('beats', [])) == len(lines):
             for b, l in zip(item['beats'], lines): b['say'] = l.strip()   # the reviewed text wins over any model rewording
@@ -165,7 +184,7 @@ def write_story(cfg, day):
     goal = next((g for g in GOALS[day.toordinal() % len(GOALS):] + GOALS if g not in done), GOALS[0])
     sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang='en')
     sysmsg = sysmsg.replace('FACTS: use ONLY facts stated in the ARTICLE below', 'FACTS: only true, simple things a small child can learn')
-    item = parse_json(llm(sysmsg, f'LEARNING GOAL: {goal}\nWrite a gentle story Short for small children (no hook drama, a friendly question as the first line).'))
+    item = llm_json(sysmsg, f'LEARNING GOAL: {goal}\nWrite a gentle story Short for small children (no hook drama, a friendly question as the first line).')
     words = sum(len(b['say'].split()) for b in item['beats'])
     if not 65 <= words <= 125: raise RuntimeError(f'{words} words (needs 65-125)')
     item.update(channel='storybox', lang='en', date=f'{day:%Y-%m-%d}', author='auto (Cloudflare AI)', trend={'title': goal, 'views': 0, 'wiki': ''}, sources=[])
@@ -183,7 +202,7 @@ def write(channel, day):
     cands = [c for c in cands if c[1].lower() not in done]
     if not cands: raise RuntimeError('no trends')
     listing = '\n'.join(f'{tl}: {t} ({v})' for tl, t, v in cands[:30])
-    pick = parse_json(llm(PICK.format(rules=cfg['rules']), listing, 600))
+    pick = llm_json(PICK.format(rules=cfg['rules']), listing, 600)
     hit = next((c for c in cands if c[1].lower() == pick.get('title', '').lower()), cands[0])
     src_lang, title, views = hit
     text = article(src_lang, title)
@@ -191,10 +210,10 @@ def write(channel, day):
     print(f'  subject: {title} ({views} views, {src_lang}) angle: {pick.get("angle")}', flush=True)
     sysmsg = SYSTEM.format(rules=cfg['rules'], sets=', '.join(SETS), props=', '.join(PROPS), poses=', '.join(POSES), exprs=', '.join(EXPRS), lang=lang)
     user = f'SUBJECT: {title}\nSUGGESTED ANGLE: {pick.get("angle", "")}\nSUGGESTED HOOK: {pick.get("hook", "")}\n\nARTICLE ({src_lang}.wikipedia.org):\n{text}'
-    item = parse_json(llm(sysmsg, user))
+    item = llm_json(sysmsg, user)
     for attempt in range(3):
         sents = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(item['beats']))
-        bad = parse_json(llm(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}', 1500)).get('bad', [])
+        bad = llm_json(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}', 1500).get('bad', [])
         if not bad: break
         if attempt == 2: raise RuntimeError('fact check still failing after two fixes: ' + '; '.join(b.get('why', '') for b in bad)[:300])
         print(f'  fact check: {len(bad)} sentence(s) fixed', flush=True)
@@ -340,7 +359,7 @@ Vráť IBA JSON {"sk": {"<číslo>": "veta"}}."""
 def sk_polish(beats):
     lines = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(beats))
     try:
-        fixed = parse_json(llm(SK_EDITOR, lines, 2000)).get('sk', {})
+        fixed = llm_json(SK_EDITOR, lines, 2000).get('sk', {})
     except Exception as e:
         print('  sk editor skipped:', e, flush=True); return beats
     for i, b in enumerate(beats):
@@ -349,37 +368,52 @@ def sk_polish(beats):
     return beats
 
 
-def pick_pair_topic(day):
+def pick_pair_topic(day, attempt=0):
     done = done_subjects()
-    if day.toordinal() % 3 != 2:   # two days of three: a famous experiment, one day: today's top trend
+    if day.toordinal() % 3 != 2 or attempt > 0:   # experiments are the core ("hlavne pokusy"); a failed trend falls back to them   # two days of three: a famous experiment, one day: today's top trend
         pool = [e for e in EXPERIMENTS if e.lower() not in done]
-        if pool: return pool[day.toordinal() % len(pool)], 0, 'en', 'experiment'
+        if pool: return pool[(day.toordinal() + attempt * 7) % len(pool)], 0, 'en', 'experiment'
     cands = [('en', t, v) for t, v in trends('en', day)]
     cands = [c for c in cands if c[1].lower() not in done]
     listing = '\n'.join(f'{t} ({v})' for _, t, v in cands[:30])
     rules = ('A calm cartoon Short that tells a REAL experiment, historical moment, animal behaviour or "what would happen if" story '
              'and turns it to the viewer\'s own life. Skip pure sports results, deaths of private people, porn, gore.')
-    pick = parse_json(llm(PICK.format(rules=rules), listing, 600))
+    pick = llm_json(PICK.format(rules=rules), listing, 600)
     hit = next((c for c in cands if c[1].lower() == pick.get('title', '').lower()), cands[0])
     return hit[1], hit[2], 'en', 'trend'
 
 
 def write_pair(day):
-    title, views, src_lang, kind = pick_pair_topic(day)
+    last = None
+    for k in range(3):
+        try:
+            return _write_pair(day, k)
+        except Exception as e:
+            last = e; print(f'  pair attempt {k + 1} failed: {str(e)[:200]}', flush=True)
+    raise RuntimeError(f'3 subjects failed, last: {last}')
+
+
+def _write_pair(day, attempt):
+    title, views, src_lang, kind = pick_pair_topic(day, attempt)
     text = article(src_lang, title)
     if len(text) < 800: raise RuntimeError(f'article too short: {title}')
     print(f'  pair subject: {title} ({kind}, {views} views)', flush=True)
-    plan = parse_json(llm(PAIR_SYSTEM, f'SUBJECT: {title}\n\nARTICLE ({src_lang}.wikipedia.org):\n{text}', 6000))
+    plan = llm_json(PAIR_SYSTEM, f'SUBJECT: {title}\n\nARTICLE ({src_lang}.wikipedia.org):\n{text}', 6000)
     for attempt in range(3):
         sents = '\n'.join(f'{i}. {b.get("say_en", "")}' for i, b in enumerate(plan['beats']))
-        bad = parse_json(llm(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}\n(Sentences that speak to the viewer about their own life are ok.)', 1500)).get('bad', [])
+        bad = llm_json(CHECK, f'ARTICLE:\n{text}\n\nSENTENCES:\n{sents}\n(Sentences that speak to the viewer about their own life are ok.)', 1500).get('bad', [])
         if not bad: break
-        if attempt == 2: raise RuntimeError('fact check still failing: ' + '; '.join(b.get('why', '') for b in bad)[:300])
+        if attempt == 2:
+            idx = sorted({int(b['i']) for b in bad if str(b.get('i', '')).isdigit()}, reverse=True)
+            if any(i in (0, len(plan['beats']) - 1) for i in idx): raise RuntimeError('fact check failing on the hook/loop line: ' + '; '.join(b.get('why', '') for b in bad)[:300])
+            for i in idx:
+                if 0 <= i < len(plan['beats']): plan['beats'].pop(i)
+            print(f'  fact check: dropped {len(idx)} unsupported sentence(s)', flush=True); break
         fixed = {int(b['i']): b.get('fix', '') for b in bad if str(b.get('i', '')).isdigit()}
         print(f'  fact check: {len(fixed)} sentence(s) rewritten', flush=True)
         fix_list = '\n'.join(f'{i}. {f}' for i, f in fixed.items() if f)
-        sk = parse_json(llm('Translate each numbered English sentence into natural spoken Slovak (2nd person "ty", correct grammar). '
-                            'Return ONLY JSON {"sk": {"<number>": "slovak sentence"}}.', fix_list, 1200)).get('sk', {}) if fix_list else {}
+        sk = llm_json('Translate each numbered English sentence into natural spoken Slovak (2nd person "ty", correct grammar). '
+                            'Return ONLY JSON {"sk": {"<number>": "slovak sentence"}}.', fix_list, 1200).get('sk', {}) if fix_list else {}
         for i in sorted(fixed, reverse=True):
             if not 0 <= i < len(plan['beats']): continue
             if fixed[i]:
