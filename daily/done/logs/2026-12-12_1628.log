@@ -1,0 +1,23 @@
+::group::nowmation
+  llm @cf/openai/gpt-oss-120b: 982 chars
+  pair subject: Don McLean (trend, 393476 views)
+  llm @cf/openai/gpt-oss-120b: 5758 chars
+WRITE FAILED: Expecting ',' delimiter: line 218 column 6 (char 5450)
+::endgroup::
+::group::pribehobox
+  llm @cf/openai/gpt-oss-120b: 755 chars
+  pair subject: Ansel Adams (trend, 76483 views)
+  llm @cf/openai/gpt-oss-120b: 9834 chars
+  llm @cf/openai/gpt-oss-120b: 304 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 121 chars
+  llm @cf/openai/gpt-oss-120b: 284 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 132 chars
+  llm @cf/openai/gpt-oss-120b: 281 chars
+WRITE FAILED: fact check still failing: The phrase "greater ambition" is not stated in the article; the article only mentions he returned alone with a tripod and better cameras.
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b: 3642 chars
+WRITE FAILED: Expecting ',' delimiter: line 152 column 6 (char 3534)
+::endgroup::
