@@ -82,6 +82,8 @@ jobs:
               T=$(python3 -c "import json;print(json.load(open('out/$c/result.json'))['title'])")
               S=$(python3 -c "import json;print(json.load(open('$ITEM')).get('trend',{}).get('title',''))")
               echo "$TODAY | $c | $T | $S" >> daily/done/log.txt
+              mkdir -p daily/done/review && for k in out/$c/proj/kontrola.jpg; do [ -f "$k" ] && ffmpeg -v error -y -i "$k" -vf scale=1200:-1 -q:v 5 "daily/done/review/${TODAY}_${c}.jpg"; done
+              ffmpeg -v error -y -i out/$c/*.mp4 -t 60 -ac 1 -ar 16000 -b:a 32k "daily/done/review/${TODAY}_${c}.mp3" 2>/dev/null || true
               [ -n "$Q" ] && git mv "$Q" daily/done/ || cp "$ITEM" "daily/done/${TODAY}_${c}.json"
             else
               if [ -f "out/$c/sk_kontrola.txt" ]; then tg "🛑 $c: slovenčina neprešla kontrolou, video som nevyrobil. Chyby a opravy: $(head -c 3000 "out/$c/sk_kontrola.txt") — Pošli to Claudovi, opraví scenár."; else
