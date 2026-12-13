@@ -1,0 +1,169 @@
+{
+ "slug": "sts49_intelsat_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "script": [
+  "Three astronauts caught a four-and-a-half-ton satellite with their hands.",
+  "May 1992. Space Shuttle Endeavour was on its very first flight.",
+  "Its target, Intelsat Six, had been stuck in a useless orbit for over two years.",
+  "Pierre Thuot stood on the robot arm and tried to latch on to it.",
+  "Twice, the capture bar wouldn't hold.",
+  "So the crew and Houston tried something new.",
+  "For the first time, three astronauts went outside together.",
+  "Thuot, Hieb and Akers grabbed the satellite together. Six hands.",
+  "They pulled it in, attached a new rocket motor, and sent it on its way.",
+  "And that's how, on the third try,"
+ ],
+ "images": {
+  "hold": {
+   "nasa": "s49-91-026"
+  },
+  "rollout": {
+   "nasa": "9255001"
+  },
+  "window": {
+   "nasa": "9259496"
+  },
+  "arm": {
+   "nasa": "9257762"
+  },
+  "pool": {
+   "nasa": "s92-35764"
+  },
+  "capture": {
+   "nasa": "s49-91-020"
+  },
+  "chores": {
+   "nasa": "s49-91-029"
+  },
+  "release": {
+   "nasa": "s49-91-056"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "hold",
+   "in",
+   [
+    0.5,
+    0.55
+   ],
+   1.3,
+   "13 May 1992"
+  ],
+  [
+   1,
+   "rollout",
+   "up",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   "Endeavour, first flight"
+  ],
+  [
+   2,
+   "window",
+   "in",
+   [
+    0.4,
+    0.45
+   ],
+   1.35,
+   "Intelsat VI"
+  ],
+  [
+   3,
+   "arm",
+   "in",
+   [
+    0.47,
+    0.4
+   ],
+   1.5,
+   "Pierre Thuot"
+  ],
+  [
+   4,
+   "window",
+   "out",
+   [
+    0.5,
+    0.5
+   ],
+   1.15,
+   "After the second try"
+  ],
+  [
+   5,
+   "pool",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Stand-ins rehearse in a pool, 12 May 1992"
+  ],
+  [
+   6,
+   "capture",
+   "in",
+   [
+    0.3,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   7,
+   "chores",
+   "up",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   "Hieb, Akers, Thuot"
+  ],
+  [
+   8,
+   "release",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.35,
+   null
+  ],
+  [
+   9,
+   "hold",
+   "in",
+   [
+    0.5,
+    0.55
+   ],
+   1.15,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "hold",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "l1": "SIX HANDS.",
+  "l2": "ONE SATELLITE.",
+  "kicker": "STS-49"
+ },
+ "hook": "CAUGHT BY HAND",
+ "cta": null,
+ "popisy": "# Astronauts caught a satellite by hand (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: sts49_intelsat_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nThe Astronauts Who Caught a Satellite by Hand\n### Popis\nIn May 1992, on Endeavour's first flight, three astronauts went outside together for the first time and caught the 4.5-ton Intelsat VI with their hands.\n\nSources: NASA Image and Video Library captions STS049-91-026, STS049-91-020, S92-35764; NASA Armstrong (Dryden) STS-49 landing release EC92-05165.\n#Shorts #nasahistory #spacehistory #astronaut\n## YouTube Shorts: pripnutý komentár\n### Text\nThe day before the third try, three other astronauts tested the plan in a giant pool in Houston: could three spacesuits even fit in Endeavour's airlock at once? They could. Which part would you have been most nervous about?\n\n## Instagram\n### Info\nSúbor: sts49_intelsat_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nTwo tries with a capture bar failed. On the third, three astronauts grabbed a 4.5-ton satellite with six hands. Would you have gone out there?\n#nasahistory #spacehistory #astronaut #nasa #space\n\n## Instagram: pripnutý komentár\n### Text\nThe day before, three other astronauts rehearsed the grab in NASA's training pool in Houston to check that three suits fit in the airlock.\n\n## TikTok\n### Info\nSúbor: sts49_intelsat_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThey caught a 4.5-ton satellite. By hand. Six hands, actually.\n#nasahistory #spacehistory #astronaut #space\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Image and Video Library (STS049-91-026, STS049-91-020, STS049-91-056, S92-35764 captions); NASA Armstrong Flight Research Center, STS-49 landing (EC92-05165).\nFotky (NASA, public domain):\n{CREDITS}\n"
+}
