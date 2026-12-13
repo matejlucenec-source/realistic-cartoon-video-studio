@@ -1,0 +1,30 @@
+::group::nowmation
+queue item daily/queue/2026-12-13_nowmation_marshmallow.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 46.7, "words": 125}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_the_marshmallow_test_twist_it_was_neve
+::endgroup::
+::group::pribehobox
+queue item daily/queue/2026-12-13_pribehobox_marshmallow.json
+SK gate models: gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts,gemma-4-26b-a4b-it,gemma-4-31b-it,gemini-flash-latest,gemini-flash-lite-latest,gemini-pro-latest,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.5-flash-image,gemini-3-flash-preview,gemini-3.1-pro-preview,gemini-3.1-pro-preview-customtools,gemini-3.1-flash-lite-preview,gemini-3.1-flash-lite,gemini-3-pro-image-preview,gemini-3-pro-image,nano-banana-pro-preview,gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-nano-banana-2.1,gemini-nano-banana-3,gemini-3.5-flash,gemini-3.5-flash-lite,ge
+SK gate gemini-3.5-flash unavailable: HTTP Error 503: Service Unavailable
+SK gate gemini-2.5-flash unavailable: HTTP Error 404: Not Found
+SK gate gemini-flash-latest unavailable: HTTP Error 429: Too Many Requests
+SK gate gemini-3.5-flash unavailable: HTTP Error 503: Service Unavailable
+SK gate gemini-2.5-flash unavailable: HTTP Error 404: Not Found
+SK gate OK
+Gemini voice failed, falling back to Chirp: Gemini TTS failed: studio gemini-2.5-flash-preview-tts: 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | studio gemini-2.5-flash-tts: 404 {   "error": {     "code": 404,     "message
+13 sentences, 113 words, 52.7 s, 2.16 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/proj/audio/vo.wav
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/short.mp4", "qa_errors": [], "seconds": 52.7, "words": 113}
+ 
+RESULT OK pribehobox_cukrikovy_test_deti_nemali_slabu_volu
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+WRITE FAILED: no model answered: HTTP Error 400: Bad Request
+::endgroup::
