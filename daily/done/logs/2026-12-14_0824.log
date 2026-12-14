@@ -1,0 +1,57 @@
+::group::nowmation
+queue item daily/queue/2026-12-14_nowmation_crow.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 36.9, "words": 115}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_the_girl_who_gets_gifts_from_crows
+::endgroup::
+::group::pribehobox
+queue item daily/queue/2026-12-14_pribehobox_crow.json
+SK gate models: gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts,gemma-4-26b-a4b-it,gemma-4-31b-it,gemini-flash-latest,gemini-flash-lite-latest,gemini-pro-latest,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.5-flash-image,gemini-3-flash-preview,gemini-3.1-pro-preview,gemini-3.1-pro-preview-customtools,gemini-3.1-flash-lite-preview,gemini-3.1-flash-lite,gemini-3-pro-image-preview,gemini-3-pro-image,nano-banana-pro-preview,gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-nano-banana-2.1,gemini-nano-banana-3,gemini-3.5-flash,gemini-3.5-flash-lite,ge
+SK gate OK
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/short.mp4", "qa_errors": [], "seconds": 40.0, "words": 102}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK pribehobox_dievcatko_ktoremu_vrany_nosia_darceky
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b: 4675 chars
+ok out/storybox_item.json Count to 3 with Duck and the Ducklings
+  $ python3 voice.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --lang en --grate 1.0 --voice en-US-Chirp3-HD-Aoede
+13 sentences, 72 words, 27.4 s, 2.66 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/audio/vo.wav
+  prop drawn: blue pond with green lily pads
+  prop drawn: Mama Duck smiling
+  prop drawn: yellow duckling behind a lily pad
+  prop drawn: duckling waddling happily
+  prop drawn: tall reeds
+  prop drawn: two ducklings swimming out of reeds
+  prop drawn: second duckling joins the first
+  prop picture HTTP 400 b'{"errors":[{"message":"AiError: AiError: Input prompt contains NSFW content. (2330a229-aaf2-4d52-8f88-d8170396083e)","code":8007}],"success":false,"result":{},"messages":[]}'
+  prop drawn: smooth grey rock
+  prop drawn: third duckling hops out from behind the rock
+  prop drawn: three ducklings standing in a neat row
+  prop drawn: Mama Duck hugging all three ducklings
+  prop drawn: numbers 1, 2, and 3 float gently above the pond
+  prop drawn: duck and three ducklings waving goodbye
+  $ python3 render.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --out short.mp4
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/short.mp4  27.4 s  1080x1920  rendered in 94s
+KONTROLA: NEPRESLA
+
+hlas: 72 slov, 2.66 slov/s (limit 2.9)
+scen: 14, roznych zostav: 2, scen bez kresleneho rekvizitu: 0, plochych tvarov: 0/36
+video: 1080x1920, 27.3 s
+opakovane obrazy vo videu: 0/12 (0%)
+najdlhsie miesto bez pohybu: 0.2 s (pri 0.4 s)
+slučka Shortu: skok koniec->zaciatok 15.9 (bezny krok 3.3)
+pozri si: /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/review/kontrola.jpg (zaber kazde 2 s)
+
+CHYBA  ta ista zostava sceny sa opakuje 11x (duck); max 3x
+CHYBA  malo roznych scen: 2 z 14 (treba aspon 60 % roznych)
+ 
+  prop drawn: duck
+  $ python3 cover.py --l1 Counting Fun --l2 Ducklings --items /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/cover_items.json --nohost --bg #10002b --glo
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/cover_vertical.png
+RESULT QA FAILED storybox_count_to_3_with_duck_and_the_ducklings
+::endgroup::
