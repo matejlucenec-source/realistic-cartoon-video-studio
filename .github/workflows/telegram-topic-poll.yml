@@ -1,6 +1,7 @@
+
 name: Telegram topic selection
 
-"on":
+on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -16,10 +17,14 @@ concurrency:
 jobs:
   poll:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           ref: main
+
       - name: Process Telegram topic selection
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -28,4 +33,5 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: main
           TARGET_WORKFLOW: make-daily.yml
+
         run: python3 daily/telegram_topic_poll.py
