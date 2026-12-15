@@ -1,0 +1,59 @@
+::group::nowmation
+No queue item for nowmation. Starting AI script generation...
+Using exact Telegram-selected topic: Anna's Archive
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 5973 chars
+  llm @cf/openai/gpt-oss-120b: 392 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 104 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 1 failed: en: 7 sentences (needs 12-14)
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4646 chars
+  llm @cf/openai/gpt-oss-120b: 666 chars
+  fact check: 2 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 234 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  pair attempt 2 failed: en: 5 sentences (needs 12-14)
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 6805 chars
+  llm @cf/openai/gpt-oss-120b: 250 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 115 chars
+  llm @cf/openai/gpt-oss-120b: 327 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 116 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  pair attempt 3 failed: en: 7 sentences (needs 12-14)
+WRITE FAILED: 3 subjects failed, last: en: 7 sentences (needs 12-14)
+::endgroup::
+::group::pribehobox
+No queue item for pribehobox. Starting AI script generation...
+Using exact Telegram-selected topic: Anna's Archive
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 3862 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 1 failed: en: 4 sentences (needs 12-14)
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 3866 chars
+  llm @cf/openai/gpt-oss-120b: 257 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 100 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 2 failed: en: 5 sentences (needs 12-14)
+  owner-selected topic: Anna's Archive (en)
+  pair subject: Anna's Archive (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 6585 chars
+  llm @cf/openai/gpt-oss-120b: 225 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 252 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 200 chars
+  pair attempt 3 failed: fact check failing on the hook/loop line: The sentence makes a claim about searching the entire internet and hitting paywalls, which is not mentioned in the article.
+WRITE FAILED: 3 subjects failed, last: fact check failing on the hook/loop line: The sentence makes a claim about searching the entire internet and hitting paywalls, which is not mentioned in the article.
+::endgroup::
