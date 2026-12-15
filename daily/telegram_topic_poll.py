@@ -1,4 +1,3 @@
-
 def main():
     required = [
         "TELEGRAM_BOT_TOKEN",
@@ -41,16 +40,24 @@ def main():
         print("No new Telegram button clicks.")
         return
 
+    # Hneď povieme Telegramu, že tieto kliky sme prevzali.
+    maxid = max(u["update_id"] for u in updates) + 1
+    telegram(
+        "getUpdates",
+        {
+            "offset": maxid,
+            "timeout": 0,
+            "allowed_updates": json.dumps(["callback_query"]),
+        },
+    )
+
     state = (
         json.loads(STATE.read_text(encoding="utf-8"))
         if STATE.exists()
         else {"topics": []}
     )
 
-    maxid = offset
-
     for update in updates:
-        maxid = max(maxid, update["update_id"] + 1)
         cb = update.get("callback_query")
 
         if not cb:
@@ -130,9 +137,3 @@ def main():
         except Exception as error:
             print("ERROR dispatching video:", error)
             send_message(chat_id, "❌ Nepodarilo sa spustiť výrobu: " + str(error))
-
-        telegram("getUpdates", {
-        "offset": maxid,
-        "timeout": 0,
-        "allowed_updates": json.dumps(["callback_query"]),
-    })
