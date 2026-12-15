@@ -1,0 +1,28 @@
+::group::nowmation
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b: 2166 chars
+ok out/storybox_item.json Count to 3 with Duck and the Ducklings
+  $ python3 voice.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --lang en --grate 1.0 --voice en-US-Chirp3-HD-Aoede
+  0%|                                               | 0.00/139M [00:00<?, ?iB/s] 19%|███████▍                               | 26.6M/139M [00:00<00:00, 279MiB/s] 38%|██████████████▉                        | 53.2M/139M [00:00<00:00, 248MiB/s] 56%|█████████████████████▋                 | 77.1M/139M [00:00<00:00, 227MiB/s] 71%|███████████████████████████▊           | 99.0M/139M [00:00<00:00, 202MiB/s] 87%|██████████████████████████████████▉     | 121M/139M [00:00<00:00, 211MiB/s]100%|████████████████████████████████████████| 139M/139M [00:00<00:00, 221MiB/s]
+6 sentences, 37 words, 14.9 s, 2.56 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/audio/vo.wav
+  $ python3 render.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --out short.mp4
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/short.mp4  14.8 s  1080x1920  rendered in 35s
+KONTROLA: NEPRESLA
+
+hlas: 37 slov, 2.57 slov/s (limit 2.9)
+scen: 7, roznych zostav: 6, scen bez kresleneho rekvizitu: 0, plochych tvarov: 0/20
+video: 1080x1920, 14.7 s
+opakovane obrazy vo videu: 0/5 (0%)
+najdlhsie miesto bez pohybu: 0.4 s (pri 2.3 s)
+slučka Shortu: skok koniec->zaciatok 14.4 (bezny krok 2.5)
+pozri si: /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/review/kontrola.jpg (zaber kazde 2 s)
+
+CHYBA  Short ma 37 slov, ma mat 65-125 (25-45 s, cieľ 30-40 s; --explainer60 len so suhlasom majitela)
+CHYBA  Short ma 14.7 s, ma mat 25-45 s (ciel 30-40 s)
+ 
+  prop drawn: sea
+  $ python3 cover.py --l1 Ducklings Hide --l2 Count Together --items /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/cover_items.json --nohost --bg #10002
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/cover_vertical.png
+RESULT QA FAILED storybox_count_to_3_with_duck_and_the_ducklings
+::endgroup::
