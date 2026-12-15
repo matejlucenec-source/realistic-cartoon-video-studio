@@ -1,3 +1,4 @@
+
 name: Daily free Shorts (Nowmation, Príbehobox, StoryBox)
 
 # Owner, 2026-12-12: every day, free, also when Claude has no limit left. For each channel: a reviewed item from daily/queue/
@@ -91,12 +92,6 @@ jobs:
             fi
             echo "::endgroup::"
           done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: daily-shorts
-          path: out/*/
-          retention-days: 14
       - name: Save log
         if: always()
         run: |
