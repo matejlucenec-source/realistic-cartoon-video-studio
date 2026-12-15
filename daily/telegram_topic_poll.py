@@ -131,4 +131,8 @@ def main():
             print("ERROR dispatching video:", error)
             send_message(chat_id, "❌ Nepodarilo sa spustiť výrobu: " + str(error))
 
-    save_offset(maxid)
+        telegram("getUpdates", {
+        "offset": maxid,
+        "timeout": 0,
+        "allowed_updates": json.dumps(["callback_query"]),
+    })
