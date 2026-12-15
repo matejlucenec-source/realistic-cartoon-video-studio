@@ -7,43 +7,10 @@
       "views": 45489,
       "kind": "trend",
       "id": "8e11abc380",
-      "angle": "Ako ChatGPT mení spôsob, akým komunikujeme a učíme sa v digitálnom veku.",
-      "why": "Vysoký záujem, vizuálne možnosti ukázať rozhranie a praktické dopady na každodenný život.",
+      "angle": "Ako ChatGPT mení spôsob, akým komunikujeme a riešime problémy v každodennom živote.",
+      "why": "Vysoký záujem, vizuálne možné animácie AI rozhrania a praktické poučenie o digitálnej gramotnosti.",
       "summary": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text ",
       "source": "https://en.wikipedia.org/wiki/ChatGPT"
-    },
-    {
-      "title": "Ansel Adams",
-      "lang": "en",
-      "views": 67748,
-      "kind": "trend",
-      "id": "1d3756f7b9",
-      "angle": "Prečo Ansel Adamsova technika čiernobielej fotografie odhalila neviditeľnú krásu amerických národných parkov.",
-      "why": "Silný vizuálny príbeh, univerzálny záujem o fotografiu a prírodu, spoľahlivé zdroje.",
-      "summary": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f",
-      "source": "https://en.wikipedia.org/wiki/Ansel_Adams"
-    },
-    {
-      "title": "G20",
-      "lang": "en",
-      "views": 107176,
-      "kind": "trend",
-      "id": "947cb20e67",
-      "angle": "Ako summit G20 formuje globálnu ekonomickú politiku a prečo by ste mali poznať jeho rozhodnutia.",
-      "why": "Aktuálna globálna téma, jednoduché grafické znázornenie štatistík a politických rozhodnutí.",
-      "summary": "The Group of 20 (G20) is an intergovernmental forum comprising 19 sovereign countries, the European Union (EU), and the African Union (AU). It works to address major issues related to the global economy, such as internat",
-      "source": "https://en.wikipedia.org/wiki/G20"
-    },
-    {
-      "title": "Elizabeth Holmes",
-      "lang": "en",
-      "views": 47796,
-      "kind": "trend",
-      "id": "b5fad38664",
-      "angle": "Pád Theranos ukazuje, aké nebezpečné je prehnané sľubovanie technologickej revolúcie bez dôkazov.",
-      "why": "Príbeh s jasným ponaučením o etike v biznise, široká verejnosť a dostupné zdroje.",
-      "summary": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos. Holmes founded Theranos in 2003, and its valuation soared in the ea",
-      "source": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"
     },
     {
       "title": "Grand Theft Auto VI",
@@ -51,21 +18,54 @@
       "views": 50742,
       "kind": "trend",
       "id": "6a1bad41f5",
-      "angle": "Čo prináša najnovší GTA VI a prečo mení hranice otvorených svetov v hrách.",
-      "why": "Vysoký dopyt po herných novinkách, vizuálne pútavé ukážky a diskusia o technológiách.",
+      "angle": "Prečo očakávaný GTA VI sľubuje posun v interaktívnom príbehu a otvorenom svete.",
+      "why": "Obrovská fanúšikovská základňa, vizuálne dynamické prostredie a diskusia o vplyve hier na kultúru.",
       "summary": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry over",
       "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
     },
     {
-      "title": "Dario Amodei",
+      "title": "Dune: Part Three",
       "lang": "en",
-      "views": 80885,
+      "views": 67225,
       "kind": "trend",
-      "id": "100ad448de",
-      "angle": "Záhadný výskumník Dario Amodei a jeho vplyv na vývoj bezpečnej AI.",
-      "why": "Dôležitý hráč v AI, téma relevantná pre budúcnosť technológií, ľahko prezentovateľná v krátkom formáte.",
-      "summary": "Dario Gabriele Amodei (born January 13, 1983) is an American artificial intelligence (AI) entrepreneur and researcher, who is the co-founder and CEO of Anthropic, the company behind the large language model series Claude",
-      "source": "https://en.wikipedia.org/wiki/Dario_Amodei"
+      "id": "4552ee8d5f",
+      "angle": "Ako Dune: Part Three uzavrie epickú ságu a prináša nové ekologické posolstvá.",
+      "why": "Silná vizuálna estetika púšte, popularita sci-fi a poučná téma o udržateľnosti.",
+      "summary": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (202",
+      "source": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three"
+    },
+    {
+      "title": "G20",
+      "lang": "en",
+      "views": 107176,
+      "kind": "trend",
+      "id": "947cb20e67",
+      "angle": "G20 ako platforma pre riešenie globálnych ekonomických a klimatických výziev.",
+      "why": "Relevantnosť pre celosvetové publikum, možnosť graficky znázorniť mapy a štatistiky, praktické poučenie o medzinárodnej spolupráci.",
+      "summary": "The Group of 20 (G20) is an intergovernmental forum comprising 19 sovereign countries, the European Union (EU), and the African Union (AU). It works to address major issues related to the global economy, such as internat",
+      "source": "https://en.wikipedia.org/wiki/G20"
+    },
+    {
+      "title": "Ansel Adams",
+      "lang": "en",
+      "views": 67748,
+      "kind": "trend",
+      "id": "1d3756f7b9",
+      "angle": "Ako Ansel Adams svojou čiernobielou fotografiou zachytával krásu a ohrozenie prírody.",
+      "why": "Silné vizuálne materiály, príbeh o ochrane životného prostredia, vzdelávací prvok.",
+      "summary": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f",
+      "source": "https://en.wikipedia.org/wiki/Ansel_Adams"
+    },
+    {
+      "title": "Elizabeth Holmes",
+      "lang": "en",
+      "views": 47796,
+      "kind": "trend",
+      "id": "b5fad38664",
+      "angle": "Pád Elizabeth Holmes od vizionárky k symbolu technologického podvodu.",
+      "why": "Zaujímavý príbeh o biznisovom riziku, dostupné zdroje a lekcia o kritickom myslení.",
+      "summary": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos. Holmes founded Theranos in 2003, and its valuation soared in the ea",
+      "source": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"
     },
     {
       "title": "TamilRockers",
@@ -73,21 +73,21 @@
       "views": 46598,
       "kind": "trend",
       "id": "b755e58b86",
-      "angle": "Ako pirátska skupina TamilRockers mení distribúciu filmov a aké riziká prináša digitálny obsah.",
-      "why": "Zaujímavý pohľad na digitálnu pirátstvo, vizuálne možnosti ukázať štruktúru siete a dopady.",
+      "angle": "TamilRockers ukazuje, ako pirátske siete ohrozujú filmový priemysel a autorské práva.",
+      "why": "Aktuálna téma digitálnej bezpečnosti, graficky zobraziteľné siete a poučenie o právach tvorcov.",
       "summary": "TamilRockers is a torrent website based in India which facilitates unauthorized distribution of copyrighted material, including television shows, movies, music and videos. The site allows visitors to search for and downl",
       "source": "https://en.wikipedia.org/wiki/TamilRockers"
     },
     {
-      "title": "Anna's Archive",
+      "title": "Jeff Bezos",
       "lang": "en",
-      "views": 55225,
+      "views": 59370,
       "kind": "trend",
-      "id": "e7a707aee4",
-      "angle": "Anna's Archive ako digitálny záchranný most pre stratené informácie v ére internetovej cenzúry.",
-      "why": "Európsky projekt s jasným prínosom pre verejnosť, vizuálne príbehy o archivácii a prístupnosti dát.",
-      "summary": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources. The site has face",
-      "source": "https://en.wikipedia.org/wiki/Anna%27s_Archive"
+      "id": "e17824d8f7",
+      "angle": "Cesta Jeffa Bezosa od online kníhkupectva k vesmírnym ambíciám.",
+      "why": "Inšpiratívny podnikateľský príbeh, vizuálne zaujímavé prechody od Amazonu po Blue Origin, poučenie o inováciách.",
+      "summary": "Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud co",
+      "source": "https://en.wikipedia.org/wiki/Jeff_Bezos"
     }
   ]
 }
