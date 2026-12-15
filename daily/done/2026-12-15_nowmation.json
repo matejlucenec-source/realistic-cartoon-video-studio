@@ -1,0 +1,296 @@
+{
+ "channel": "nowmation",
+ "lang": "en",
+ "look": "minimal",
+ "topic_id": "chatgpt",
+ "date": "2026-12-15",
+ "title": "The ChatGPT Paradox",
+ "kicker": "AI shows the wrong answer",
+ "cover": [
+  "ChatGPT reached",
+  "100 M users fast"
+ ],
+ "music": {
+  "mood": "warm",
+  "seed": 190
+ },
+ "beats": [
+  {
+   "say": "You can see the right answer and still get the wrong one.",
+   "bg": "lab",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.2,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "In November 2022 OpenAI launched ChatGPT as a text chatbot.",
+   "bg": "dark",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Two months later it hit one hundred million monthly active users.",
+   "bg": "night",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "Monthly users",
+    "value": "100 M",
+    "color": "green",
+    "at": "users"
+   }
+  },
+  {
+   "say": "By February 2026 it served nine hundred million weekly users worldwide.",
+   "bg": "dusk",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": [],
+   "badge": {
+    "label": "Weekly users",
+    "value": "900 M",
+    "color": "green",
+    "at": "weekly"
+   }
+  },
+  {
+   "say": "It can write code, compose music, and even draw images.",
+   "bg": "room",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.6,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "jump",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "box",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 0.8,
+     "at": "code"
+    }
+   ]
+  },
+  {
+   "say": "But its answers sometimes hallucinate, sounding plausible yet wrong.",
+   "bg": "lab",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.7,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "shiver",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "bubble",
+     "x": 0.3,
+     "y": 0.5,
+     "size": 0.5,
+     "at": "hallucination",
+     "text": "Hallucination",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "In your job, a wrong AI suggestion could cost a client trust.",
+   "bg": "night",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.5,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "worried",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "And at home, a wrong recipe could ruin dinner for everyone.",
+   "bg": "dusk",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.6,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "sad",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "Check the output yourself before you trust the shiny text.",
+   "bg": "room",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.4,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "nod",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "x": 0.8,
+     "y": 0.5,
+     "size": 0.6,
+     "at": "check",
+     "text": "Send"
+    }
+   ]
+  },
+  {
+   "say": "Send this to the friend who never says no to new tech.",
+   "bg": "lab",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.2,
+     "size": 0.9,
+     "count": 1,
+     "color": "orange",
+     "face": "happy",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  },
+  {
+   "say": "You can see the right answer and still get the wrong one.",
+   "bg": "dark",
+   "cam": "still",
+   "cast": [
+    {
+     "who": "person",
+     "x": 0.3,
+     "size": 1.0,
+     "count": 1,
+     "color": "orange",
+     "face": "neutral",
+     "do": "idle",
+     "facing": 1,
+     "sit": false,
+     "glow": false
+    }
+   ],
+   "props": []
+  }
+ ],
+ "yt_desc": "ChatGPT grew to 100 M users in two months, but its answers can still be wrong. Beware of AI hallucinations.",
+ "ig_caption": "ChatGPT hit 100 M users fast yet still hallucinates. Do you trust its answers? #shorts",
+ "tt_caption": "ChatGPT: 100 M users, still hallucinates. Verify before you rely.",
+ "pinned_yt": "ChatGPT reached 900 M weekly active users by Feb 2026.",
+ "pinned_ig": "ChatGPT reached 900 M weekly active users by Feb 2026.",
+ "pinned_tt": "ChatGPT reached 900 M weekly active users by Feb 2026.",
+ "hashtags_yt": "#Shorts #psychology #AI #ChatGPT #tech",
+ "hashtags_ig": "#Shorts #psychology #AI #ChatGPT #tech",
+ "hashtags_tt": "#Shorts #psychology #AI #ChatGPT #tech",
+ "author": "auto (Cloudflare AI)",
+ "trend": {
+  "title": "ChatGPT",
+  "views": 0,
+  "wiki": "en"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/ChatGPT"
+ ]
+}

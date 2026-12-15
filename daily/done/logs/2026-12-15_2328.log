@@ -1,0 +1,47 @@
+::group::nowmation
+No queue item for nowmation. Starting AI script generation...
+Using exact Telegram-selected topic: ChatGPT
+  owner-selected topic: ChatGPT (en)
+  pair subject: ChatGPT (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 7261 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  pair attempt 1 failed: en: 9 sentences (needs 12-14)
+  owner-selected topic: ChatGPT (en)
+  pair subject: ChatGPT (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4865 chars
+  llm @cf/openai/gpt-oss-120b: 206 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 75 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 2 failed: en: 5 sentences (needs 12-14)
+  owner-selected topic: ChatGPT (en)
+  pair subject: ChatGPT (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 8733 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  llm @cf/openai/gpt-oss-120b: 916 chars
+  Slovak proofreading: passed
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  Slovak fact check: passed
+ok out/nowmation_item.json The ChatGPT Paradox
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 37.1, "words": 120}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_the_chatgpt_paradox
+::endgroup::
+::group::pribehobox
+No queue item for pribehobox. Starting AI script generation...
+Using exact Telegram-selected topic: ChatGPT
+ok out/pribehobox_item.json Paradox ChatGPT
+SK gate models: gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts,gemma-4-26b-a4b-it,gemma-4-31b-it,gemini-flash-latest,gemini-flash-lite-latest,gemini-pro-latest,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.5-flash-image,gemini-3-flash-preview,gemini-3.1-pro-preview,gemini-3.1-pro-preview-customtools,gemini-3.1-flash-lite-preview,gemini-3.1-flash-lite,gemini-3-pro-image-preview,gemini-3-pro-image,nano-banana-pro-preview,gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-nano-banana-2.1,gemini-nano-banana-3,gemini-3.5-flash,gemini-3.5-flash-lite,ge
+SK gate FAILED
+4: „Do februára 2026 slúžilo deväťsto miliónov týždenných používateľov po celom svete.“ – Doslovný preklad z angličtiny ("served users") a zlý pád (sloveso slúžiť vyžaduje datív).
+→ Do februára 2026 obsluhovalo deväťsto miliónov týždenných používateľov po celom svete.
+6: „Ale niekedy halucinujú, znejú presvedčivo, ale sú nesprávne.“ – Náhly skok z jednotného čísla (ChatGPT) do množného a doslovný preklad z angličtiny.
+→ Ale niekedy halucinuje, znie presvedčivo, no odpovede sú nesprávne.
+7: „Predstav si, že na školskú esej sa spoliehaš na neho a dostaneš nepravdivé fakty.“ – Nevhodná väzba a hromadenie predložky "na".
+→ Predstav si, že sa pri školskej eseji spoliehaš naňho a dostaneš nepravdivé fakty.
+10: „Skontroluj výstup sám predtým, než veríš tým lesklým slovám.“ – Doslovný preklad z angličtiny ("shiny words") a nesprávny slovesný vid.
+→ Skontroluj výstup sám predtým, než uveríš tým pekne znejúcim slovám.
+RESULT SK LANGUAGE FAILED pribehobox_paradox_chatgpt
+::endgroup::
