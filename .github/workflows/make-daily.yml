@@ -1,15 +1,18 @@
 
 name: Daily free Shorts (Nowmation, Príbehobox, StoryBox)
 
-# Owner, 2026-12-12: every day, free, also when Claude has no limit left. For each channel: a reviewed item from daily/queue/
-# (written by Claude) wins; otherwise daily/write.py writes one from today's top trend with Cloudflare Workers AI (free allowance).
-# daily/build.py renders it with the kreslene engine copy in daily/engine, runs qa_check.py and only a pass goes to Telegram.
+# Daily automation:
+# Reviewed items from daily/queue/ have priority.
+# If the queue is empty, daily/write.py generates a script using Cloudflare Workers AI.
+# Nowmation + Príbehobox use one shared AI-generated story in EN + SK.
+# daily/build.py renders the video, runs QA and only a passing video goes to Telegram.
+
 "on":
   schedule:
-    - cron: "13 5 * * *"          # 6:13 Bratislava (winter), after the Quietly Legendary worker
+    - cron: "13 5 * * *"
   push:
     branches: [main]
-    paths: ["daily/run_now"]        # change this file to start a run right away (also for tests)
+    paths: ["daily/run_now"]
   workflow_dispatch:
     inputs:
       channels:
@@ -34,8 +37,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/cache@v4
         with:
           path: |
@@ -44,6 +49,7 @@ jobs:
             stickman/prop_cache
           key: daily-${{ runner.os }}-${{ hashFiles('daily/build.py') }}
           restore-keys: daily-${{ runner.os }}-
+
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
@@ -54,50 +60,99 @@ jobs:
           printf '%s' "$TELEGRAM_BOT_TOKEN" > ~/.config/kreslene/telegram_token && printf '%s' "$TELEGRAM_CHAT_ID" > ~/.config/kreslene/telegram_chat_id
           cd daily/engine && mkdir -p assets && (cd assets && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji.git && cd twemoji && git sparse-checkout set assets/svg)
           [ -f assets/brand/music_loop.wav ] || python3 brand.py
+
       - name: Prepare
         run: mkdir -p out daily/done
+
       - name: Make the Shorts
         run: |
           exec > >(tee -a out/run.log) 2>&1
+
           TODAY=$(TZ=Europe/Bratislava date +%F)
-          CH="${{ github.event.inputs.channels }}"; [ -z "$CH" ] && CH="nowmation pribehobox storybox"   # nowmation + pribehobox = one story in EN + SK, minimal look (owner 2026-12-12)
-          tg() { [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$1" >/dev/null || true; }
+          CH="${{ github.event.inputs.channels }}"
+          [ -z "$CH" ] && CH="nowmation pribehobox storybox"
+
+          tg() {
+            [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$1" >/dev/null || true
+          }
+
           mkdir -p daily/done
+
           for c in $CH; do
             echo "::group::$c"
+
             Q=$(ls daily/queue/${TODAY}_${c}_*.json 2>/dev/null | head -1)
-            if [ -n "$Q" ]; then ITEM="$Q"; echo "queue item $Q"
+
+            if [ -n "$Q" ]; then
+              ITEM="$Q"
+              echo "queue item $Q"
             else
               ITEM="out/${c}_item.json"
-              # owner 2026-12-12: AI-written shot plans do not match the words; Nowmation + Príbehobox only from reviewed queue items
-              if [ "$c" = "nowmation" ] || [ "$c" = "pribehobox" ]; then tg "ℹ️ $c: na dnes nie je pripravený scenár vo fronte (daily/queue). Pošli Claudovi ďalšie scenáre z Gemini."; echo "::endgroup::"; continue; fi
-              if ! python3 daily/write.py "$c" "$ITEM" --date "$TODAY"; then tg "⚠️ $c: scenár sa dnes nepodarilo napísať (AI alebo kontrola faktov). Video nebude. Napíš Claudovi: doplň $c."; echo "::endgroup::"; continue; fi
+
+              echo "No queue item for $c. Starting AI script generation..."
+
+              if ! python3 daily/write.py "$c" "$ITEM" --date "$TODAY"; then
+                tg "⚠️ $c: scenár sa dnes nepodarilo vytvoriť (AI alebo kontrola faktov). Video nebude."
+                echo "::endgroup::"
+                continue
+              fi
             fi
+
             if python3 daily/build.py "$ITEM" "out/$c"; then
+
               MP4=$(ls out/$c/*.mp4 | head -1)
+
               if [ $(stat -c%s "$MP4") -gt 48000000 ]; then
                 ffmpeg -v error -y -i "$MP4" -c:v libx264 -preset veryfast -b:v 7M -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$MP4.tmp.mp4" && mv "$MP4.tmp.mp4" "$MP4"
               fi
+
               rm -rf "out/$c/proj"
-              (cd daily/engine && python3 telegram_send.py package "../../out/$c") || tg "⚠️ $c: video je hotové, ale Telegram ho neprijal (artifact v GitHube)."
+
+              (cd daily/engine && python3 telegram_send.py package "../../out/$c") || tg "⚠️ $c: video je hotové, ale Telegram ho neprijal. Skontroluj log automatizácie."
+
               T=$(python3 -c "import json;print(json.load(open('out/$c/result.json'))['title'])")
               S=$(python3 -c "import json;print(json.load(open('$ITEM')).get('trend',{}).get('title',''))")
+
               echo "$TODAY | $c | $T | $S" >> daily/done/log.txt
-              mkdir -p daily/done/review && for k in out/$c/proj/kontrola.jpg; do [ -f "$k" ] && ffmpeg -v error -y -i "$k" -vf scale=1200:-1 -q:v 5 "daily/done/review/${TODAY}_${c}.jpg"; done
+
+              mkdir -p daily/done/review
+              for k in out/$c/proj/kontrola.jpg; do
+                [ -f "$k" ] && ffmpeg -v error -y -i "$k" -vf scale=1200:-1 -q:v 5 "daily/done/review/${TODAY}_${c}.jpg"
+              done
+
               ffmpeg -v error -y -i out/$c/*.mp4 -t 60 -ac 1 -ar 16000 -b:a 32k "daily/done/review/${TODAY}_${c}.mp3" 2>/dev/null || true
+
               [ -n "$Q" ] && git mv "$Q" daily/done/ || cp "$ITEM" "daily/done/${TODAY}_${c}.json"
+
             else
-              if [ -f "out/$c/sk_kontrola.txt" ]; then tg "🛑 $c: slovenčina neprešla kontrolou, video som nevyrobil. Chyby a opravy: $(head -c 3000 "out/$c/sk_kontrola.txt") — Pošli to Claudovi, opraví scenár."; else
-              tg "⚠️ $c: video neprešlo kontrolou kvality, neposielam ho. Napíš Claudovi, nech sa pozrie."; fi
+
+              if [ -f "out/$c/sk_kontrola.txt" ]; then
+                tg "🛑 $c: slovenčina neprešla kontrolou, video som nevyrobil. Chyby a opravy: $(head -c 3000 "out/$c/sk_kontrola.txt") — Skontroluj scenár."
+              else
+                tg "⚠️ $c: video neprešlo kontrolou kvality, neposielam ho. Skontroluj log automatizácie."
+              fi
+
             fi
+
             echo "::endgroup::"
           done
+
       - name: Save log
         if: always()
         run: |
-          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
-          mkdir -p daily/done/logs && grep -v "^  frame" out/run.log 2>/dev/null | tail -400 > daily/done/logs/$(TZ=Europe/Bratislava date +%F_%H%M).log || true
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+
+          mkdir -p daily/done/logs
+          grep -v "^  frame" out/run.log 2>/dev/null | tail -400 > daily/done/logs/$(TZ=Europe/Bratislava date +%F_%H%M).log || true
+
           git add daily/done daily/queue 2>/dev/null || true
+
           git diff --cached --quiet && exit 0
+
           git commit -qm "daily: $(TZ=Europe/Bratislava date +%F)"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && break
+            sleep 5
+          done
