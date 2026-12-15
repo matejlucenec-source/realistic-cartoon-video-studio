@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Free daily script writer (owner, 2026-12-12): today's top trend -> Wikipedia article -> Short script + picture plan.
+"""Free daily script writer: current trends + evergreen experiments -> source article -> checked bilingual Short + picture plan.
 
     python3 daily/write.py <channel> <out_item.json> [--date YYYY-MM-DD]
 channel: nowmation (EN "what happens to YOU if..." on today's trend) | pribehobox (SK, any current topic, facts only) |
          storybox (EN kids, gentle learning story; may borrow a cute trending animal)
-Uses Cloudflare Workers AI (free daily allowance; env CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN), GitHub Models was retired
-in July 2026. Facts come ONLY from the Wikipedia article text that is passed to the model; a second pass checks every sentence
-against that text; anything unsupported is rewritten once, and if it still fails, no item is written (exit 2).
+Uses Cloudflare Workers AI (env CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN). Topics are selected from Wikimedia's latest
+page-view lists plus a curated evergreen experiment list. Factual claims are checked against the selected Wikipedia article in
+English and Slovak; unsupported claims must be corrected or generation fails.
 Items written by Claude by hand (daily/queue/) use the same format and always win over this writer.
 """
 import argparse, datetime, json, os, re, sys, urllib.parse, urllib.request
@@ -356,51 +356,129 @@ def sk_tts(text):
     return re.sub(r'\s+', ' ', t.replace('%', ' percent')).replace(' .', '.').replace(' ,', ',').strip()
 
 
-SK_EDITOR = """Si slovenský redaktor. Dostaneš očíslované vety videa. Prepíš KAŽDÚ vetu do prirodzenej hovorovej slovenčiny, akou hovorí
-normálny človek doma alebo v krčme: len bežné slová, ktoré pozná 99 % ľudí, správne pády a rody, žiadne knižné, zriedkavé ani doslova
-preložené slová (napr. nikdy "uklovať", "neklove"). Zachovaj význam, všetky čísla, mená a dĺžku vety (rovnaký počet slov ±2).
-Vráť IBA JSON {"sk": {"<číslo>": "veta"}}."""
+SK_EDITOR = """Si profesionálny slovenský jazykový redaktor a korektor.
+Uprav očíslované vety do spisovnej, gramaticky správnej a zároveň prirodzenej hovorenej slovenčiny.
+Dodrž správne pády, rody, zhody, časovanie, slovosled, interpunkciu a diakritiku.
+Nepoužívaj české tvary, doslovné preklady z angličtiny, neprirodzené kalky ani zbytočne odborné slová.
+Text má znieť prirodzene pri rozprávaní vo videu, ale musí zostať spisovný.
+Zachovaj presný význam, fakty, mená a čísla. Nič nepridávaj ani neuberaj.
+Dĺžka každej vety má zostať približne rovnaká (odchýlka najviac 3 slová).
+Ak je veta už správna, ponechaj ju. Vráť IBA JSON {"sk": {"<číslo>": "veta"}}."""
 
+SK_FACT_CHECK = """Si prísny slovenský faktický a jazykový kontrolór.
+Porovnaj každú očíslovanú slovenskú vetu s dodaným článkom. Článok je jediný zdroj historických a faktických tvrdení.
+Označ ako bad každé tvrdenie, číslo, meno, dátum, príčinu alebo citát, ktorý článok nepodporuje alebo ho veta zveličuje.
+Bežné všeobecné tvrdenia a vety obracajúce tému na každodenný život diváka sú povolené.
+Pri každej chybe navrhni opravenú vetu v spisovnej, prirodzenej slovenčine s rovnakým významom a podobnou dĺžkou.
+Ak sa tvrdenie nedá bezpečne opraviť, použi prázdny reťazec.
+Vráť IBA JSON: {"bad": [{"i": 0, "why": "...", "fix": "opravená slovenská veta alebo prázdny reťazec"}]}"""
 
 def sk_polish(beats):
     lines = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(beats))
-    try:
-        fixed = llm_json(SK_EDITOR, lines, 2000).get('sk', {})
-    except Exception as e:
-        print('  sk editor skipped:', e, flush=True); return beats
+    fixed = llm_json(SK_EDITOR, lines, 2000).get('sk', {})
+    if not isinstance(fixed, dict) or any(not (fixed.get(str(i)) or '').strip() for i in range(len(beats))):
+        raise RuntimeError('Slovak proofreading did not return a correction for every sentence')
     for i, b in enumerate(beats):
         new = (fixed.get(str(i)) or '').strip()
-        if new and abs(len(new.split()) - len(b['say'].split())) <= 4: b['say'] = new
+        if abs(len(new.split()) - len(b['say'].split())) > 4:
+            raise RuntimeError(f'Slovak proofreading changed sentence {i} too much')
+        b['say'] = new
+    print('  Slovak proofreading: passed', flush=True)
     return beats
 
 
-def pick_pair_topic(day, attempt=0):
+def sk_fact_check(beats, source_text):
+    """Check final Slovak narration against the source; fail closed if claims remain unsupported."""
+    for attempt in range(2):
+        lines = '\n'.join(f'{i}. {b["say"]}' for i, b in enumerate(beats))
+        bad = llm_json(SK_FACT_CHECK, f'ZDROJOVÝ ČLÁNOK:\n{source_text}\n\nSLOVENSKÉ VETY:\n{lines}', 1800).get('bad', [])
+        if not bad:
+            print('  Slovak fact check: passed', flush=True)
+            return beats
+        if attempt == 1:
+            raise RuntimeError('Slovak fact check failed after correction: ' + '; '.join(x.get('why', '') for x in bad)[:300])
+        for issue in sorted(bad, key=lambda x: int(x.get('i', -1)) if str(x.get('i', '')).isdigit() else -1, reverse=True):
+            i = issue.get('i')
+            if not isinstance(i, int) or not 0 <= i < len(beats):
+                continue
+            fix = (issue.get('fix') or '').strip()
+            if fix:
+                beats[i]['say'] = fix
+                beats[i].pop('tts', None)
+            elif i not in (0, len(beats) - 1):
+                beats.pop(i)
+            else:
+                raise RuntimeError('unsupported fact in Slovak hook or loop sentence')
+        print(f'  Slovak fact check: corrected {len(bad)} sentence(s)', flush=True)
+    return beats
+
+
+def pick_pair_topic(day, attempt=0, selected_topic=None, selected_lang='en'):
+    """Use the exact owner-selected topic, or rank trends when no topic was supplied."""
+    if selected_topic:
+        if not isinstance(selected_topic, str) or not 2 <= len(selected_topic.strip()) <= 160:
+            raise RuntimeError('invalid selected topic title')
+        print(f'  owner-selected topic: {selected_topic} ({selected_lang})', flush=True)
+        return selected_topic.strip(), 0, selected_lang, 'owner-selected'
+    # Rank current page-view trends and evergreen experiments together; do not force experiments only.
     done = done_subjects()
-    if True:   # experiments only for now (owner: 'hlavne pokusy'); trend days switched off until the writer is stable   # experiments are the core ("hlavne pokusy"); a failed trend falls back to them   # two days of three: a famous experiment, one day: today's top trend
-        pool = [e for e in EXPERIMENTS if e.lower() not in done]
-        if pool: return pool[(day.toordinal() + attempt * 7) % len(pool)], 0, 'en', 'experiment'
-    cands = [('en', t, v) for t, v in trends('en', day)]
-    cands = [c for c in cands if c[1].lower() not in done]
-    listing = '\n'.join(f'{t} ({v})' for _, t, v in cands[:30])
-    rules = ('A calm cartoon Short that tells a REAL experiment, historical moment, animal behaviour or "what would happen if" story '
-             'and turns it to the viewer\'s own life. Skip pure sports results, deaths of private people, porn, gore.')
-    pick = llm_json(PICK.format(rules=rules), listing, 600)
-    hit = next((c for c in cands if c[1].lower() == pick.get('title', '').lower()), cands[0])
-    return hit[1], hit[2], 'en', 'trend'
+    cands = []
+    for lang in ('en', 'sk'):
+        try:
+            cands.extend((lang, title, views, 'trend') for title, views in trends(lang, day, n=35))
+        except Exception as e:
+            print(f'  {lang} trends unavailable: {e}', flush=True)
+
+    # Experiments remain an evergreen source, but compete with current topics.
+    cands.extend(('en', title, 0, 'experiment') for title in EXPERIMENTS)
+    seen, unique = set(), []
+    for c in cands:
+        key = c[1].strip().lower()
+        if key and key not in seen and key not in done:
+            seen.add(key)
+            unique.append(c)
+    if not unique:
+        raise RuntimeError('no unused trend or experiment candidates')
+
+    trend_items = [c for c in unique if c[3] == 'trend'][:45]
+    experiment_items = [c for c in unique if c[3] == 'experiment'][:30]
+    pool = trend_items + experiment_items
+    listing = '\n'.join(f'{lang}: {title} | pageviews: {views} | type: {kind}'
+                          for lang, title, views, kind in pool)
+    rules = ("Choose the strongest topic for a 35-45 second factual cartoon Short. Prefer a topic with a surprising, "
+             "easy-to-understand story, a clear sequence or experiment, a memorable result, and a useful connection to the viewer. "
+             "Use current trends when they genuinely make a good story; do not choose a topic only because it has many views. "
+             "Evergreen experiments are allowed when they are stronger than today's trends. Avoid pure sports scores, routine celebrity "
+             "news, private-person deaths, speculation, politics, gore, sensational crime and topics with too little reliable information. "
+             "Choose ONLY an exact title from the supplied list.")
+    selector = ("You are an experienced short-form documentary topic editor. Score candidates for story potential, surprise, clarity, "
+                "visual potential, relevance and factual source quality. Views are only one signal, not the deciding factor. "
+                "Return ONLY JSON: {\"title\": \"exact title\", \"lang\": \"en or sk\", "
+                "\"kind\": \"trend or experiment\", \"angle\": \"one specific sentence\", "
+                "\"hook\": \"strong 6-12 word opening\", \"reason\": \"short reason\"}.")
+    pick = llm_json(selector + '\n' + rules, listing, 900)
+    hit = next((c for c in pool if c[1].lower() == str(pick.get('title', '')).lower()
+                and c[0] == pick.get('lang') and c[3] == pick.get('kind')), None)
+    if hit is None:
+        hit = next((c for c in pool if c[1].lower() == str(pick.get('title', '')).lower()), None)
+    if hit is None:
+        hit = max(trend_items, key=lambda c: c[2]) if trend_items else experiment_items[0]
+    print(f'  topic selection: {hit[1]} | {hit[3]} | {hit[0]} | {pick.get("reason", "fallback")}', flush=True)
+    return hit[1], hit[2], hit[0], hit[3]
 
 
-def write_pair(day):
+def write_pair(day, selected_topic=None, selected_lang='en'):
     last = None
     for k in range(3):
         try:
-            return _write_pair(day, k)
+            return _write_pair(day, k, selected_topic, selected_lang)
         except Exception as e:
             last = e; print(f'  pair attempt {k + 1} failed: {str(e)[:200]}', flush=True)
     raise RuntimeError(f'3 subjects failed, last: {last}')
 
 
-def _write_pair(day, attempt):
-    title, views, src_lang, kind = pick_pair_topic(day, attempt)
+def _write_pair(day, attempt, selected_topic=None, selected_lang='en'):
+    title, views, src_lang, kind = pick_pair_topic(day, attempt, selected_topic, selected_lang)
     text = article(src_lang, title)
     if len(text) < 800: raise RuntimeError(f'article too short: {title}')
     print(f'  pair subject: {title} ({kind}, {views} views)', flush=True)
@@ -433,8 +511,13 @@ def _write_pair(day, attempt):
         beats = [b for b in beats if b['say']]
         if lang == 'sk':
             beats = sk_polish(beats)
+            beats = sk_fact_check(beats, text)
             for b in beats:   # the SK voice needs every number as separate words
                 if re.search(r'\d', b['say']): b['tts'] = sk_tts(b.get('tts') or b['say']) if not re.search(r'\d', b.get('tts', '') or '') or not b.get('tts') else sk_tts(b['tts'])
+        if not 12 <= len(beats) <= 14:
+            raise RuntimeError(f'{lang}: {len(beats)} sentences (needs 12-14)')
+        if any(not 4 <= len(b['say'].split()) <= 16 for b in beats):
+            raise RuntimeError(f'{lang}: a sentence is outside the 4-16 word limit')
         words = sum(len(b['say'].split()) for b in beats)
         while words > 120 and len(beats) > 9:   # too long: drop a middle sentence without a badge (never hook, turn-to-you or loop lines)
             cand = [i for i in range(2, len(beats) - 4) if not beats[i].get('badge')] or list(range(2, len(beats) - 4))
@@ -455,15 +538,19 @@ def _write_pair(day, attempt):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('channel', choices=list(CHANNELS)); ap.add_argument('out'); ap.add_argument('--date')
+    ap.add_argument('--topic', help='Exact topic selected by the owner in Telegram')
+    ap.add_argument('--topic-lang', choices=['en', 'sk'], default='en')
     a = ap.parse_args()
     day = datetime.date.fromisoformat(a.date) if a.date else datetime.date.today()
     try:
-        if a.channel in ('nowmation', 'pribehobox'):   # one story, two languages (cached so the second channel reuses it)
+        if a.channel in ('nowmation', 'pribehobox'):   # one exact story, shared by EN + SK
             lang = 'en' if a.channel == 'nowmation' else 'sk'
-            cache = os.path.join('/tmp', f'pair_{day:%Y-%m-%d}.json')
+            suffix = '_' + re.sub(r'[^a-z0-9]+', '_', a.topic.lower()).strip('_')[:40] if a.topic else ''
+            cache = os.path.join('/tmp', f'pair_{day:%Y-%m-%d}{suffix}.json')
             if os.path.exists(cache): pair = json.load(open(cache, encoding='utf8'))
             else:
-                pair = write_pair(day - datetime.timedelta(days=1)); json.dump(pair, open(cache, 'w', encoding='utf8'), ensure_ascii=False)
+                pair = write_pair(day - datetime.timedelta(days=1), a.topic, a.topic_lang)
+                json.dump(pair, open(cache, 'w', encoding='utf8'), ensure_ascii=False)
             item = pair[lang]
         else:
             item = write(a.channel, day - datetime.timedelta(days=1))   # yesterday's top list is the newest complete one
