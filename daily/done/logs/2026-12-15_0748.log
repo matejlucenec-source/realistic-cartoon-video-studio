@@ -1,0 +1,32 @@
+::group::nowmation
+::endgroup::
+::group::pribehobox
+::endgroup::
+::group::storybox
+  llm @cf/openai/gpt-oss-120b: 996 chars
+ok out/storybox_item.json Count to 3 with Duck and the Ducklings
+  $ python3 voice.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --lang en --grate 1.0 --voice en-US-Chirp3-HD-Aoede
+2 sentences, 14 words, 5.0 s, 3.03 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/audio/vo.wav
+  $ python3 render.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --out short.mp4
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/short.mp4  4.9 s  1080x1920  rendered in 15s
+KONTROLA: NEPRESLA
+
+hlas: 14 slov, 3.03 slov/s (limit 2.9)
+scen: 3, roznych zostav: 2, scen bez kresleneho rekvizitu: 0, plochych tvarov: 0/9
+video: 1080x1920, 4.9 s
+opakovane obrazy vo videu: 0/1 (0%)
+najdlhsie miesto bez pohybu: 0.3 s (pri 0.5 s)
+slučka Shortu: skok koniec->zaciatok 16.3 (bezny krok 2.3)
+pozri si: /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/review/kontrola.jpg (zaber kazde 2 s)
+
+CHYBA  hlas je prirychly: 3.03 slov/s > 2.9. Skrat text (nie zrychlit hlas), --grate max 1.05 EN / 1.0 SK
+CHYBA  Short ma 14 slov, ma mat 65-125 (25-45 s, cieľ 30-40 s; --explainer60 len so suhlasom majitela)
+CHYBA  malo roznych scen: 2 z 3 (treba aspon 60 % roznych)
+CHYBA  Short ma 4.9 s, ma mat 25-45 s (ciel 30-40 s)
+POZOR  koniec Shortu sa vizualne nenapaja na zaciatok (slučka je vidiet)
+ 
+  prop drawn: duck
+  $ python3 cover.py --l1 Count together --l2 with duck --items /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/cover_items.json --nohost --bg #10002b --g
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/cover_vertical.png
+RESULT QA FAILED storybox_count_to_3_with_duck_and_the_ducklings
+::endgroup::
