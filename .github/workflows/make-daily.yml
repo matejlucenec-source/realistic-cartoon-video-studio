@@ -2,8 +2,9 @@
 name: Daily free Shorts (Nowmation, Príbehobox, StoryBox)
 
 on:
-  schedule:
-    - cron: "13 5 * * *"
+  # daily schedule off (owner 2026-12-16): nowMation + Príbehobox now come from what-if-stickman-studio, StoryBox is off
+  # schedule:
+  #   - cron: "13 5 * * *"
 
   push:
     branches: [main]
