@@ -1,0 +1,62 @@
+::group::nowmation
+No queue item for nowmation. Starting AI script generation...
+Using exact Telegram-selected topic: Jeff Bezos
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4062 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 1 failed: en: 4 sentences (needs 12-14)
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4720 chars
+  llm @cf/openai/gpt-oss-120b: 543 chars
+  fact check: 2 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 186 chars
+  llm @cf/openai/gpt-oss-120b: 204 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 314 chars
+  pair attempt 2 failed: fact check failing on the hook/loop line: The sentence makes an unsourced, subjective claim about the viewer doubting the richest man; the article does not mention doubt or that Bezos is currently the
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 4377 chars
+  llm @cf/openai/gpt-oss-120b: 421 chars
+  fact check: 2 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 106 chars
+  llm @cf/openai/gpt-oss-120b: 314 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 138 chars
+  llm @cf/openai/gpt-oss-120b: 284 chars
+  pair attempt 3 failed: fact check failing on the hook/loop line: The sentence is a philosophical statement not found in the article and not supported by any factual information about Bezos.
+WRITE FAILED: 3 subjects failed, last: fact check failing on the hook/loop line: The sentence is a philosophical statement not found in the article and not supported by any factual information about Bezos.
+::endgroup::
+::group::pribehobox
+No queue item for pribehobox. Starting AI script generation...
+Using exact Telegram-selected topic: Jeff Bezos
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 7051 chars
+  llm @cf/openai/gpt-oss-120b: 867 chars
+  fact check: 3 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 259 chars
+  llm @cf/openai/gpt-oss-120b: 269 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 67 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  pair attempt 1 failed: en: 9 sentences (needs 12-14)
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 7557 chars
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 2 failed: no model answered: HTTP Error 400: Bad Request
+  owner-selected topic: Jeff Bezos (en)
+  pair subject: Jeff Bezos (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/openai/gpt-oss-120b failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 429: Too Many Requests
+  llm @cf/meta/llama-3.3-70b-instruct-fp8-fast failed: HTTP Error 400: Bad Request
+  pair attempt 3 failed: no model answered: HTTP Error 400: Bad Request
+WRITE FAILED: 3 subjects failed, last: no model answered: HTTP Error 400: Bad Request
+::endgroup::
