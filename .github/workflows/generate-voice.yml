@@ -44,11 +44,3 @@ jobs:
             exit 1
           fi
           python studio/tts_google.py
-
-      - name: Upload generated MP3 files
-        uses: actions/upload-artifact@v4
-        with:
-          name: umbrella-mixup-voice
-          path: work/001_the_umbrella_mixup/voice/*.mp3
-          if-no-files-found: error
-          retention-days: 14

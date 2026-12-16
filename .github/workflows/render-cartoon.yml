@@ -54,12 +54,3 @@ jobs:
       - name: Render Gemini Omni motion scenes, Gemini TTS voices and subtitles
         working-directory: engine
         run: python -c 'import os; from cartoon_renderer import render_story; print(render_story("001_the_umbrella_mixup", "github-" + os.environ["GITHUB_RUN_ID"]))'
-      - name: Upload rendered MP4 files
-        uses: actions/upload-artifact@v4
-        with:
-          name: umbrella-mixup-provider-render
-          path: |
-            engine/workspace/cartoon_github-*/The_Umbrella_Mix-Up.mp4
-            engine/workspace/cartoon_github-*/The_Umbrella_Mix-Up_Short.mp4
-          if-no-files-found: error
-          retention-days: 14

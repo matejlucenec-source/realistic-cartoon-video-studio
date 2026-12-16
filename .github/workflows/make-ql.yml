@@ -78,14 +78,3 @@ jobs:
             git add ql/done && git commit -qm "QL done: $SLUG" && (git push -q || (git pull -q --rebase && git push -q))
           done
           [ -z "$FAILED" ] || exit 1
-      - name: Full-quality files
-        if: always() && env.DUE != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: quietly-legendary-${{ github.run_id }}
-          path: |
-            full/*.mp4
-            out/*/*.png
-            out/*/popisy.md
-          retention-days: 14
-          if-no-files-found: ignore

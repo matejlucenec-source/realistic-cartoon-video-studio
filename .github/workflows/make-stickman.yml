@@ -115,13 +115,6 @@ jobs:
           fi
           [ $code -eq 0 ] || exit $code
           cp script.json out/${SLUG}_script.json
-      - name: Upload artifact
-        if: env.POSTPONED != '1' && env.QEMPTY != '1'
-        uses: actions/upload-artifact@v4
-        with:
-          name: stickman-${{ env.SLUG }}
-          path: out/*.*
-          retention-days: 14
       - name: Send to Telegram
         if: env.TG_TOKEN != '' && env.POSTPONED != '1' && env.QEMPTY != '1'
         continue-on-error: true
