@@ -1,93 +1,93 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "topics": [
-    {
-      "title": "ChatGPT",
-      "lang": "en",
-      "views": 45489,
-      "kind": "trend",
-      "id": "8e11abc380",
-      "angle": "Ako ChatGPT mení spôsob, akým komunikujeme a riešime problémy v každodennom živote.",
-      "why": "Vysoký záujem, vizuálne možné animácie AI rozhrania a praktické poučenie o digitálnej gramotnosti.",
-      "summary": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text ",
-      "source": "https://en.wikipedia.org/wiki/ChatGPT"
-    },
     {
       "title": "Grand Theft Auto VI",
       "lang": "en",
-      "views": 50742,
+      "views": 40125,
       "kind": "trend",
       "id": "6a1bad41f5",
-      "angle": "Prečo očakávaný GTA VI sľubuje posun v interaktívnom príbehu a otvorenom svete.",
-      "why": "Obrovská fanúšikovská základňa, vizuálne dynamické prostredie a diskusia o vplyve hier na kultúru.",
+      "angle": "Ako GTA VI posúva hranice virtuálneho otvoreného sveta a prečo očakávania fanúšikov menia herný priemysel.",
+      "why": "Vysoká popularita a vizuálne bohatý obsah umožňujú krátke, pútavé video s aktuálnym záujmom.",
       "summary": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry over",
       "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
     },
     {
+      "title": "Earth's inner core",
+      "lang": "en",
+      "views": 41737,
+      "kind": "trend",
+      "id": "9d18402147",
+      "angle": "Prekvapivé objavy o rotácii a zložení zemského jadra menia naše pochopenie planéty.",
+      "why": "Vedecké objavy sú prekvapivé a jednoducho ilustrovateľné animáciou, široký vzťah k geológii.",
+      "summary": "Earth's inner core is the planet's innermost layer — primarily a solid sphere with a radius of about 1,221 kilometers (roughly 19% of Earth's radius and 70% of the Moon's) and a volume of about 7.6 billion cubic kilomete",
+      "source": "https://en.wikipedia.org/wiki/Earth%27s_inner_core"
+    },
+    {
+      "title": "Lip plate",
+      "lang": "en",
+      "views": 40604,
+      "kind": "trend",
+      "id": "cee41be185",
+      "angle": "Tradičný rituál nosenia veľkých pier v Afrike odhaľuje kultúrnu identitu a sociálne postavenie.",
+      "why": "Kultúrny fenomén s výraznou vizuálnou charakteristikou, edukatívny prínos o tradíciách.",
+      "summary": "A lip plate, also known as a lip disc, mouth plate, or lip plug, is a form of body modification. Increasingly large discs (usually circular, and made from clay or wood) are inserted into a pierced hole in either the uppe",
+      "source": "https://en.wikipedia.org/wiki/Lip_plate"
+    },
+    {
+      "title": ".xyz",
+      "lang": "en",
+      "views": 82752,
+      "kind": "trend",
+      "id": "2ee155cba8",
+      "angle": "Doména .xyz sa z prehliadky stala globálnym fenoménom, ktorý zmenil spôsob, ako zakladatelia značiek budujú online identitu.",
+      "why": "Internetová téma s príbehom rastu a marketingu, vhodná pre jednoduché vysvetlenie.",
+      "summary": ".xyz is a top-level domain name introduced through ICANN's new generic top-level domain (gTLD) Program. Its name consists of the last three letters of the Latin-script alphabet. XYZ.com and CentralNic are the registries ",
+      "source": "https://en.wikipedia.org/wiki/.xyz"
+    },
+    {
+      "title": "Jeff Bezos",
+      "lang": "en",
+      "views": 124754,
+      "kind": "trend",
+      "id": "e17824d8f7",
+      "angle": "Od online kníhkupectva po vesmírny turizmus: cesta Jeffa Bezosa k transformácii našej budúcnosti.",
+      "why": "Príbeh podnikateľa, ktorý mení priemysel a vesmír, poskytuje inšpiratívny odkaz.",
+      "summary": "Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud co",
+      "source": "https://en.wikipedia.org/wiki/Jeff_Bezos"
+    },
+    {
       "title": "Dune: Part Three",
       "lang": "en",
-      "views": 67225,
+      "views": 106709,
       "kind": "trend",
       "id": "4552ee8d5f",
-      "angle": "Ako Dune: Part Three uzavrie epickú ságu a prináša nové ekologické posolstvá.",
-      "why": "Silná vizuálna estetika púšte, popularita sci-fi a poučná téma o udržateľnosti.",
+      "angle": "Záverečné rozuzlenie epického príbehu Duny prináša otázky o moci, ekológii a ľudskej odolnosti.",
+      "why": "Populárny filmový titul, pričom rozuzlenie príbehu ponúka silný odkaz o udržateľnosti.",
       "summary": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (202",
       "source": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three"
     },
     {
       "title": "G20",
       "lang": "en",
-      "views": 107176,
+      "views": 114516,
       "kind": "trend",
       "id": "947cb20e67",
-      "angle": "G20 ako platforma pre riešenie globálnych ekonomických a klimatických výziev.",
-      "why": "Relevantnosť pre celosvetové publikum, možnosť graficky znázorniť mapy a štatistiky, praktické poučenie o medzinárodnej spolupráci.",
+      "angle": "Summit G20 v Miami 2026 sa stal platformou pre globálne riešenia klimatických a ekonomických výziev.",
+      "why": "Medzinárodná udalosť s dopadom na globálnu politiku a životné prostredie, aktuálne.",
       "summary": "The Group of 20 (G20) is an intergovernmental forum comprising 19 sovereign countries, the European Union (EU), and the African Union (AU). It works to address major issues related to the global economy, such as internat",
       "source": "https://en.wikipedia.org/wiki/G20"
     },
     {
       "title": "Ansel Adams",
       "lang": "en",
-      "views": 67748,
+      "views": 66716,
       "kind": "trend",
       "id": "1d3756f7b9",
-      "angle": "Ako Ansel Adams svojou čiernobielou fotografiou zachytával krásu a ohrozenie prírody.",
-      "why": "Silné vizuálne materiály, príbeh o ochrane životného prostredia, vzdelávací prvok.",
+      "angle": "Fotografie Ansela Adamsa ukazujú, ako čiernobiela fotografia môže zachytiť majestát prírody a podnietiť environmentálne povedomie.",
+      "why": "Legendárny fotograf, ktorý formoval vnímanie prírody, vizuálne silný materiál.",
       "summary": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f",
       "source": "https://en.wikipedia.org/wiki/Ansel_Adams"
-    },
-    {
-      "title": "Elizabeth Holmes",
-      "lang": "en",
-      "views": 47796,
-      "kind": "trend",
-      "id": "b5fad38664",
-      "angle": "Pád Elizabeth Holmes od vizionárky k symbolu technologického podvodu.",
-      "why": "Zaujímavý príbeh o biznisovom riziku, dostupné zdroje a lekcia o kritickom myslení.",
-      "summary": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos. Holmes founded Theranos in 2003, and its valuation soared in the ea",
-      "source": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"
-    },
-    {
-      "title": "TamilRockers",
-      "lang": "en",
-      "views": 46598,
-      "kind": "trend",
-      "id": "b755e58b86",
-      "angle": "TamilRockers ukazuje, ako pirátske siete ohrozujú filmový priemysel a autorské práva.",
-      "why": "Aktuálna téma digitálnej bezpečnosti, graficky zobraziteľné siete a poučenie o právach tvorcov.",
-      "summary": "TamilRockers is a torrent website based in India which facilitates unauthorized distribution of copyrighted material, including television shows, movies, music and videos. The site allows visitors to search for and downl",
-      "source": "https://en.wikipedia.org/wiki/TamilRockers"
-    },
-    {
-      "title": "Jeff Bezos",
-      "lang": "en",
-      "views": 59370,
-      "kind": "trend",
-      "id": "e17824d8f7",
-      "angle": "Cesta Jeffa Bezosa od online kníhkupectva k vesmírnym ambíciám.",
-      "why": "Inšpiratívny podnikateľský príbeh, vizuálne zaujímavé prechody od Amazonu po Blue Origin, poučenie o inováciách.",
-      "summary": "Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud co",
-      "source": "https://en.wikipedia.org/wiki/Jeff_Bezos"
     }
   ]
 }
