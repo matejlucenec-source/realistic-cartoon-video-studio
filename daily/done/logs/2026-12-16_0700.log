@@ -1,0 +1,54 @@
+::group::nowmation
+Using queue item daily/queue/2026-12-16_nowmation_rat_park_addiction_1978.json
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 41.4, "words": 129}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_why_happy_rats_rejected_drugs_the_1978
+::endgroup::
+::group::pribehobox
+Using queue item daily/queue/2026-12-16_pribehobox_rat_park_addiction_1978.json
+SK gate models: gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts,gemma-4-26b-a4b-it,gemma-4-31b-it,gemini-flash-latest,gemini-flash-lite-latest,gemini-pro-latest,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.5-flash-image,gemini-3-flash-preview,gemini-3.1-pro-preview,gemini-3.1-pro-preview-customtools,gemini-3.1-flash-lite-preview,gemini-3.1-flash-lite,gemini-3-pro-image-preview,gemini-3-pro-image,nano-banana-pro-preview,gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-nano-banana-2.1,gemini-nano-banana-3,gemini-3.5-flash,gemini-3.5-flash-lite,ge
+SK gate OK
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/pribehobox/short.mp4", "qa_errors": [], "seconds": 39.9, "words": 120}
+ 
+  0%|                                               | 0.00/461M [00:00<?, ?iB/s]
+ 10%|███▉                                   | 46.1M/461M [00:00<00:00, 484MiB/s]
+ 20%|███████▊                               | 92.2M/461M [00:00<00:00, 478MiB/s]
+ 30%|███████████▉                            | 138M/461M [00:00<00:00, 463MiB/s]
+ 40%|████████████████                        | 185M/461M [00:00<00:00, 477MiB/s]
+ 50%|████████████████████                    | 231M/461M [00:00<00:00, 471MiB/s]
+ 61%|████████████████████████▎               | 281M/461M [00:00<00:00, 489MiB/s]
+ 72%|████████████████████████████▋           | 331M/461M [00:00<00:00, 499MiB/s]
+ 82%|████████████████████████████████▊       | 378M/461M [00:00<00:00, 496MiB/s]
+ 92%|████████████████████████████████████▉   | 426M/461M [00:00<00:00, 467MiB/s]
+100%|████████████████████████████████████████| 461M/461M [00:01<00:00, 462MiB/s]
+/home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK pribehobox_preco_stastne_potkany_odmietli_vodu_s
+::endgroup::
+::group::storybox
+No queue item for storybox. Starting AI script generation...
+  llm @cf/openai/gpt-oss-120b: 4465 chars
+ok out/storybox_item.json Count to 3 with Duck and the Ducklings
+  $ python3 voice.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --lang en --grate 1.0 --voice en-US-Chirp3-HD-Aoede
+13 sentences, 72 words, 26.0 s, 2.81 words/s -> /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/audio/vo.wav
+  $ python3 render.py /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj --out short.mp4
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/short.mp4  25.9 s  1080x1920  rendered in 80s
+KONTROLA: PRESLA
+
+hlas: 72 slov, 2.81 slov/s (limit 2.9)
+scen: 14, roznych zostav: 9, scen bez kresleneho rekvizitu: 0, plochych tvarov: 0/42
+video: 1080x1920, 25.9 s
+opakovane obrazy vo videu: 1/11 (9%)
+najdlhsie miesto bez pohybu: 0.5 s (pri 16.1 s)
+slučka Shortu: skok koniec->zaciatok 14.7 (bezny krok 2.5)
+pozri si: /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/review/kontrola.jpg (zaber kazde 2 s)
+
+ 
+  prop drawn: duck
+  $ python3 cover.py --l1 Find Ducklings --l2 Count 3 --items /home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/proj/cover_items.json --nohost --bg #10002b --glo
+/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/storybox/cover_vertical.png
+RESULT OK storybox_count_to_3_with_duck_and_the_ducklings
+::endgroup::

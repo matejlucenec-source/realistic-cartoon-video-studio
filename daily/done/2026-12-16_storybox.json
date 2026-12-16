@@ -1,0 +1,199 @@
+{
+ "subject": "Counting",
+ "angle": "Finding hidden ducklings",
+ "title": "Count to 3 with Duck and the Ducklings",
+ "hook_text": "Who is hiding",
+ "cover_l1": "Find Ducklings",
+ "cover_l2": "Count 3",
+ "cover_prop": "duck",
+ "beats": [
+  {
+   "say": "Who is hiding by the blue pond?",
+   "tts": "",
+   "show": {
+    "set": "plain",
+    "prop": "duck",
+    "sticker": "green lily pads",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Mama Duck wants to count her babies.",
+   "tts": "",
+   "show": {
+    "set": "studio",
+    "prop": "duck",
+    "sticker": "smiling mama",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "One little duckling pops out!",
+   "tts": "",
+   "show": {
+    "set": "plain",
+    "prop": "duck",
+    "sticker": "yellow duckling peeking",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Quack, quack, says number one.",
+   "tts": "",
+   "show": {
+    "set": "studio",
+    "prop": "duck",
+    "sticker": "number 1",
+    "you": null,
+    "text": "1",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Where is the next little duckling?",
+   "tts": "",
+   "show": {
+    "set": "hills",
+    "prop": "duck",
+    "sticker": "tall reeds",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Two little ducklings splash in the water!",
+   "tts": "",
+   "show": {
+    "set": "plain",
+    "prop": "duck",
+    "sticker": "splashing duo",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Quack, quack, says number two.",
+   "tts": "",
+   "show": {
+    "set": "studio",
+    "prop": "duck",
+    "sticker": "number 2",
+    "you": null,
+    "text": "2",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "One more baby is still hiding.",
+   "tts": "",
+   "show": {
+    "set": "hills",
+    "prop": "duck",
+    "sticker": "smooth grey rock",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Three little ducklings!",
+   "tts": "",
+   "show": {
+    "set": "plain",
+    "prop": "duck",
+    "sticker": "hop out from rock",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": "shake"
+   }
+  },
+  {
+   "say": "Let us count them all together.",
+   "tts": "",
+   "show": {
+    "set": "room",
+    "prop": "duck",
+    "sticker": "neat row",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "One, two, three happy little ducklings!",
+   "tts": "",
+   "show": {
+    "set": "room",
+    "prop": "duck",
+    "sticker": "Mama hugging",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "Today we counted to three!",
+   "tts": "",
+   "show": {
+    "set": "hills",
+    "prop": "duck",
+    "sticker": "numbers 1 2 3 float",
+    "you": null,
+    "text": "1 2 3",
+    "number": null,
+    "fx": ""
+   }
+  },
+  {
+   "say": "See you next time!",
+   "tts": "",
+   "show": {
+    "set": "studio",
+    "prop": "duck",
+    "sticker": "wave goodbye",
+    "you": null,
+    "text": "",
+    "number": null,
+    "fx": ""
+   }
+  }
+ ],
+ "yt_desc": "Learn to count to three with a cute duck family. Join Mama Duck as she finds her three little ducklings at the pond.",
+ "ig_caption": "Can you spot all three ducklings hiding by the pond? Count together with Mama Duck and her babies! 🦆💧 #CountingFun #PreschoolLearning #AnimalFriends",
+ "tt_caption": "Find the three ducklings and count to 3! 🦆",
+ "pinned_yt": "Who is hiding by the blue pond?",
+ "pinned_ig": "Who is hiding by the blue pond?",
+ "pinned_tt": "Who is hiding by the blue pond?",
+ "hashtags_yt": "#Shorts #Counting #KidsLearning #Ducklings",
+ "hashtags_ig": "#Counting #KidsEducation #AnimalStories #Preschool #Ducklings",
+ "hashtags_tt": "#Counting #Kids #Ducklings #LearnToCount",
+ "channel": "storybox",
+ "lang": "en",
+ "date": "2026-12-16",
+ "author": "Gemini batch (owner) + Cloudflare AI picture plan",
+ "trend": {
+  "title": "Where Are the Three Little Ducklings?",
+  "views": 0,
+  "wiki": ""
+ },
+ "sources": []
+}
