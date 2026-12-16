@@ -1,0 +1,37 @@
+name: QL picture finder (lists public-domain/CC pictures for a search)
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "Searches separated by ;"
+        required: true
+permissions:
+  contents: write
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Search NASA + Wikimedia Commons
+        env: { Q: "${{ inputs.q }}" }
+        run: |
+          mkdir -p /tmp/r && python3 - <<'PY' > /tmp/r/pictures.txt
+          import json, os, urllib.parse, urllib.request
+          def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'ql-finder/1.0 (bot)'}), timeout=40).read())
+          for q in os.environ['Q'].split(';'):
+              q = q.strip(); print('#####', q)
+              try:
+                  for it in get('https://images-api.nasa.gov/search?media_type=image&q=' + urllib.parse.quote(q))['collection']['items'][:12]:
+                      d = it['data'][0]; print('NASA', d['nasa_id'], '|', d.get('title', '')[:90], '|', d.get('date_created', '')[:10])
+              except Exception as e: print('NASA error', e)
+              try:
+                  r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=15&srsearch=' + urllib.parse.quote(q))
+                  names = [x['title'] for x in r['query']['search']]
+                  if names:
+                      info = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles=' + urllib.parse.quote('|'.join(names)))
+                      for p in info['query']['pages'].values():
+                          ii = (p.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata', {})
+                          print('COMMONS', p['title'][5:], '|', m.get('LicenseShortName', {}).get('value', '?'), '|', ii.get('width'), 'x', ii.get('height'))
+              except Exception as e: print('Commons error', e)
+          PY
+          cd /tmp/r && git init -q && git checkout -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pictures
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
