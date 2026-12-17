@@ -65,12 +65,26 @@ jobs:
             fi
             V=$OD/$SLUG.mp4; DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
             SIZE=$(stat -c %s "$V")
-            mkdir -p full && cp "$V" full/
-            if [ "$SIZE" -gt 48000000 ]; then   # Telegram takes 50 MB: send a smaller copy, the full file stays in the run's artifact
-              BR=$(python3 -c "print(int(45*8*1024/float('$DUR') - 128))")
-              ffmpeg -v error -y -i "$V" -c:v libx264 -b:v ${BR}k -pass 1 -an -f null /dev/null && \
-              ffmpeg -v error -y -i "$V" -c:v libx264 -b:v ${BR}k -pass 2 -c:a aac -b:a 128k "$OD/${SLUG}_telegram.mp4" && rm "$V"
-              python3 ql/telegram_send.py text "🎬 Dlhé video $SLUG: do Telegramu ide zmenšená kópia. Plná kvalita na nahranie na YouTube: $RUN_URL (dole Artifacts, 14 dní)." || true
+            # Owner, 2026-12-17: nothing is stored on GitHub (no artifacts, no committed videos). The Telegram copy is the
+            # upload file, so it must always fit under Telegram's 50 MB: a bigger video (every long one) is re-encoded to
+            # 1280x720 (a Short: 720x1280), two-pass, aiming at ~45 MB; if it still is over 48 MB, again with a lower bitrate.
+            if [ "$SIZE" -gt 48000000 ]; then
+              T="$OD/${SLUG}_720p.mp4"; F=1.0
+              for TRY in 1 2 3; do
+                BR=$(python3 -c "print(max(300, int(45e6*8/1000/float('$DUR')*$F - 128)))")
+                ffmpeg -v error -y -i "$V" -vf "scale='if(gt(iw,ih),1280,720)':'if(gt(iw,ih),720,1280)',setsar=1" \
+                  -c:v libx264 -preset slow -b:v ${BR}k -pass 1 -passlogfile /tmp/ql2pass -an -f null /dev/null && \
+                ffmpeg -v error -y -i "$V" -vf "scale='if(gt(iw,ih),1280,720)':'if(gt(iw,ih),720,1280)',setsar=1" \
+                  -c:v libx264 -preset slow -b:v ${BR}k -pass 2 -passlogfile /tmp/ql2pass -c:a aac -b:a 128k -movflags +faststart "$T"
+                [ -f "$T" ] && [ "$(stat -c %s "$T")" -le 48000000 ] && break
+                F=$(python3 -c "print($F*0.85)")
+              done
+              if [ -f "$T" ] && [ "$(stat -c %s "$T")" -le 48000000 ]; then
+                rm "$V"
+                python3 ql/telegram_send.py text "🎬 $SLUG: posielam zmenšenú verziu 720p ($(( $(stat -c %s "$T") / 1000000 )) MB), aby prešla cez Telegram. Plná kvalita sa na GitHube neukladá (tvoj pokyn), takže na YouTube nahraj práve túto kópiu z Telegramu." || true
+              else
+                python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL" || true
+              fi
             fi
             python3 ql/telegram_send.py package "$OD" || true
             mkdir -p ql/done && git mv "$Q" "ql/done/$(basename "$Q")"
