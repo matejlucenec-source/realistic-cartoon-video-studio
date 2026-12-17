@@ -8,7 +8,9 @@ The item (written and fact-checked by Claude, never by an AI writer on the runne
    "script": ["sentence", ...],                                    English narration, one entry per sentence
    "images": {"key": {"nasa": "AS13-62-8929"} | {"commons": "File name.jpg"}},   public domain / CC only
    "shots": [[first_sentence, "key", "in|out|left|right|up|down", [fx, fy], zoom, "label or null"], ...],
+            (first_sentence may be [sentence, word_index] to cut inside a long sentence: a new shot every 2-3 s)
    "thumb": {"img": "key", "focus": [fx, fy], "l1": "BIG WORDS", "l2": "SECOND LINE"},
+   "chapters": [[sentence, "Chapter title"], ...]   optional (long): fills {CHAPTERS} in popisy with real timestamps
    "popisy": "markdown with ## Platform / ### Info|Názov|Popis|Tagy blocks (telegram_send.py blocks format)"}
 Look = Quietly Legendary like Robert Smalls: archive photos, grade, grain, vignette, slow camera, place/date labels, calm
 narrator (Google Chirp, Orus: every channel its own voice, owner 2026-12-12; GNI keeps Charon), soft original drone music. No Nori, no Nori captions, no Nori thumbnails.
@@ -158,9 +160,14 @@ def main():
         if bad in said: probs.append(f'zakázaná fráza "{bad}" (VIRAL RULES B/D)')
     shots = []
     sh = it['shots']
+    def at(s0):   # a shot starts at a sentence (12) or at a word inside it ([12, 5] = the 6th word of sentence 12)
+        if isinstance(s0, list):
+            ws = [w['s'] for w in W if w['sent'] == s0[0]]
+            return ws[min(s0[1], len(ws) - 1)] if ws else start[s0[0]]
+        return start[s0]
     for i, (s0, key, move, focus, zoom, label) in enumerate(sh):
-        t0 = 0.0 if i == 0 else start[s0]
-        t1 = end if i == len(sh) - 1 else start[sh[i + 1][0]]
+        t0 = 0.0 if i == 0 else at(s0)
+        t1 = end if i == len(sh) - 1 else at(sh[i + 1][0])
         img = os.path.join('img', key + '.jpg')
         d = {'img': img, 'dur': round(t1 - t0, 3), 'move': move, 'zoom': zoom,
              'focus': span_frac(os.path.join(proj, img), focus, zoom, Wd, Hd)}
@@ -177,6 +184,9 @@ def main():
     poster(os.path.join(proj, 'img', th['img'] + '.jpg'), th.get('focus', [0.5, 0.5]), th.get('l1', ''), th.get('l2', ''),
            1080 if short else 1280, 1920 if short else 720, pic, it.get('grade', 'sepia'), th.get('kicker', ''))
     pop = it['popisy'].replace('{CREDITS}', '\n'.join(sorted(set(credits.values()))))
+    if it.get('chapters'):   # YouTube chapters from the real voice timings: [[sentence, "title"], ...], the first one starts at 0:00
+        ch = [f'{int(t // 60)}:{int(t % 60):02d} {name}' for t, name in ((0.0 if k == 0 else start[s0], name) for k, (s0, name) in enumerate(it['chapters']))]
+        pop = pop.replace('{CHAPTERS}', '\n'.join(ch))
     open(os.path.join(od, 'popisy.md'), 'w', encoding='utf8').write(pop)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video],
                                capture_output=True, text=True).stdout or 0)
