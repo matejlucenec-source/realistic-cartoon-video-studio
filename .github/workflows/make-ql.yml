@@ -89,7 +89,6 @@ jobs:
                 python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL" || true
               fi
             fi
-            python3 thumbs/thumbai.py ql "$OD" || true   # AI thumbnail (owner 2026-12-17)
             python3 ql/telegram_send.py package "$OD" || true
             mkdir -p ql/done && git mv "$Q" "ql/done/$(basename "$Q")"
             python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(sys.argv[2], r['kind'], round(r['duration'],1),'s')" "$OD/result.json" "$(basename "$Q")" >> ql/done/log.txt
