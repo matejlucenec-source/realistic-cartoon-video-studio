@@ -36,8 +36,20 @@ def get(url, tries=6):
             print(f'download retry {k + 1} in {wait}s: {str(e)[:80]}', flush=True); time.sleep(min(wait, 120))
 
 
+def as_jpeg(dest):
+    """Commons thumbnails of GIF/PNG/TIFF files keep their format: always store a real JPEG (2026-12-17, Doss .gif broke ffmpeg)"""
+    from PIL import Image
+    im = Image.open(dest)
+    if im.format != 'JPEG':
+        im.convert('RGB').save(dest, 'JPEG', quality=95)
+
+
 def fetch_image(src, dest):
     """download one picture; returns its credit line"""
+    cr = _fetch_image(src, dest); as_jpeg(dest); return cr
+
+
+def _fetch_image(src, dest):
     if 'nasa' in src:
         nid = src['nasa']
         items = []
