@@ -1,0 +1,270 @@
+{
+ "slug": "arkhipov_b59_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "ONE MAN SAID NO",
+ "script": [
+  "A Soviet submarine had a nuclear torpedo, and by one officer's account, its captain wanted to fire it.",
+  "October 1962, the Cuban Missile Crisis.",
+  "American warships had cornered the submarine B-59 near Cuba.",
+  "They dropped practice depth charges, as a signal to come up.",
+  "Down below, the crew was exhausted, and could not reach Moscow.",
+  "According to the officer, Captain Savitsky ordered the nuclear torpedo made ready.",
+  "But also on board was Vasili Arkhipov, a senior officer of the submarine flotilla.",
+  "He calmed the captain down. They surfaced instead.",
+  "Historians still argue how close it really came. The full Soviet reports are still secret.",
+  "But we know that on that day,"
+ ],
+ "images": {
+  "b59": {
+   "commons": "Soviet b-59 submarine.jpg"
+  },
+  "arkhipov": {
+   "commons": "Vasili Arkhipov (cropped).jpg"
+  },
+  "u2": {
+   "commons": "Cuba Missiles Crisis U-2 photo.jpg"
+  },
+  "excomm": {
+   "commons": "EXCOMM meeting, Cuban Missile Crisis, 29 October 1962.jpg"
+  },
+  "cony": {
+   "commons": "USS Cony (DD-508) underway in the Atlantic Ocean on 12 March 1968 (NH 104498).jpg"
+  },
+  "beale": {
+   "commons": "USS Beale (DD-471) underway on 27 October 1964 (NH 103711).jpg"
+  },
+  "b36": {
+   "commons": "USS Charles P. Cecil (DD-835) and a Martin SP-5B Marlin of VP-45 escort the Soviet submarine B-36 during the Cuban Missile Crisis, in October 1962.jpg"
+  },
+  "p2h": {
+   "commons": "P-2H Neptune over Soviet ship Oct 1962.jpg"
+  },
+  "blockade": {
+   "commons": "Blockade over Cuba, 1962.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "b59",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Submarine B-59, October 1962"
+  ],
+  [
+   [
+    0,
+    9
+   ],
+   "b36",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "u2",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "Cuba, October 1962"
+  ],
+  [
+   2,
+   "blockade",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   "beale",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "USS Beale"
+  ],
+  [
+   3,
+   "cony",
+   "up",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   "USS Cony"
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   "p2h",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   4,
+   "b59",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   5,
+   "b36",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    5,
+    6
+   ],
+   "b59",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "b36",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    6,
+    7
+   ],
+   "arkhipov",
+   "up",
+   [
+    0.5,
+    0.3
+   ],
+   1.25,
+   "Vasili Arkhipov"
+  ],
+  [
+   7,
+   "arkhipov",
+   "in",
+   [
+    0.5,
+    0.3
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    7,
+    4
+   ],
+   "b59",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   "B-59 surfaced"
+  ],
+  [
+   8,
+   "excomm",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "The White House, 29 October 1962"
+  ],
+  [
+   [
+    8,
+    8
+   ],
+   "u2",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   9,
+   "b59",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "b59",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "ONE MAN",
+  "l2": "SAID NO",
+  "kicker": "CUBA, 1962"
+ },
+ "popisy": "# Vasili Arkhipov and submarine B-59 (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: arkhipov_b59_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nThe Soviet Officer Who Kept a Nuclear Torpedo in Its Tube (1962)\n### Popis\nOn 27 October 1962, at the height of the Cuban Missile Crisis, U.S. destroyers including USS Beale and USS Cony dropped practice depth charges to signal the Soviet submarine B-59 to surface. According to communications officer Vadim Orlov, the exhausted captain, Valentin Savitsky, who could not reach Moscow, ordered the sub's nuclear torpedo made ready, and brigade commander Vasili Arkhipov calmed him down; B-59 surfaced. Orlov's account is disputed, other Soviet commanders doubt such an order, and the official debriefs are still secret.\n\nSources: National Security Archive (George Washington University), \"The Submarines of October\"; National Geographic, \"You (and almost everyone you know) owe your life to this man\".\n#Shorts #coldwar #history #cubanmissilecrisis\n## YouTube Shorts: pripnutý komentár\n### Text\nKnown vs. disputed: the depth charges and the surfacing are documented by the U.S. Navy. The torpedo order comes from one officer's account and is debated. Arkhipov died in 1998. Should more people know his name?\n\n## Instagram\n### Info\nSúbor: arkhipov_b59_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nOctober 1962. A submarine, a nuclear torpedo, and one officer who said no. Should more people know his name?\n#coldwar #history #cubanmissilecrisis #submarine #truestory\n\n## TikTok\n### Info\nSúbor: arkhipov_b59_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nA nuclear torpedo. One officer said no. Cuba, 1962.\n#coldwar #history #cubanmissilecrisis #submarine\n\n## Zdroje a fotky\n### Info\nZdroje: National Security Archive; National Geographic.\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
+}

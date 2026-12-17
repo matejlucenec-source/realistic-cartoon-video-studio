@@ -1,0 +1,242 @@
+{
+ "slug": "voyager_pale_blue_dot_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "THAT DOT IS US",
+ "script": [
+  "That tiny speck in the light is every person who has ever lived.",
+  "Voyager one launched in September 1977.",
+  "It flew past Jupiter and Saturn, and kept going.",
+  "Carl Sagan wanted it to turn around and photograph Earth.",
+  "It took years of requests, because pointing near the Sun could damage the cameras.",
+  "On February fourteenth, 1990, it took the picture, from about six billion kilometres away.",
+  "Earth was less than one pixel.",
+  "Soon after, the cameras were switched off for good.",
+  "In November 2026, Voyager one became the first spacecraft a full light-day from Earth.",
+  "And somewhere out there, it is still flying away from"
+ ],
+ "images": {
+  "dot": {
+   "nasa": "PIA00452"
+  },
+  "dot2": {
+   "nasa": "PIA23645"
+  },
+  "launch": {
+   "nasa": "PIA21746"
+  },
+  "record": {
+   "nasa": "PIA14113"
+  },
+  "ship": {
+   "commons": "Voyager spacecraft.jpg"
+  },
+  "portrait": {
+   "nasa": "PIA23681"
+  },
+  "sagan": {
+   "commons": "Carl Sagan Planetary Society.JPG"
+  },
+  "test": {
+   "commons": "Voyager testing at JPL.jpg"
+  },
+  "space": {
+   "nasa": "201309120010HQ"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "dot",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Earth, 14 February 1990"
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "dot2",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "launch",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "5 September 1977"
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   "test",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   2,
+   "ship",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   3,
+   "sagan",
+   "up",
+   [
+    0.5,
+    0.3
+   ],
+   1.25,
+   "Carl Sagan"
+  ],
+  [
+   4,
+   "portrait",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    4,
+    7
+   ],
+   "test",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   5,
+   "portrait",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "6 billion km away"
+  ],
+  [
+   [
+    5,
+    7
+   ],
+   "dot",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "dot2",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "0.12 pixel"
+  ],
+  [
+   7,
+   "ship",
+   "up",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   8,
+   "space",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "November 2026: one light-day away"
+  ],
+  [
+   [
+    8,
+    7
+   ],
+   "record",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   9,
+   "dot",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "dot",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "THAT DOT",
+  "l2": "IS US",
+  "kicker": "VOYAGER 1, 1990"
+ },
+ "popisy": "# Voyager 1 and the Pale Blue Dot (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: voyager_pale_blue_dot_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nThe Pale Blue Dot: Voyager 1's Last Look Back at Earth\n### Popis\nOn 14 February 1990, Voyager 1, about 6 billion kilometres (3.7 billion miles) from home, turned its cameras back and took a 60-frame \"Family Portrait\" of the solar system. In it, Earth is a crescent only 0.12 pixel in size, sitting in a scattered sunbeam. Carl Sagan first proposed the picture in 1981; it took years of requests, because pointing near the Sun risked the cameras. Shortly after, the cameras were turned off for good. On 18 November 2026, Voyager 1 became the first spacecraft to reach one light-day from Earth, about 16.1 billion miles away.\n\nSources: NASA Science, \"10 Things You Might Not Know About Voyager's Famous 'Pale Blue Dot' Photo\"; NASA Photojournal PIA00452; NASA news release, \"NASA's Voyager 1 Makes History Reaching One Light-Day From Earth\" (November 2026); EarthSky.\n#Shorts #voyager #space #nasa\n## YouTube Shorts: pripnutý komentár\n### Text\nVoyager 1 also carries the Golden Record, with sounds and pictures of Earth. A message now takes about a day to reach it. What would you put on the record?\n\n## Instagram\n### Info\nSúbor: voyager_pale_blue_dot_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nLess than one pixel. That is Earth, seen by Voyager 1 in 1990. What would you put on the Golden Record?\n#voyager #space #nasa #palebluedot #astronomy\n\n## TikTok\n### Info\nSúbor: voyager_pale_blue_dot_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nLess than one pixel. That is all of us.\n#voyager #space #nasa #palebluedot\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Science; NASA Photojournal; NASA (November 2026); EarthSky.\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
+}

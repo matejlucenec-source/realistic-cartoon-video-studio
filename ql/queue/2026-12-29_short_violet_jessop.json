@@ -1,0 +1,270 @@
+{
+ "slug": "violet_jessop_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "3 SHIPS. 3 DISASTERS.",
+ "script": [
+  "She was on board for three disasters, on three sister ships, and survived them all.",
+  "Violet Jessop was a stewardess.",
+  "September 1911: her ship, the Olympic, collided with the warship Hawke.",
+  "Nobody died. The Olympic limped home.",
+  "April 1912: she was on the Olympic's sister, the Titanic.",
+  "She was put into lifeboat sixteen, and an officer handed her a baby to hold.",
+  "November 1916: she was a nurse on the third sister, the hospital ship Britannic. It hit a mine.",
+  "Her lifeboat was pulled toward the turning propellers. She jumped, and hit her head.",
+  "She survived, and went back to sea. She died in 1971, aged eighty-three.",
+  "All this, because in 1911,"
+ ],
+ "images": {
+  "jessop": {
+   "commons": "Violet Jessop in Voluntary Aid Detachment Uniform.jpg"
+  },
+  "olympic": {
+   "commons": "RMS Olympic, 1911.JPG"
+  },
+  "hawke": {
+   "commons": "Hawke - Olympic collision.JPG"
+  },
+  "damage": {
+   "commons": "Olympic Hawke collision damage.jpg"
+  },
+  "titanic": {
+   "commons": "RMS Titanic 3.jpg"
+  },
+  "lifeboat": {
+   "commons": "Titanic lifeboat.jpg"
+  },
+  "britannic": {
+   "commons": "HMHS Britannic.jpg"
+  },
+  "deck": {
+   "commons": "HMHS Britannic Boat Deck.jpg"
+  },
+  "props": {
+   "commons": "RMS Olympic's propellers.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "jessop",
+   "in",
+   [
+    0.5,
+    0.3
+   ],
+   1.3,
+   "Violet Jessop"
+  ],
+  [
+   [
+    0,
+    8
+   ],
+   "britannic",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "jessop",
+   "in",
+   [
+    0.5,
+    0.3
+   ],
+   1.4,
+   null
+  ],
+  [
+   2,
+   "olympic",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   "RMS Olympic"
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   "hawke",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "20 September 1911"
+  ],
+  [
+   [
+    2,
+    7
+   ],
+   "damage",
+   "up",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   3,
+   "damage",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   4,
+   "titanic",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   "RMS Titanic, April 1912"
+  ],
+  [
+   5,
+   "lifeboat",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "Lifeboat 16"
+  ],
+  [
+   [
+    5,
+    8
+   ],
+   "titanic",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "britannic",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "HMHS Britannic, 1916"
+  ],
+  [
+   [
+    6,
+    9
+   ],
+   "deck",
+   "up",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   7,
+   "props",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Propellers of her sister ship Olympic"
+  ],
+  [
+   [
+    7,
+    7
+   ],
+   "deck",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   8,
+   "jessop",
+   "in",
+   [
+    0.5,
+    0.3
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    8,
+    6
+   ],
+   "olympic",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   9,
+   "olympic",
+   "in",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "jessop",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "l1": "3 SHIPS",
+  "l2": "3 DISASTERS",
+  "kicker": "TITANIC & SISTERS"
+ },
+ "popisy": "# Violet Jessop, three ships, three disasters (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: violet_jessop_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nViolet Jessop: She Survived the Titanic and Both of Its Sisters' Disasters\n### Popis\nViolet Jessop (1887-1971), born in Argentina, worked as a stewardess for the White Star Line. She was aboard RMS Olympic when it collided with the cruiser HMS Hawke on 20 September 1911 (no one died); aboard Titanic in April 1912, when she was put into lifeboat 16 and handed a baby; and aboard the hospital ship Britannic as a nurse when it hit a mine in the Aegean on 21 November 1916. Her lifeboat was drawn toward the propellers, she jumped and suffered a head injury, and survived. She retired in 1950 and died in Suffolk in 1971, aged 83.\n\nSources: National Geographic, \"This woman survived the Titanic and its sister ship's sinking\"; Wikipedia, \"Violet Jessop\"; her memoir Titanic Survivor (ed. John Maxtone-Graham, 1997).\n#Shorts #titanic #history #britannic\n## YouTube Shorts: pripnutý komentár\n### Text\nA friend later told her never to undertake another disaster without first making sure of her toothbrush. Would you have gone back to sea?\n\n## Instagram\n### Info\nSúbor: violet_jessop_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nOlympic, Titanic, Britannic. One stewardess was on board for all three disasters. Would you have gone back to sea?\n#titanic #history #britannic #ocean #truestory\n\n## TikTok\n### Info\nSúbor: violet_jessop_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThree sister ships. Three disasters. She survived all of them.\n#titanic #history #britannic #ocean\n\n## Zdroje a fotky\n### Info\nZdroje: National Geographic; Wikipedia (Violet Jessop); memoir Titanic Survivor.\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
+}
