@@ -65,7 +65,7 @@ def make(s, seed=0):
         else:
             d.text((x, y), txt, font=f, fill=col, stroke_width=max(6, f.size // 14), stroke_fill='#000000')
         y += f.size * 1.18
-    if s.get('arrow', True):          # red arrow from the text toward the subject
+    if s.get('arrow', False):          # red arrow from the text toward the subject
         ar = Image.new('RGBA', (W, H)); a = ImageDraw.Draw(ar)
         (x1, y1), (x2, y2) = ((W * .78, H * .30), (W * .62, H * .50)) if tall else ((W * .50, H * .70), (W * .66, H * .58))
         a.line([(x1, y1), (x2, y2)], fill='#ff2a2a', width=22 if not tall else 28)
