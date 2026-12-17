@@ -1,0 +1,226 @@
+{
+ "slug": "togo_serum_run_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "script": [
+  "Central Park's famous sled dog statue isn't the dog who ran the hardest miles.",
+  "January 1925. Diphtheria broke out in Nome, Alaska.",
+  "The serum reached the railroad at Nenana, six hundred seventy-four miles away.",
+  "Twenty mushers carried it in a relay.",
+  "But one team ran far longer.",
+  "Leonhard Seppala and his veteran lead dog, Togo, covered two hundred sixty-one miles.",
+  "Togo led them across frozen Norton Sound.",
+  "Balto led the last fifty-five miles into Nome.",
+  "In just over five days, the serum reached Nome.",
+  "That same year, Balto got his bronze statue in New York.",
+  "That's why, even today,"
+ ],
+ "images": {
+  "statue": {
+   "commons": "Balto memorial in Central Park.jpg"
+  },
+  "statue2": {
+   "commons": "Estatua de Balto.jpg"
+  },
+  "nome": {
+   "commons": "Saint Joseph Catholic church, Federal Court House, and other buildings viewed behind high snow drift on Steadman Avenue, Nome (AL+CA 6491).jpg"
+  },
+  "map": {
+   "commons": "Iditarod Trail BLM map.jpg"
+  },
+  "serum": {
+   "commons": "Dog sled serum delivery to Nome.jpg"
+  },
+  "seppala": {
+   "commons": "Leonhard Seppala with dogs.jpg"
+  },
+  "seppala16": {
+   "commons": "Leonhard Seppala, winner of 9th All Alaska Sweekstakes, Nome, Alaska, April 14, 1916 (AL+CA 5912).jpg"
+  },
+  "norton": {
+   "commons": "Alaska - Norton Sound - NARA - 23942217.jpg"
+  },
+  "kaasen": {
+   "commons": "Gunnar Kaasen with Balto.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "statue",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   "Central Park, New York"
+  ],
+  [
+   [
+    0,
+    8
+   ],
+   "seppala",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "nome",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Nome, Alaska"
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   "nome",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.5,
+   "January 1925"
+  ],
+  [
+   2,
+   "map",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Nenana to Nome: 674 miles"
+  ],
+  [
+   3,
+   "serum",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "The serum relay, 1925"
+  ],
+  [
+   4,
+   "seppala16",
+   "in",
+   [
+    0.5,
+    0.35
+   ],
+   1.25,
+   null
+  ],
+  [
+   5,
+   "seppala",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   "Leonhard Seppala and his dogs"
+  ],
+  [
+   [
+    5,
+    7
+   ],
+   "seppala",
+   "in",
+   [
+    0.4,
+    0.6
+   ],
+   1.6,
+   "261 miles"
+  ],
+  [
+   6,
+   "norton",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Norton Sound"
+  ],
+  [
+   7,
+   "kaasen",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.25,
+   "Gunnar Kaasen and Balto"
+  ],
+  [
+   8,
+   "serum",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   "2 February 1925"
+  ],
+  [
+   9,
+   "statue2",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   "Unveiled December 1925"
+  ],
+  [
+   10,
+   "statue",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.15,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "seppala",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "THE REAL HERO",
+  "l2": "GOT NO STATUE",
+  "kicker": "NOME, 1925"
+ },
+ "hook": "THE STATUE HONOURS THE WRONG DOG?",
+ "cta": null,
+ "popisy": "# Togo, the forgotten hero of Nome (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: togo_serum_run_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nThe Sled Dog Who Ran the Hardest Miles to Nome (Not Balto)\n### Popis\nIn January 1925 diphtheria broke out in Nome, Alaska. The antitoxin serum went by train to Nenana, still 674 miles away, and 20 mushers with more than 150 dogs carried it on to Nome in a relay. Leonhard Seppala and his lead dog Togo ran the longest stretch, 261 miles, crossing the sea ice of Norton Sound. Gunnar Kaasen's team, led by Balto, ran the last 55 miles and reached Nome on 2 February: 127.5 hours on the trail. Balto's statue in Central Park was unveiled in December 1925.\n\nSources: National Park Service, \"Togo\" (Iditarod National Historic Trail / Denali); Smithsonian Magazine, \"This Heroic Dog Raced Across the Frozen Alaskan Wilderness to Deliver Life-Saving Medicine, but His Contributions Were Long Overlooked\"; Alaska State Archives, \"Serum Run of 1925\".\n#Shorts #history #sleddog #alaska\n## YouTube Shorts: pripnutý komentár\n### Text\nSeppala later wrote: 'I resented the statue to Balto, for if any dog deserved special mention, it was Togo.' Togo's mounted body is now at the Iditarod Trail headquarters museum in Wasilla, Alaska. Which dog do you think deserves the statue?\n\n## Instagram\n### Info\nSúbor: togo_serum_run_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nEveryone knows Balto. But the longest, hardest part of the 1925 serum run to Nome was led by Togo. Did you know his name?\n#history #sleddog #alaska #husky #dogsofinstagram\n\n## Instagram: pripnutý komentár\n### Text\nSeppala called Togo 'the best dog that ever traveled the Alaska trail.'\n\n## TikTok\n### Info\nSúbor: togo_serum_run_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nBalto got the statue. Togo ran 261 miles. Nome, 1925.\n#history #sleddog #alaska #husky\n\n## Zdroje a fotky\n### Info\nZdroje: National Park Service (Togo); Smithsonian Magazine; Alaska State Archives (Serum Run of 1925).\nFotky (Wikimedia Commons, public domain / CC):\n{CREDITS}\n"
+}

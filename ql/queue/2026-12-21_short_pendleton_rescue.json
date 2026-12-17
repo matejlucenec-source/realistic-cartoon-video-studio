@@ -1,0 +1,236 @@
+{
+ "slug": "pendleton_rescue_short",
+ "kind": "short",
+ "grade": "bw",
+ "grate": 1.0,
+ "script": [
+  "Four men in a thirty-six-foot lifeboat drove straight into sixty-foot waves.",
+  "February 1952. A storm off Cape Cod split an oil tanker in two.",
+  "Thirty-three men were trapped on its sinking stern.",
+  "Bernie Webber and three crewmen set out from Chatham.",
+  "On the sandbar, a wave smashed the windshield and ripped away the compass.",
+  "No compass, no windshield, snow. Webber still found the broken ship.",
+  "One by one, the sailors jumped down into the boat.",
+  "One man was lost. Thirty-two were saved.",
+  "Built for twelve survivors, the boat came home with thirty-six men.",
+  "It all began that night, when"
+ ],
+ "images": {
+  "boat": {
+   "commons": "Coast Guard Motor Lifeboat CG 36500.jpg"
+  },
+  "boattop": {
+   "commons": "Top View of the Coast Guard Motor Lifeboat CG 36500.jpg"
+  },
+  "sink": {
+   "commons": "Pendleton Sinking Ship.jpg"
+  },
+  "webber": {
+   "commons": "Bernard C. Webber.jpg"
+  },
+  "webber2": {
+   "commons": "USCG Petty Officer Bernard C. Webber lead the dramatic rescue of 33 sailors from the stricken freighter Pendleton -a.jpg"
+  },
+  "crewa": {
+   "commons": "Bernard C. Webber and his crew commemorate the Pendelton rescue -a.jpg"
+  },
+  "crewb": {
+   "commons": "Bernard C. Webber and his crew commemorate the Pendelton rescue -b.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "boat",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Motor lifeboat CG 36500"
+  ],
+  [
+   [
+    0,
+    8
+   ],
+   "sink",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "sink",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "18 February 1952"
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   "sink",
+   "in",
+   [
+    0.6,
+    0.5
+   ],
+   1.5,
+   "SS Pendleton, off Cape Cod"
+  ],
+  [
+   2,
+   "sink",
+   "right",
+   [
+    0.4,
+    0.5
+   ],
+   1.45,
+   null
+  ],
+  [
+   3,
+   "webber",
+   "in",
+   [
+    0.5,
+    0.3
+   ],
+   1.25,
+   "Bernard \"Bernie\" Webber"
+  ],
+  [
+   4,
+   "boattop",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    4,
+    6
+   ],
+   "boat",
+   "in",
+   [
+    0.45,
+    0.45
+   ],
+   1.5,
+   null
+  ],
+  [
+   5,
+   "webber2",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.2,
+   null
+  ],
+  [
+   [
+    5,
+    6
+   ],
+   "sink",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   6,
+   "boat",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   7,
+   "crewb",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.25,
+   null
+  ],
+  [
+   8,
+   "boattop",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   "Built for 12 survivors"
+  ],
+  [
+   [
+    8,
+    6
+   ],
+   "crewa",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   "The boat and its crew, honoured in 2002"
+  ],
+  [
+   9,
+   "boat",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.15,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "sink",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "32 SAVED",
+  "l2": "IN A 36-FOOT BOAT",
+  "kicker": "CAPE COD, 1952"
+ },
+ "hook": "INTO 60-FOOT WAVES",
+ "cta": null,
+ "popisy": "# The Pendleton rescue (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: pendleton_rescue_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nFour Coast Guardsmen, a 36-Foot Boat and a Tanker Split in Two\n### Popis\nOn 18 February 1952, a nor'easter off Cape Cod broke the 502-foot tanker SS Pendleton in two. Coast Guard Boatswain's Mate Bernard 'Bernie' Webber and three crewmen, Andrew Fitzgerald, Richard Livesey and Ervin Maske, took the 36-foot motor lifeboat CG 36500 out from Chatham. Crossing the Chatham Bar, waves smashed the windshield and tore away the compass, yet they found the stern and took off 32 of the 33 men on it. The boat, built to carry 12 survivors, came back with 36 people aboard. All four crewmen received the Gold Lifesaving Medal.\n\nSources: U.S. Coast Guard, \"Bernard 'Bernie' Webber and the greatest small-boat rescue in Coast Guard history\"; National Park Service, \"Motor Lifeboat CG 36500\" (Maritime Heritage, National Register); U.S. Naval Institute Proceedings, article on the Pendleton rescue (December 2001).\n#Shorts #coastguard #history #maritimehistory\n## YouTube Shorts: pripnutý komentár\n### Text\nThat same night the storm also broke a second tanker, the Fort Mercer, apart off Cape Cod; Coast Guard cutters and a Navy ship saved 38 of her men. CG 36500 still exists and is kept by the Orleans Historical Society on Cape Cod. Would you have volunteered to go?\n\n## Instagram\n### Info\nSúbor: pendleton_rescue_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nA tanker split in two. 60-foot seas. Four Coast Guardsmen in a 36-foot boat brought 32 men home. Would you have gone out?\n#coastguard #history #maritimehistory #capecod #ocean\n\n## Instagram: pripnutý komentár\n### Text\nThe boat was built to carry 12 survivors. It came back with 36 people aboard.\n\n## TikTok\n### Info\nSúbor: pendleton_rescue_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\n32 sailors saved in a boat built for 12. Cape Cod, 1952.\n#coastguard #history #maritimehistory #capecod\n\n## Zdroje a fotky\n### Info\nZdroje: U.S. Coast Guard; National Park Service (CG 36500); U.S. Naval Institute Proceedings (2001).\nFotky (Wikimedia Commons, public domain / CC):\n{CREDITS}\n"
+}

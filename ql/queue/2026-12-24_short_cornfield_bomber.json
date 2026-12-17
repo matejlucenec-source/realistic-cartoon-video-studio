@@ -1,0 +1,248 @@
+{
+ "slug": "cornfield_bomber_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "script": [
+  "The pilot ejected. His empty jet flew on and landed itself.",
+  {
+   "text": "Montana, February 1970. An F-106 on a training flight.",
+   "say": "Montana, February 1970. An F one-oh-six on a training flight."
+  },
+  "The jet fell into a flat spin that Gary Foust could not stop.",
+  "At about fifteen thousand feet, he ejected.",
+  "His wingman radioed: Gary, you better get back in it!",
+  "After he ejected, the jet's balance changed, and it came out of the spin.",
+  "It glided down and belly-landed in a snowy field.",
+  "Its engine ran on for almost two hours, until the fuel ran out.",
+  "Repaired, it flew again. Today it sits in the Air Force museum.",
+  "All because, over Montana,"
+ ],
+ "images": {
+  "field": {
+   "commons": "F-106 unmanned landing.jpg"
+  },
+  "fieldcrop": {
+   "commons": "F-106 unmanned landing crop.jpg"
+  },
+  "side": {
+   "commons": "Cornfield Bomber Landed Side View.jpg"
+  },
+  "aerial": {
+   "commons": "Cornfield Bomber Aerial View 01.jpg"
+  },
+  "flight": {
+   "commons": "Convair F-106A Delta Dart.jpg"
+  },
+  "f106": {
+   "commons": "186th Fighter-Interceptor Squadron F-106 Delta Dart 57-2517.jpg"
+  },
+  "cockpit": {
+   "commons": "Cornfield Bomber Cockpit 1.jpg"
+  },
+  "repairs": {
+   "commons": "Cornfield Bomber Repairs.jpg"
+  },
+  "museum": {
+   "commons": "Cornfield Bomber Museum Frontal View.jpg"
+  },
+  "tail": {
+   "commons": "Cornfield Bomber Tail.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "field",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "2 February 1970"
+  ],
+  [
+   [
+    0,
+    3
+   ],
+   "side",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "No one on board"
+  ],
+  [
+   1,
+   "flight",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Convair F-106 Delta Dart"
+  ],
+  [
+   2,
+   "f106",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    2,
+    7
+   ],
+   "cockpit",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   3,
+   "cockpit",
+   "up",
+   [
+    0.5,
+    0.45
+   ],
+   1.45,
+   "1st Lt. Gary Foust ejects"
+  ],
+  [
+   4,
+   "f106",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.45,
+   null
+  ],
+  [
+   5,
+   "flight",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   6,
+   "fieldcrop",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Near Big Sandy, Montana"
+  ],
+  [
+   [
+    6,
+    5
+   ],
+   "aerial",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   7,
+   "side",
+   "in",
+   [
+    0.4,
+    0.5
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    7,
+    7
+   ],
+   "tail",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   8,
+   "repairs",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Repaired"
+  ],
+  [
+   [
+    8,
+    5
+   ],
+   "museum",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "National Museum of the U.S. Air Force"
+  ],
+  [
+   9,
+   "field",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.15,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "side",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "NO PILOT",
+  "l2": "IT LANDED ANYWAY",
+  "kicker": "MONTANA, 1970"
+ },
+ "hook": "NO PILOT. IT LANDED ANYWAY.",
+ "cta": null,
+ "popisy": "# The Cornfield Bomber (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: cornfield_bomber_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nThe Fighter Jet That Landed Itself After the Pilot Ejected\n### Popis\nOn 2 February 1970, 1st Lt. Gary Foust of the 71st Fighter-Interceptor Squadron was flying F-106A 58-0787 on a training mission from Malmstrom Air Force Base, Montana, when the jet entered a flat spin he could not stop. He ejected; the change in the jet's balance and shape let it recover on its own, and it belly-landed in a snowy field near Big Sandy, Montana. Its engine idled until the fuel ran out, about an hour and 45 minutes later. The jet was repaired, returned to service and is now at the National Museum of the U.S. Air Force.\n\nSources: National Museum of the U.S. Air Force, \"Convair F-106A Delta Dart\" fact sheet; Air & Space Forces Magazine, \"Gary, You Better Get Back In It!\" (April 2009); Air Education and Training Command, \"Plane lands itself after pilot ejects four decades ago in Montana\".\n#Shorts #aviation #aviationhistory #fighterjet\n## YouTube Shorts: pripnutý komentár\n### Text\nFoust landed safely in the hills and was brought out by locals on snowmobiles. The jet got the nickname 'Cornfield Bomber' and later served with the 49th Fighter-Interceptor Squadron in New York. Would you have climbed back into it?\n\n## Instagram\n### Info\nSúbor: cornfield_bomber_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nHe ejected from a spinning F-106. The jet recovered by itself and landed in a snowy Montana field, engine still running. Would you fly it again?\n#aviation #aviationhistory #fighterjet #airforce #history\n\n## Instagram: pripnutý komentár\n### Text\nWhen a local officer reported a pilotless jet still running in a field, the base told him to let it run out of fuel.\n\n## TikTok\n### Info\nSúbor: cornfield_bomber_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThe pilot ejected. The jet landed itself. Montana, 1970.\n#aviation #aviationhistory #fighterjet #airforce\n\n## Zdroje a fotky\n### Info\nZdroje: National Museum of the U.S. Air Force; Air & Space Forces Magazine (2009); AETC news.\nFotky (Wikimedia Commons, public domain (U.S. Air Force)):\n{CREDITS}\n"
+}
