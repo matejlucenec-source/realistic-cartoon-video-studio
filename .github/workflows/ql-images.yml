@@ -15,22 +15,43 @@ jobs:
         env: { Q: "${{ inputs.q }}" }
         run: |
           mkdir -p /tmp/r && python3 - <<'PY' > /tmp/r/pictures.txt
-          import json, os, urllib.parse, urllib.request
-          def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'ql-finder/1.0 (bot)'}), timeout=40).read())
+          import json, os, urllib.error, urllib.parse, urllib.request
+          import time
+          def get(u):
+              for k in range(6):   # Commons answers 429 to fast bursts: wait and retry
+                  try:
+                      r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'QuietlyLegendaryFinder/1.1 (private video project; github bot)'}), timeout=40).read())
+                      time.sleep(1.5); return r
+                  except urllib.error.HTTPError as e:
+                      if e.code != 429 or k == 5: raise
+                      time.sleep(10 * (k + 1))
+          def info(names):
+              for i in range(0, len(names), 40):
+                  r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles=' + urllib.parse.quote('|'.join(names[i:i + 40])))
+                  for p in r['query']['pages'].values():
+                      ii = (p.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata', {})
+                      print('COMMONS', p['title'][5:], '|', m.get('LicenseShortName', {}).get('value', '?'), '|', ii.get('width'), 'x', ii.get('height'), '|', m.get('DateTimeOriginal', {}).get('value', '')[:40])
           for q in os.environ['Q'].split(';'):
               q = q.strip(); print('#####', q)
+              if q.startswith('cat:'):   # cat:Category name -> every file in that Commons category
+                  try:
+                      names, cont = [], ''
+                      while True:
+                          r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&list=categorymembers&cmtype=file&cmlimit=200&cmtitle=' + urllib.parse.quote('Category:' + q[4:].strip()) + cont)
+                          names += [x['title'] for x in r['query']['categorymembers']]
+                          if 'continue' not in r or len(names) > 600: break
+                          cont = '&cmcontinue=' + urllib.parse.quote(r['continue']['cmcontinue'])
+                      info(names)
+                  except Exception as e: print('Commons error', e)
+                  continue
               try:
                   for it in get('https://images-api.nasa.gov/search?media_type=image&q=' + urllib.parse.quote(q))['collection']['items'][:12]:
                       d = it['data'][0]; print('NASA', d['nasa_id'], '|', d.get('title', '')[:90], '|', d.get('date_created', '')[:10])
               except Exception as e: print('NASA error', e)
               try:
-                  r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=15&srsearch=' + urllib.parse.quote(q))
+                  r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=25&srsearch=' + urllib.parse.quote(q))
                   names = [x['title'] for x in r['query']['search']]
-                  if names:
-                      info = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles=' + urllib.parse.quote('|'.join(names)))
-                      for p in info['query']['pages'].values():
-                          ii = (p.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata', {})
-                          print('COMMONS', p['title'][5:], '|', m.get('LicenseShortName', {}).get('value', '?'), '|', ii.get('width'), 'x', ii.get('height'))
+                  if names: info(names)
               except Exception as e: print('Commons error', e)
           PY
           cd /tmp/r && git init -q && git checkout -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pictures
