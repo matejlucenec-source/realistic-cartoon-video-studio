@@ -29,10 +29,15 @@ jobs:
               for i in range(0, len(names), 40):
                   r = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|size&titles=' + urllib.parse.quote('|'.join(names[i:i + 40])))
                   for p in r['query']['pages'].values():
+                      if 'missing' in p: print('MISSING', p['title']); continue
                       ii = (p.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata', {})
                       print('COMMONS', p['title'][5:], '|', m.get('LicenseShortName', {}).get('value', '?'), '|', ii.get('width'), 'x', ii.get('height'), '|', m.get('DateTimeOriginal', {}).get('value', '')[:40])
           for q in os.environ['Q'].split(';'):
               q = q.strip(); print('#####', q)
+              if q.startswith('file:'):   # file:Exact name.jpg -> check that it exists + its licence
+                  try: info(['File:' + q[5:].strip()])
+                  except Exception as e: print('Commons error', e)
+                  continue
               if q.startswith('cat:'):   # cat:Category name -> every file in that Commons category
                   try:
                       names, cont = [], ''
