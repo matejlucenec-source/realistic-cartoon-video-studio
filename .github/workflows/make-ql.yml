@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -45,7 +48,7 @@ jobs:
       - name: Install
         if: env.DUE != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig fonts-montserrat
           pip install -q pycairo "numpy>=2.0.2" scipy pillow soundfile
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
           mkdir -p ~/.local/share/fonts && cp ql/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
@@ -86,6 +89,7 @@ jobs:
                 python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL" || true
               fi
             fi
+            python3 thumbs/thumbai.py ql "$OD" || true   # AI thumbnail (owner 2026-12-17)
             python3 ql/telegram_send.py package "$OD" || true
             mkdir -p ql/done && git mv "$Q" "ql/done/$(basename "$Q")"
             python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(sys.argv[2], r['kind'], round(r['duration'],1),'s')" "$OD/result.json" "$(basename "$Q")" >> ql/done/log.txt
