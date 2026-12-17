@@ -8,3 +8,4 @@
 2026-12-14_short_skylab_rescue.json short 37.1 s
 2026-12-15_short_sts49_intelsat.json short 40.0 s
 2026-12-16_short_gemini6_jingle_bells.json short 44.0 s
+2026-12-17_long_shackleton_lifeboat.json long 409.3 s
