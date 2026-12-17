@@ -14,7 +14,7 @@ Never print the token, never write it into the repository.
 Limits: the public bot API accepts uploads up to 50 MB. A bigger video is not sent; a message says where it is instead
 (exit code 3), unless TELEGRAM_API_URL points at a local Bot API server (up to 2000 MB).
 """
-import json, mimetypes, os, subprocess, sys, tempfile, time, urllib.request, uuid
+import re, json, mimetypes, os, subprocess, sys, tempfile, time, urllib.request, uuid
 
 CFG = os.path.expanduser('~/.config/kreslene')
 LIMIT = 49 * 1024 * 1024
@@ -138,6 +138,10 @@ def blocks(md_path):
             flush(); sub, cur = line[4:].strip(), []
         elif not line.startswith('# '): cur.append(line)
     flush()
+    if not re.search(r'^### *Tag', src, re.M | re.I):   # owner 2026-12-17: tags always as their own message
+        from yt_tags import yt_tags
+        t = re.search(r'^### *N[áa]zov\s*\n(.+)', src, re.M | re.I) or re.search(r'^### *Title\s*\n(.+)', src, re.M | re.I)
+        if t: copybox('YouTube · TAGY', yt_tags(t.group(1).strip(), src))
 
 
 def package(folder):
