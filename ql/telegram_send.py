@@ -108,9 +108,10 @@ def copybox(label, body):
     import html
     body = body.strip()
     if not body: return
-    if len(body) > 3800: text(label); text(body); return
+    # owner 2026-12-17: like nowMation/Príbehobox: only the text to paste, no header, no label
+    if len(body) > 3800: text(body); return
     call('sendMessage', {'chat_id': CHAT, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true',
-                         'text': f'<b>{html.escape(label)}</b>\n<pre>{html.escape(body)}</pre>'})
+                         'text': f'<code>{html.escape(body)}</code>'})
 
 
 def blocks(md_path):
@@ -129,7 +130,7 @@ def blocks(md_path):
     def flush():
         body = ''.join(cur).strip()
         if sub is None or not body: return
-        if sub.lower().startswith('info'): text(f'📌 {plat}\n{body}')
+        if sub.lower().startswith('info'): return   # owner 2026-12-17: no info messages, only copy-ready texts
         else: copybox(f'{plat} · {sub.upper()}', body)
     for line in src.splitlines(True):
         if line.startswith('## '):
