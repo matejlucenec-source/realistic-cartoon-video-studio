@@ -12,13 +12,20 @@ STYLE = (', cinematic, dramatic lighting, high contrast, vivid saturated colours
          'simple uncluttered background, no text, no letters, no watermark')
 
 
-def flux(prompt, seed=0):
-    acc, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'], os.environ['CLOUDFLARE_API_TOKEN']
-    req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
-                                 json.dumps({'prompt': prompt + STYLE, 'steps': 8, 'seed': seed}).encode(),
-                                 {'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'})
-    r = json.load(urllib.request.urlopen(req, timeout=120))
-    return Image.open(io.BytesIO(base64.b64decode(r['result']['image']))).convert('RGB')
+def flux(prompt, seed=0, tall=False):
+    """lucid-origin (sharper, real 16:9 / 9:16), fallback flux-1-schnell (square, cropped)."""
+    import urllib.error
+    acc, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'], os.environ['CLOUDFLARE_API_TOKEN']; err = []
+    for m, extra in (('@cf/leonardo/lucid-origin', {'width': 1088 if not tall else 768, 'height': 608 if not tall else 1344, 'seed': seed}),
+                     ('@cf/black-forest-labs/flux-1-schnell', {'steps': 8})):
+        try:
+            req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{m}',
+                                         json.dumps(dict(prompt=prompt + STYLE, **extra)).encode(),
+                                         {'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'})
+            r = json.load(urllib.request.urlopen(req, timeout=180))
+            return Image.open(io.BytesIO(base64.b64decode(r['result']['image']))).convert('RGB')
+        except urllib.error.HTTPError as e: err.append(f'{m} {e.code} {e.read().decode()[:200]}')
+    raise RuntimeError(' | '.join(err))
 
 
 def cover(img, w, h, focus=0.62):
@@ -37,7 +44,7 @@ def fit(d, text, maxw, size):
 
 def make(s, seed=0):
     tall = s.get('fmt') == '9x16'; W, H = (1080, 1920) if tall else (1280, 720)
-    bg = cover(flux(s['prompt'], seed), W, H, 0.5 if tall else 0.7)
+    bg = cover(flux(s['prompt'], seed, tall), W, H, 0.5 if tall else 0.7)
     bg = Image.eval(bg, lambda v: min(255, int(v * 1.08)))
     # darken the text side so the words pop
     sh = Image.new('L', (W, H)); d = ImageDraw.Draw(sh)
