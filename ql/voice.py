@@ -110,6 +110,12 @@ def main():
         extra = float(s.get('pause', 0)) if isinstance(s, dict) else 0.0   # {"text": ..., "pause": 3.5}: silence after the line (quiz thinking time)
         pieces += [pcm, gap, np.zeros(int(extra * RATE), dtype=np.int16)]; t += dur + GAP + extra
     allpcm = np.concatenate(pieces)
+    # hook starts at once (QA: first word <= 0.6 s): cut the TTS's leading silence and shift every word (2026-12-17)
+    lead = max(0.0, words[0]['s'] - 0.08) if words else 0.0
+    if lead > 0.05:
+        allpcm = allpcm[int(lead * RATE):]
+        for w in words: w['s'] = round(max(0, w['s'] - lead), 3); w['e'] = round(max(0.05, w['e'] - lead), 3)
+        t -= lead
     out = os.path.join(proj, 'audio', 'vo.wav'); raw = os.path.join(proj, 'audio', 'vo_raw.wav')
     with wave.open(raw, 'wb') as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes(allpcm.tobytes())

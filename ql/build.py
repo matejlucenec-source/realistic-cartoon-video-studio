@@ -22,13 +22,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'QuietlyLegendaryBot/1.0 (private video project; github.com/matejlucenec-source)'}
 
 
-def get(url, tries=4):
+def get(url, tries=6):
+    # Wikimedia answers 429 when it is asked too fast or for non-standard thumbnail widths (2026-12-17): standard widths only,
+    # a short pause before every download, and a long wait (Retry-After) on 429.
     for k in range(tries):
         try:
+            time.sleep(1.0)
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
         except Exception as e:
             if k == tries - 1: raise
-            time.sleep(5 * (k + 1))
+            ra = getattr(e, 'headers', None) and e.headers.get('Retry-After')
+            wait = int(ra) if ra and str(ra).isdigit() else (20 * (k + 1) if getattr(e, 'code', 0) == 429 else 5 * (k + 1))
+            print(f'download retry {k + 1} in {wait}s: {str(e)[:80]}', flush=True); time.sleep(min(wait, 120))
 
 
 def fetch_image(src, dest):
@@ -48,7 +53,7 @@ def fetch_image(src, dest):
     if 'commons' in src:
         t = 'File:' + src['commons']
         js = json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata'
-                            '&iiurlwidth=3000&titles=' + urllib.parse.quote(t)))
+                            '&iiurlwidth=1920&titles=' + urllib.parse.quote(t)))
         page = next(iter(js['query']['pages'].values()))
         if 'imageinfo' not in page: raise SystemExit(f'Commons file missing: {t}')
         ii = page['imageinfo'][0]; md = ii.get('extmetadata', {})
