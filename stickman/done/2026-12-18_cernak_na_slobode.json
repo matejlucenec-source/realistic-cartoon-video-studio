@@ -21,82 +21,96 @@
   {
    "sk": "Čo keby bol Mikuláš Černák zase na slobode?",
    "action": "intro",
-   "prop": "🔒"
+   "prop": "🔒",
+   "count": 0
   },
   {
    "sk": "Vieš, že raz už naozaj vonku bol?",
    "action": "think",
-   "prop": "🤔"
+   "prop": "🤔",
+   "count": 0
   },
   {
    "sk": "V decembri 1997 sa bývalý bos banskobystrického podsvetia ocitne za mrežami.",
    "action": "think",
    "prop": "🔒",
    "scene": "a stick figure in striped prison clothes sitting on a bed in a small prison cell",
-   "mood": "think"
+   "mood": "think",
+   "count": 0
   },
   {
    "sk": "Lenže dvadsiateho deviateho novembra 2002 ho súd podmienečne prepustí.",
    "action": "clock",
    "prop": "🚪",
-   "punch": "2002"
+   "punch": "2002",
+   "count": 0
   },
   {
    "sk": "O pár týždňov lyžuje na Štrbskom plese.",
    "action": "happy",
    "prop": "⛷️",
    "scene": "a stick figure skier riding a ski lift in snowy mountains, sunny day",
-   "mood": "happy"
+   "mood": "happy",
+   "count": 0
   },
   {
    "sk": "Na vleku vraj predbieha a ohrozuje lyžiarov. Svedok? Premiér Dzurinda.",
    "action": "shock",
-   "prop": "😳"
+   "prop": "😳",
+   "count": 0
   },
   {
    "sk": "Premiér podá podnet. Minister spravodlivosti už predtým napadol jeho prepustenie.",
    "action": "hot",
-   "prop": "📄"
+   "prop": "📄",
+   "count": 0
   },
   {
    "sk": "Marec 2003: Najvyšší súd prepustenie zruší. Musí späť do väzenia.",
    "action": "shock",
    "prop": "⚖️",
-   "punch": "2003"
+   "punch": "2003",
+   "count": 0
   },
   {
    "sk": "Do väzenia sa nevráti. V apríli 2003 ho zadrží česká polícia v Prahe.",
    "action": "run",
    "prop": "🚓",
    "scene": "two police officers leading a stick figure man down an old Prague street with tram tracks",
-   "mood": "shock"
+   "mood": "shock",
+   "count": 0
   },
   {
    "sk": "V roku 2009 dostane doživotie. Neskôr sa prizná aj k ďalším vraždám.",
    "action": "think",
-   "prop": "⚖️"
+   "prop": "⚖️",
+   "count": 0
   },
   {
    "sk": "Zvrat: podľa médií ako prvý doživotne odsúdený dostane odporúčanie väznice na prepustenie.",
    "action": "shock",
-   "prop": "📝"
+   "prop": "📝",
+   "count": 0
   },
   {
    "sk": "2025: okresný súd povie nie. 2026: krajský súd prikáže rozhodnúť znova.",
    "action": "clock",
-   "prop": "⚖️"
+   "prop": "⚖️",
+   "count": 0
   },
   {
    "sk": "Takže vonku už raz bol, štyri mesiace. Dnes sedí v Leopoldove a súd rozhoduje.",
    "action": "think",
    "prop": "🔒",
    "scene": "an old stone fortress prison with high walls under a cloudy sky",
-   "mood": "think"
+   "mood": "think",
+   "count": 0
   },
   {
    "sk": "Sleduj ma pre ďalšie príbehy zo Slovenska!",
    "action": "outro",
-   "prop": "👍"
+   "prop": "👍",
+   "count": 0
   }
  ]
 }
