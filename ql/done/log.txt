@@ -11,3 +11,4 @@
 2026-12-17_long_shackleton_lifeboat.json long 409.3 s
 2026-12-17_short_wright_first_flight.json short 44.7 s
 2026-12-17_long_desmond_doss.json long 303.6 s
+2026-12-18_short_kelsey_thalidomide.json short 38.7 s
