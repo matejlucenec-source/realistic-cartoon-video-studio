@@ -1,0 +1,45 @@
+::group::nowmation
+No queue item for nowmation. Starting AI script generation...
+Using exact Telegram-selected topic: Ah Meng
+  owner-selected topic: Ah Meng (en)
+  pair subject: Ah Meng (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 1818 chars
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  pair attempt 1 failed: en: 2 sentences (needs 12-14)
+  owner-selected topic: Ah Meng (en)
+  pair subject: Ah Meng (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 1959 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  pair attempt 2 failed: en: 2 sentences (needs 12-14)
+  owner-selected topic: Ah Meng (en)
+  pair subject: Ah Meng (owner-selected, 0 views)
+  llm @cf/openai/gpt-oss-120b: 11000 chars
+  llm @cf/openai/gpt-oss-120b: 261 chars
+  fact check: 1 sentence(s) rewritten
+  llm @cf/openai/gpt-oss-120b: 107 chars
+  llm @cf/openai/gpt-oss-120b: 15 chars
+  llm @cf/openai/gpt-oss-120b: 935 chars
+  Slovak proofreading: passed
+  llm @cf/openai/gpt-oss-120b: 11 chars
+  Slovak fact check: passed
+ok out/nowmation_item.json The Tourist Orangutan Who Became a Symbol
+{"video": "/home/runner/work/realistic-cartoon-video-studio/realistic-cartoon-video-studio/out/nowmation/short.mp4", "qa_errors": [], "seconds": 37.9, "words": 111}
+ /home/runner/.local/lib/python3.14/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+RESULT OK nowmation_the_tourist_orangutan_who_became_a_sym
+::endgroup::
+::group::pribehobox
+No queue item for pribehobox. Starting AI script generation...
+Using exact Telegram-selected topic: Ah Meng
+ok out/pribehobox_item.json Turistická Orangutana, Ktorá Sa Stala Symbolom
+SK gate models: gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts,gemma-4-26b-a4b-it,gemma-4-31b-it,gemini-flash-latest,gemini-flash-lite-latest,gemini-pro-latest,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.5-flash-image,gemini-3-flash-preview,gemini-3.1-pro-preview,gemini-3.1-pro-preview-customtools,gemini-3.1-flash-lite-preview,gemini-3.1-flash-lite,gemini-3-pro-image-preview,gemini-3-pro-image,nano-banana-pro-preview,gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-3.1-flash-lite-image,gemini-nano-banana-2.1,gemini-nano-banana-3,gemini-3.5-flash,gemini-3.5-flash-lite,ge
+SK gate FAILED
+1: „Stala si sa hviezdou turistiky po tom, čo ťa zachránili z nelegálneho zajatia.“ – Nespávna gramatická osoba (2. osoba namiesto 3. osoby) a odkaz na osobu/zviera, ktoré v prvej vete ešte nebolo predstavené.
+→ Stala sa hviezdou turistiky po tom, čo ju zachránili z nelegálneho zajatia.
+6: „V roku 1992 získala ocenenie Špeciálny turistický ambasádor – prvý neľudský príjemca.“ – Doslovný preklad z angličtiny (non-human recipient); 'neľudský' v slovenčine znamená krutý alebo bezcitný, nie 'iný ako ľudský'.
+→ V roku 1992 získala ocenenie Špeciálny turistický ambasádor – ako prvý zvierací príjemca.
+7: „Odmenou bola certifikát a hromada banánov.“ – Zlá zhoda rodu: certifikát je mužského rodu, preto má byť 'bol certifikát', nie 'bola'.
+→ Odmenou bol certifikát a hromada banánov.
+RESULT SK LANGUAGE FAILED pribehobox_turisticka_orangutana_ktora_sa_stala
+::endgroup::
