@@ -23,7 +23,8 @@
    "en": "What happens if you swallow your chewing gum?",
    "sk": "Čo sa stane, ak prehltneš žuvačku?",
    "action": "intro",
-   "prop": "🫧"
+   "prop": "🫧",
+   "count": 0
   },
   {
    "en": "Everyone told you: it stays inside you for seven years!",
@@ -32,56 +33,65 @@
    "prop": "😱",
    "number": {
     "to": 7
-   }
+   },
+   "count": 0
   },
   {
    "en": "A children's gut doctor says: that's simply not true.",
    "sk": "Detský gastroenterológ hovorí: to jednoducho nie je pravda.",
    "action": "doctor",
-   "prop": "🩺"
+   "prop": "🩺",
+   "count": 0
   },
   {
    "en": "Gulp. The sweet part gets absorbed like normal food.",
    "sk": "Hlt. Sladká časť sa vstrebe ako bežné jedlo.",
    "action": "gulp",
-   "prop": "🍬"
+   "prop": "🍬",
+   "count": 0
   },
   {
    "en": "But the rubbery gum base? Your stomach can't break it down.",
    "sk": "Ale gumový základ? Ten tvoj žalúdok nerozloží.",
    "action": "xray",
-   "prop": "🫧"
+   "prop": "🫧",
+   "count": 0
   },
   {
    "en": "So it just moves on through, pretty much untouched.",
    "sk": "Tak sa jednoducho posúva ďalej, skoro nepoškodený.",
    "action": "think",
-   "prop": "➡️"
+   "prop": "➡️",
+   "count": 0
   },
   {
    "en": "Doctors rarely find swallowed gum older than about a week.",
    "sk": "Lekári v črevách skoro nikdy nenájdu žuvačku staršiu ako týždeň.",
    "action": "clock",
-   "prop": "🔎"
+   "prop": "🔎",
+   "count": 0
   },
   {
    "en": "And then? It leaves the normal way. Yes, in your poop.",
    "sk": "A potom? Odíde normálnou cestou. Áno, keď ideš na záchod.",
    "action": "toilet",
-   "prop": "🚽"
+   "prop": "🚽",
+   "count": 0
   },
   {
    "en": "Twist: doctors found four coins stuck together with gum in one toddler's throat.",
    "sk": "Zvrat: lekári našli batoľaťu v pažeráku štyri mince zlepené žuvačkou.",
    "action": "shock",
    "prop": "🪙",
-   "draw": "four coins stuck together with pink chewing gum"
+   "draw": "four coins stuck together with pink chewing gum",
+   "count": 0
   },
   {
    "en": "Swallow lots of gum often, and in rare cases it clumps into a blockage.",
    "sk": "Ak často prehĺtaš veľa žuvačiek, výnimočne sa zlepia a upchajú črevo.",
    "action": "sick",
-   "prop": "🤢"
+   "prop": "🤢",
+   "count": 0
   },
   {
    "en": "Fun fact: people chewed birch tar like gum back in the Stone Age.",
@@ -89,25 +99,29 @@
    "action": "think",
    "prop": "🪨",
    "scene": "a stick figure caveman chewing happily next to a birch tree and a campfire",
-   "mood": "happy"
+   "mood": "happy",
+   "count": 0
   },
   {
    "en": "So one swallowed piece? Gone in days, not seven years.",
    "sk": "Takže jedna prehltnutá žuvačka? Je preč za pár dní, nie za sedem rokov.",
    "action": "happy",
-   "prop": "✅"
+   "prop": "✅",
+   "count": 0
   },
   {
    "en": "Still, spit it out, don't swallow it!",
    "sk": "Aj tak ju vypľuj, neprehĺtaj ju!",
    "action": "warning",
-   "prop": "⚠️"
+   "prop": "⚠️",
+   "count": 0
   },
   {
    "en": "Follow for more crazy what ifs!",
    "sk": "Sleduj ma, ďalšie šialené Čo ak… už čoskoro!",
    "action": "outro",
-   "prop": "👍"
+   "prop": "👍",
+   "count": 0
   }
  ]
 }
