@@ -1,71 +1,93 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "topics": [
-    {
-      "title": "Avengers: Doomsday",
-      "lang": "en",
-      "views": 1372452,
-      "kind": "trend",
-      "id": "3711cb23a8",
-      "angle": "Ako Marvel plánuje ukončiť svoju ságu s filmom Doomsday, ktorý má prekvapivo temné témy a nový multiverz?",
-      "why": "Vysoký vizuálny potenciál, aktuálny hype a prekvapivý smer príbehu.",
-      "summary": "Avengers: Doomsday is a 2026 American superhero film based on Marvel Comics featuring the superhero team the Avengers. Produced by Marvel Studios and AGBO, and distributed by Walt Disney Studios Motion Pictures, it is th",
-      "source": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"
-    },
     {
       "title": "Dune: Part Three",
       "lang": "en",
-      "views": 294002,
+      "views": 329988,
       "kind": "trend",
       "id": "4552ee8d5f",
-      "angle": "Prečo tretia časť Duny sľubuje revolúciu v sci‑fi vizuáli a odhalí osud Arrakisa?",
-      "why": "Pokračovanie populárnej série, vizuálne úchvatné a široký záujem.",
+      "angle": "Tretia časť epického sci-fi Duny odhaľuje nové vrstvy moci a ekológie, pričom fanúšikov očakáva vizuálne ohromujúci zážitok.",
+      "why": "Vysoký dopyt po pokračovaní kultového sci-fi, vizuálne úchvatné scény a témy o moci a ekológii.",
       "summary": "Dune: Part Three is a 2026 American epic space opera film directed by Denis Villeneuve, from a screenplay he wrote with Brian K. Vaughan. Based on the Dune novels by Frank Herbert, it is the sequel to Dune: Part Two (202",
       "source": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three"
     },
     {
-      "title": "TamilRockers",
-      "lang": "en",
-      "views": 98131,
-      "kind": "trend",
-      "id": "b755e58b86",
-      "angle": "Ako tajná pirátska sieť TamilRockers mení filmový priemysel a prečo je ťažké ju zastaviť?",
-      "why": "Zaujímavý pohľad na digitálnu kriminalitu, vizuálne mapy a globálny dopad.",
-      "summary": "TamilRockers is a torrent website based in India which facilitates unauthorized distribution of copyrighted material, including television shows, movies, music and videos. The site allows visitors to search for and downl",
-      "source": "https://en.wikipedia.org/wiki/TamilRockers"
-    },
-    {
-      "title": "Ah Meng",
-      "lang": "en",
-      "views": 97362,
-      "kind": "trend",
-      "id": "4561fbdd5b",
-      "angle": "Príbeh Ah Menga, slávneho orangutana zo Singapore Zoo, ktorý sa stal symbolom ochrany prírody.",
-      "why": "Emocionálny príbeh zvieraťa, vhodný pre animáciu a edukáciu o ochrane.",
-      "summary": "Ah Meng (Chinese: 阿明; pinyin: Ā Míng; c. 18 June 1960 – 8 February 2008) was a female Sumatran orangutan and a tourism icon of Singapore. Ah Meng was originally from Indonesia and was kept illegally in Singapore as a dom",
-      "source": "https://en.wikipedia.org/wiki/Ah_Meng"
-    },
-    {
       "title": "Ansel Adams",
       "lang": "en",
-      "views": 79359,
+      "views": 106699,
       "kind": "trend",
       "id": "1d3756f7b9",
-      "angle": "Ako Ansel Adams vyvinul Zónový systém, ktorý zmenil fotografiu a učí nás vnímať svetlo.",
-      "why": "Evergreen téma, vizuálne silné fotografie a poučenie o technike.",
+      "angle": "Ansel Adams zmenil spôsob, akým vnímame americkú prírodu, a jeho techniky stále inšpirujú moderných fotografov.",
+      "why": "Ikonický fotograf, jeho čiernobiele krajiny sú vizuálne silné a poučujú o technikách a ochrane prírody.",
       "summary": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f",
       "source": "https://en.wikipedia.org/wiki/Ansel_Adams"
     },
     {
-      "title": "Elizabeth Holmes",
+      "title": "Ray Gunn",
       "lang": "en",
-      "views": 61919,
+      "views": 91332,
       "kind": "trend",
-      "id": "b5fad38664",
-      "angle": "Prečo sa Elizabeth Holmes z Theranos zmenila z hviezdy na symbol technologického podvodu a čo nás to učí o investičnej horlivosti?",
-      "why": "Lekcia o podvodoch v technológiách, široký záujem a spoľahlivé zdroje.",
-      "summary": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos. Holmes founded Theranos in 2003. Its valuation soared in the early ",
-      "source": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"
+      "id": "64dc2e749d",
+      "angle": "Zabudnutý animovaný film z 90. rokov predbehol svoj čas a dnes ho objavujú noví fanúšikovia, ktorí oceňujú jeho jedinečný dizajn.",
+      "why": "Záhadný animovaný projekt s unikátnym dizajnom, ktorý ponúka príbeh o neúspechu a kultúrnom odkaze.",
+      "summary": "Ray Gunn is a 2026 American animated mystery science fiction film directed by Brad Bird and written by Bird and Matthew Robbins. It stars Sam Rockwell as Ray Gunn, the last human private detective, in a retro-futuristic ",
+      "source": "https://en.wikipedia.org/wiki/Ray_Gunn"
+    },
+    {
+      "title": "Anna's Archive",
+      "lang": "en",
+      "views": 72987,
+      "kind": "trend",
+      "id": "e7a707aee4",
+      "angle": "Anna's Archive pomáha nájsť nezvestných a ukazuje, prečo je otvorený prístup k dátam kľúčový pre modernú spoločnosť.",
+      "why": "Digitálny nástroj s globálnym dopadom, vhodný na vysvetlenie dôležitosti otvorených dát.",
+      "summary": "Anna's Archive was an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022. The site aggregated records from Z-Li",
+      "source": "https://en.wikipedia.org/wiki/Anna%27s_Archive"
+    },
+    {
+      "title": "O.M: Operation Mole",
+      "lang": "en",
+      "views": 58461,
+      "kind": "trend",
+      "id": "07ca4d9b92",
+      "angle": "Skrytá špionážna operácia počas studenej vojny odhalila prekvapivé taktiky infiltrácie a ovplyvnila bezpečnostnú politiku.",
+      "why": "Zaujímavý prípad špionáže, ktorý odhaľuje nečakané taktiky a ponúka poučenie o bezpečnosti informácií.",
+      "summary": "O.M: Operation Mole is a 2026 Indian Tamil-language spy action thriller film written and directed by Rajkumar Periasamy. Produced by Wunderbar Films and RTake Studios, the film features an ensemble cast of Mammootty, Dha",
+      "source": "https://en.wikipedia.org/wiki/O.M%3A_Operation_Mole"
+    },
+    {
+      "title": "Secret Wars",
+      "lang": "en",
+      "views": 63529,
+      "kind": "trend",
+      "id": "fe52b74af9",
+      "angle": "Marvelova epická bitka Secret Wars sľubuje vizuálny spektákulárny súboj viacerých vesmírov a zásadnú zmenu pre fanúšikov.",
+      "why": "Jedna z najväčších Marvelových udalostí, vizuálne spektakulárna a s príbehom o prežitie viacerých vesmírov.",
+      "summary": "Marvel Super Heroes Secret Wars, commonly known as Secret Wars, is a 12-issue American comic book crossover limited series published from May 1984 to April 1985 by Marvel Comics. The series was written by Jim Shooter, wi",
+      "source": "https://en.wikipedia.org/wiki/Secret_Wars"
+    },
+    {
+      "title": "Pribina",
+      "lang": "sk",
+      "views": 202,
+      "kind": "trend",
+      "id": "7e8a55430d",
+      "angle": "Knieža Pribina zohral kľúčovú úlohu v ranom stredovekom Slovensku a jeho príbeh formuje národnú identitu.",
+      "why": "Historická postava s významným politickým dopadom na rané Slovensko, vhodná pre vzdelávacie video.",
+      "summary": "Pribina (názvy v historických textoch: Privina, Priwina, Priuuinna, Briuuinus, Briwinus, Privuina, Priuina, Pruno, Bryno, Brynno; * okolo r. 800 – † 861) bol prvé historicky známe knieža priamych predkov dnešných Slováko",
+      "source": "https://sk.wikipedia.org/wiki/Pribina"
+    },
+    {
+      "title": "Mária Antoinetta",
+      "lang": "sk",
+      "views": 236,
+      "kind": "trend",
+      "id": "ce23bf69fd",
+      "angle": "Skutočný príbeh Márie Antoinetty rozplieta mýtus a realitu a poukazuje na moc verejného obrazu v politike.",
+      "why": "Legendárna kráľovná, jej príbeh spája mýtus a realitu a ponúka reflexiu o verejnom obraze a mocenských hrách.",
+      "summary": "Maria Antónia Habsbursko-lotrinská, známa ako Mária Antoinetta (* 2. november 1755, Viedeň – † 16. október 1793, Paríž), dcéra Márie Terézie a jej manžela Františka I. Lotrinského, sa ako pätnásťročná stala manželkou fra",
+      "source": "https://sk.wikipedia.org/wiki/M%C3%A1ria_Antoinetta"
     }
   ]
 }
