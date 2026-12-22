@@ -1,0 +1,271 @@
+{
+ "slug": "stanislav_petrov_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "5 NUCLEAR MISSILES INCOMING",
+ "script": [
+  "A Soviet computer said American nuclear missiles were on their way.",
+  "September 1983, just after midnight, in a bunker near Moscow.",
+  "The officer on duty was Stanislav Petrov.",
+  "The new satellite system showed one launch, then four more.",
+  "His job was to report an attack.",
+  "But a real American attack, he thought, would use hundreds of missiles, not five.",
+  "And ground radar saw nothing.",
+  "He called it a false alarm.",
+  "Twenty-three minutes later, nothing had happened.",
+  "The satellites had mistaken sunlight on clouds for launches.",
+  "Instead of a medal, he got a reprimand.",
+  "He said: That was my job. But that night,"
+ ],
+ "images": {
+  "petrov": {
+   "commons": "Stanislaw-jewgrafowitsch-petrow-2016.jpg"
+  },
+  "mm3": {
+   "commons": "Minuteman III launch.jpg"
+  },
+  "vand": {
+   "commons": "Minuteman III launches from Vandenberg (6295394).jpg"
+  },
+  "mm2": {
+   "commons": "LGM-30-Minuteman-II.jpg"
+  },
+  "clouds": {
+   "commons": "ISS-36 Storm clouds over the Atlantic Ocean.jpg"
+  },
+  "earth": {
+   "commons": "As08-16-2593.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "mm3",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   "U.S. Minuteman III test launch (illustration)"
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "mm2",
+   "left",
+   [
+    0.5,
+    0.45
+   ],
+   1.35,
+   null
+  ],
+  [
+   1,
+   "earth",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "26 September 1983"
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   "petrov",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.45,
+   null
+  ],
+  [
+   2,
+   "petrov",
+   "up",
+   [
+    0.5,
+    0.4
+   ],
+   1.2,
+   "Stanislav Petrov (2016)"
+  ],
+  [
+   3,
+   "mm2",
+   "down",
+   [
+    0.5,
+    0.45
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    3,
+    5
+   ],
+   "vand",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   4,
+   "petrov",
+   "left",
+   [
+    0.5,
+    0.4
+   ],
+   1.35,
+   null
+  ],
+  [
+   5,
+   "mm3",
+   "right",
+   [
+    0.5,
+    0.45
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    5,
+    7
+   ],
+   "petrov",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.45,
+   null
+  ],
+  [
+   6,
+   "earth",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ],
+  [
+   7,
+   "petrov",
+   "down",
+   [
+    0.5,
+    0.4
+   ],
+   1.4,
+   null
+  ],
+  [
+   8,
+   "vand",
+   "in",
+   [
+    0.5,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   9,
+   "clouds",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   "Clouds seen from orbit (NASA)"
+  ],
+  [
+   [
+    9,
+    4
+   ],
+   "earth",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   10,
+   "petrov",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.45,
+   null
+  ],
+  [
+   11,
+   "mm3",
+   "up",
+   [
+    0.5,
+    0.45
+   ],
+   1.2,
+   null
+  ],
+  [
+   [
+    11,
+    4
+   ],
+   "petrov",
+   "down",
+   [
+    0.5,
+    0.4
+   ],
+   1.4,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "petrov",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "l1": "FIVE MISSILES",
+  "l2": "HE SAID NO",
+  "kicker": "MOSCOW, 1983"
+ },
+ "popisy": "# Stanislav Petrov, the false alarm of 1983 (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: stanislav_petrov_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber. Rakety na obrázkoch sú americké testy Minuteman (ilustrácia toho, čo hlásil počítač), nie zábery z roku 1983.\n### Názov\nStanislav Petrov: The Night a Computer Said Nuclear War Had Started\n### Popis\nJust after midnight on 26 September 1983, at the Serpukhov-15 early-warning bunker near Moscow, the Soviet Oko satellite system reported one American ICBM launch, then four more. Lieutenant Colonel Stanislav Petrov, the officer on duty, judged it a false alarm: a real first strike would use far more missiles, and ground radar had confirmed nothing. He was right; the satellites had mistaken sunlight reflecting off high-altitude clouds for launches. He was reprimanded over his logbook, not rewarded, and the incident became public only in 1998. He received the 2006 award of the Association of World Citizens and the 2013 Dresden Peace Prize, and died in May 2017.\n\nAccounts differ on details, for example on exactly what Petrov reported to his superiors that night.\n\nSources: Arms Control Association, \"The Man Who 'Saved the World' Dies at 77\" (October 2017); NPR, \"Stanislav Petrov, 'The Man Who Saved The World,' Dies At 77\" (September 2017); Wikipedia, \"1983 Soviet nuclear false alarm incident\".\nPhotos: Stanislav Petrov by Queery-54 (CC BY-SA 4.0); Minuteman test launches: U.S. Air Force (public domain); Earth and clouds: NASA (public domain).\n#Shorts #stanislavpetrov #coldwar #nuclear #history #truestory #1983\n## YouTube Shorts: pripnutý komentár\n### Text\nThat same month, on 1 September 1983, the Soviet Union had shot down Korean Air Lines Flight 007, and tension was extremely high. Would you have trusted the computer, or your gut?\n\n## Instagram\n### Info\nSúbor: stanislav_petrov_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\n1983. A Soviet computer said five American nuclear missiles were coming. One officer decided it was wrong. Would you have trusted the computer?\n#stanislavpetrov #coldwar #history #nuclear #truestory\n\n## TikTok\n### Info\nSúbor: stanislav_petrov_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThe screen said five nuclear missiles were coming. He said: false alarm.\n#stanislavpetrov #coldwar #history #nuclear #truestory\n\n## Zdroje a fotky\n### Info\nZdroje: Arms Control Association; NPR; Wikipedia (1983 Soviet nuclear false alarm incident).\nFotky (Wikimedia Commons, public domain / CC):\n{CREDITS}\n"
+}

@@ -1,0 +1,259 @@
+{
+ "slug": "juliane_koepcke_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "SHE FELL TWO MILES",
+ "script": [
+  "A seventeen-year-old girl fell two miles from the sky and lived.",
+  "Christmas Eve, 1971, over the rainforest of Peru.",
+  "Lightning hit her plane, and it broke apart in the air.",
+  "Of ninety-two people on board, only Juliane Koepcke survived.",
+  "She woke up alone, hurt, and without her glasses.",
+  "Her father, a biologist, had told her: in the jungle, find water and follow it.",
+  "So she walked and waded downstream for ten days.",
+  "Then she found a boat, and forest workers found her.",
+  "Her mother had not survived.",
+  "Today Juliane runs the rainforest research station her parents founded.",
+  "People still ask her how"
+ ],
+ "images": {
+  "stormbr": {
+   "commons": "ISS-20 Thunderstorms on the Brazilian Horizon.jpg"
+  },
+  "stormaf": {
+   "commons": "ISS-42 Thunderstorm over Africa.jpg"
+  },
+  "clouds": {
+   "commons": "ISS-36 Storm clouds over the Atlantic Ocean.jpg"
+  },
+  "amazon": {
+   "commons": "Aerial view of the Amazon Rainforest.jpg"
+  },
+  "basin": {
+   "commons": "Amazon Basin (MODIS).jpg"
+  },
+  "jungle": {
+   "commons": "South American jungle photograph.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "stormbr",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Thunderstorms seen from space (NASA)"
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "clouds",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   1,
+   "amazon",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   "Christmas Eve, 1971"
+  ],
+  [
+   2,
+   "stormaf",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.45,
+   "A thunderstorm seen from space (NASA)"
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   "clouds",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ],
+  [
+   3,
+   "stormbr",
+   "down",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   4,
+   "jungle",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Rainforest, Peru-Bolivia border"
+  ],
+  [
+   5,
+   "basin",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   [
+    5,
+    8
+   ],
+   "jungle",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "amazon",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    6,
+    4
+   ],
+   "jungle",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ],
+  [
+   7,
+   "basin",
+   "down",
+   [
+    0.5,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    7,
+    5
+   ],
+   "amazon",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   8,
+   "clouds",
+   "left",
+   [
+    0.5,
+    0.5
+   ],
+   1.35,
+   null
+  ],
+  [
+   9,
+   "jungle",
+   "right",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    9,
+    5
+   ],
+   "basin",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.45,
+   null
+  ],
+  [
+   10,
+   "stormbr",
+   "up",
+   [
+    0.5,
+    0.5
+   ],
+   1.2,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "stormbr",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "ONLY SURVIVOR",
+  "l2": "OF 92",
+  "kicker": "PERU, 1971"
+ },
+ "popisy": "# Juliane Koepcke, the only survivor of LANSA Flight 508 (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: juliane_koepcke_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber. Voľné fotky Juliane ani lietadla LANSA sa nenašli: video ukazuje búrky z vesmíru (NASA) a dažďový prales (Amazónia), popisky to hovoria. Bez krvi a bez záberov trosiek.\n### Názov\nJuliane Koepcke: She Fell Two Miles Into the Rainforest and Survived\n### Popis\nOn 24 December 1971, LANSA Flight 508, a Lockheed L-188 Electra flying from Lima toward Pucallpa, Peru, was struck by lightning in a severe thunderstorm and broke up in the air. Of the 92 people on board, only 17-year-old Juliane Koepcke survived. She fell about 3 km (2 miles) still strapped to her seat row, and woke on the rainforest floor with a broken collarbone, a deep cut on her arm and an eye injury, without her glasses. Remembering her father's advice to follow water, she walked and waded downstream for about ten days until she found a boat and a shelter; there local forest workers found her and took her downriver to help (11 days after the crash). Her mother, the ornithologist Maria Koepcke, did not survive. Juliane Koepcke (Diller) became a zoologist and leads the Panguana research station her parents founded; her memoir is \"When I Fell From the Sky\" (2011).\n\nSources: Wikipedia, \"LANSA Flight 508\" (accident report details); VICE, \"The Woman Who Fell to Earth\" (interview with Juliane Koepcke); Wikipedia, \"Juliane Koepcke\".\nPictures: thunderstorms and clouds photographed from the International Space Station and the Amazon basin from NASA's Terra satellite (NASA, public domain); rainforest photos via Wikimedia Commons (CC BY-SA). They show the kind of weather and forest, not the crash itself.\n#Shorts #julianekoepcke #survivalstory #peru #amazonrainforest #history #truestory\n## YouTube Shorts: pripnutý komentár\n### Text\nThe director Werner Herzog was nearly on that same flight; his booking fell through. In 1998 he went back to the crash site with Juliane for his documentary \"Wings of Hope\". What would you have done first, alone in the rainforest?\n\n## Instagram\n### Info\nSúbor: juliane_koepcke_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nChristmas Eve 1971. She fell two miles into the Peruvian rainforest, the only survivor of 92, and walked out alone. What would you have done first?\n#julianekoepcke #survivalstory #peru #amazonrainforest #truestory\n\n## TikTok\n### Info\nSúbor: juliane_koepcke_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nShe was 17. She fell two miles. Then she had to get out of the rainforest alone.\n#julianekoepcke #survivalstory #peru #amazonrainforest #truestory\n\n## Zdroje a fotky\n### Info\nZdroje: Wikipedia (LANSA Flight 508, Juliane Koepcke); VICE (rozhovor s Juliane Koepcke).\nFotky (NASA public domain / Wikimedia Commons CC):\n{CREDITS}\n"
+}

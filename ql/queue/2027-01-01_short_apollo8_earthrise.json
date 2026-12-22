@@ -1,0 +1,298 @@
+{
+ "slug": "apollo8_earthrise_short",
+ "kind": "short",
+ "grade": "none",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "IT WAS NOT ON THE PLAN",
+ "script": [
+  "The most famous photo of our planet was never on the schedule.",
+  "Christmas Eve, 1968. Apollo 8 was the first crewed spacecraft to orbit the Moon.",
+  "On the fourth orbit, they finally saw the Earth rise.",
+  "Bill Anders shouted: Oh my God! Look at that picture over there!",
+  "Commander Frank Borman joked: Hey, don't take that, it's not scheduled.",
+  "Anders snapped one black-and-white frame anyway.",
+  "Then he called for color film. Jim Lovell found a roll.",
+  "Less than a minute later, Anders took the picture we now call Earthrise.",
+  "It is often credited with helping to start the environmental movement.",
+  "So next time you see it, remember:"
+ ],
+ "images": {
+  "earthrise": {
+   "commons": "NASA-Apollo8-Dec24-Earthrise.jpg"
+  },
+  "asshot": {
+   "commons": "AS08-14-2383.jpg"
+  },
+  "bw": {
+   "commons": "AS08-13-2329.jpg"
+  },
+  "second": {
+   "commons": "AS08-14-2384 - Apollo 8 - Apollo 8 Mission image, Earth over the horizon of the moon - NARA - 16670354.jpg"
+  },
+  "crew": {
+   "commons": "Apollo 8 Crewmembers - GPN-2000-001125.jpg"
+  },
+  "liftoff": {
+   "commons": "Apollo 8 Liftoff.jpg"
+  },
+  "anders": {
+   "commons": "William Anders Appolo 8.jpg"
+  },
+  "earth": {
+   "commons": "As08-16-2593.jpg"
+  },
+  "moon": {
+   "commons": "AS08-13-2263 - Apollo 8 - Apollo 8 Mission image, North East of Humboldt and T-O 58 - NARA - 16669969.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "earthrise",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   "Earthrise, 24 December 1968"
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "asshot",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.35,
+   null
+  ],
+  [
+   1,
+   "liftoff",
+   "right",
+   [
+    0.58,
+    0.5
+   ],
+   1.3,
+   "Apollo 8"
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   "moon",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    1,
+    9
+   ],
+   "crew",
+   "up",
+   [
+    0.5,
+    0.35
+   ],
+   1.2,
+   null
+  ],
+  [
+   2,
+   "moon",
+   "down",
+   [
+    0.55,
+    0.42
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    2,
+    5
+   ],
+   "bw",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ],
+  [
+   3,
+   "anders",
+   "left",
+   [
+    0.5,
+    0.3
+   ],
+   1.35,
+   "Bill Anders"
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   "bw",
+   "right",
+   [
+    0.58,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   4,
+   "crew",
+   "in",
+   [
+    0.5,
+    0.35
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    4,
+    6
+   ],
+   "moon",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.2,
+   null
+  ],
+  [
+   5,
+   "bw",
+   "down",
+   [
+    0.55,
+    0.42
+   ],
+   1.4,
+   "The first frame, black and white"
+  ],
+  [
+   6,
+   "crew",
+   "in",
+   [
+    0.5,
+    0.35
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    6,
+    6
+   ],
+   "second",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.35,
+   null
+  ],
+  [
+   7,
+   "asshot",
+   "right",
+   [
+    0.58,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    7,
+    6
+   ],
+   "earthrise",
+   "in",
+   [
+    0.5,
+    0.4
+   ],
+   1.45,
+   null
+  ],
+  [
+   8,
+   "earth",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.2,
+   null
+  ],
+  [
+   [
+    8,
+    6
+   ],
+   "earthrise",
+   "down",
+   [
+    0.55,
+    0.42
+   ],
+   1.4,
+   null
+  ],
+  [
+   9,
+   "earthrise",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.25,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "earthrise",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "l1": "NOT",
+  "l2": "SCHEDULED",
+  "kicker": "APOLLO 8, 1968"
+ },
+ "popisy": "# Apollo 8 Earthrise (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: apollo8_earthrise_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber. Ak chceš Súvisiace video, daj dlhé video apollo12_lightning_long (iná misia Apollo, ten istý kanál).\n### Názov\nEarthrise: The Apollo 8 Photo That Wasn't on the Schedule\n### Popis\nOn 24 December 1968, on Apollo 8's fourth orbit of the Moon, the crew finally saw the Earth rise over the lunar horizon. Bill Anders called out \"Oh my God! Look at that picture over there!\", Frank Borman joked \"Hey, don't take that, it's not scheduled\", and Anders took one black-and-white frame (AS08-13-2329). Jim Lovell found a roll of color film, and about 55 seconds later Anders took AS08-14-2383: Earthrise. Apollo 8 was the first crewed mission to orbit the Moon (10 orbits); the photo is often credited with helping to start the environmental movement.\n\nSources: NASA Apollo Flight Journal, Apollo 8 Day 4 (onboard transcript and frame times); NASA Science, \"The Story Behind Apollo 8's Famous Earthrise Photo\"; National Geographic, \"Earthrise at 50\".\nPhotos: NASA (public domain).\n#Shorts #apollo8 #earthrise #nasa #space #history\n## YouTube Shorts: pripnutý komentár\n### Text\nThe black-and-white frame Anders took first (AS08-13-2329) was the first photo of an Earthrise ever taken by a human. The Earth had risen on the three orbits before, but the crew did not see it. What would you have said in that moment?\n\n## Instagram\n### Info\nSúbor: apollo8_earthrise_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nChristmas Eve, 1968. \"Don't take that, it's not scheduled.\" Bill Anders took it anyway. What would you have said in that moment?\n#apollo8 #earthrise #nasa #space #history\n\n## TikTok\n### Info\nSúbor: apollo8_earthrise_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThe most famous photo of Earth was not on the plan. Apollo 8, 1968.\n#apollo8 #earthrise #nasa #space #history\n\n## Zdroje a fotky\n### Info\nZdroje: NASA Apollo Flight Journal; NASA Science; National Geographic.\nFotky (Wikimedia Commons / NASA, public domain):\n{CREDITS}\n"
+}
