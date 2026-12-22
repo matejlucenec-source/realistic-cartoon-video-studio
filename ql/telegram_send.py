@@ -129,34 +129,37 @@ def copybox(label, body):
 
 
 def blocks(md_path):
-    """owner, 2026-12-06: every piece is its own message. '## Platform' + '### Info|Názov|Popis|Tagy' sub-blocks:
-    Info goes as a normal message, every other sub-block as a copy box with only the text to paste.
-    Files without '### ' fall back to one message per '## ' block."""
+    """owner 2026-12-22: the same five tap-to-copy boxes in every bot, in this order, no labels:
+    1 title, 2 YouTube description + 3-5 hashtags, 3 YouTube tags, 4 Instagram caption + max 5 hashtags, 5 TikTok caption + max 5
+    hashtags (copyblocks.py). Then any pinned-comment text. popisy.md: '## Platform' + '### Info|Názov|Popis|Tagy|Text' blocks."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from copyblocks import clean_tags, strip_hashtag_lines, yt_tags, fit as cfit
     src = open(md_path, encoding='utf8').read()
-    if '\n### ' not in src:
-        cur = []
-        for line in src.splitlines(True):
-            if line.startswith('## ') and cur: text(''.join(cur)); cur = []
-            cur.append(line.replace('## ', '', 1) if line.startswith('## ') else line)
-        if ''.join(cur).strip(): text(''.join(cur))
-        return
-    plat, sub, cur = '', None, []
-    def flush():
-        body = ''.join(cur).strip()
-        if sub is None or not body: return
-        if sub.lower().startswith('info'): return   # owner 2026-12-17: no info messages, only copy-ready texts
-        else: copybox(f'{plat} · {sub.upper()}', body)
+    sec, plat, sub = {}, '', None
     for line in src.splitlines(True):
-        if line.startswith('## '):
-            flush(); plat, sub, cur = line[3:].strip(), None, []
-        elif line.startswith('### '):
-            flush(); sub, cur = line[4:].strip(), []
-        elif not line.startswith('# '): cur.append(line)
-    flush()
-    if not re.search(r'^### *Tag', src, re.M | re.I):   # owner 2026-12-17: tags always as their own message
-        from yt_tags import yt_tags
-        t = re.search(r'^### *N[áa]zov\s*\n(.+)', src, re.M | re.I) or re.search(r'^### *Title\s*\n(.+)', src, re.M | re.I)
-        if t: copybox('YouTube · TAGY', yt_tags(t.group(1).strip(), src))
+        if line.startswith('## '): plat, sub = line[3:].strip(), None
+        elif line.startswith('### '): sub = line[4:].strip(); sec[(plat, sub)] = ''
+        elif not line.startswith('# ') and sub is not None: sec[(plat, sub)] += line
+    def get(pl, sb):
+        for (p_, s_), b in sec.items():
+            if p_.lower().startswith(pl.lower()) and s_.lower().startswith(sb.lower()) and ':' not in p_: return b.strip()
+        return ''
+    if not sec:
+        text(src); return
+    short = 'shorts' in ' '.join(p_ for p_, _ in sec).lower()
+    title = get('YouTube', 'Názov') or get('YouTube', 'Title')
+    yt = get('YouTube', 'Popis') or get('YouTube', 'Desc')
+    tags_y = clean_tags(yt, n=8, allow_shorts=False)
+    yt_h = (tags_y[:4] + ['#shorts']) if short else tags_y[:5]
+    yt = cfit(strip_hashtag_lines(yt) + '\n\n' + ' '.join(yt_h), 3900)
+    tg = get('YouTube', 'Tag') or yt_tags(title, ' '.join(tags_y))
+    def social(b):
+        b = b.strip(); body = strip_hashtag_lines(b)
+        return (body + '\n\n' + ' '.join(clean_tags(b, n=5))).strip()
+    for b in (title, yt, tg, social(get('Instagram', 'Popis')), social(get('TikTok', 'Popis'))):
+        if b: copybox('', b)
+    for (p_, s_), b in sec.items():          # pinned comments etc. after the five boxes
+        if ':' in p_ and not s_.lower().startswith('info') and b.strip(): copybox('', b)
 
 
 def package(folder):
