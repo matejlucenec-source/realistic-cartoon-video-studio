@@ -149,8 +149,8 @@ def blocks(md_path):
     short = 'shorts' in ' '.join(p_ for p_, _ in sec).lower()
     title = get('YouTube', 'Názov') or get('YouTube', 'Title')
     yt = get('YouTube', 'Popis') or get('YouTube', 'Desc')
-    tags_y = clean_tags(yt, n=8, allow_shorts=False)
-    yt_h = (tags_y[:4] + ['#shorts']) if short else tags_y[:5]
+    tags_y = clean_tags(yt, n=10, allow_shorts=False)
+    yt_h = (tags_y[:7] + ['#shorts']) if short else tags_y[:8]
     yt = cfit(strip_hashtag_lines(yt) + '\n\n' + ' '.join(yt_h), 3900)
     tg = get('YouTube', 'Tag') or yt_tags(title, ' '.join(tags_y))
     def social(b):
