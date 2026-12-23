@@ -1,0 +1,28 @@
+name: Quietly Legendary picture prefetch (slow, days ahead)
+# 2026-12-23: renders take their pictures from ql/imgcache (committed), so Wikimedia rate limits can no longer break a video.
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  push:
+    paths: ["ql/queue/**"]
+  workflow_dispatch:
+concurrency: { group: ql-prefetch, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy pillow
+      - name: Download missing pictures
+        run: python3 ql/prefetch.py | tee /tmp/prefetch.txt
+      - name: Commit the cache
+        run: |
+          git config user.name "ql-bot" && git config user.email "bot@users.noreply.github.com"
+          git add ql/imgcache || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "QL picture cache: $(grep -o '[0-9]* new' /tmp/prefetch.txt | head -1)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; done

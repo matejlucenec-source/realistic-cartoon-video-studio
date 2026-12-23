@@ -27,13 +27,13 @@ def get(url, tries=6):
     # a short pause before every download, and a long wait (Retry-After) on 429.
     for k in range(tries):
         try:
-            time.sleep(1.0)
+            time.sleep(3.0)
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
         except Exception as e:
             if k == tries - 1: raise
             ra = getattr(e, 'headers', None) and e.headers.get('Retry-After')
             wait = int(ra) if ra and str(ra).isdigit() else (20 * (k + 1) if getattr(e, 'code', 0) == 429 else 5 * (k + 1))
-            print(f'download retry {k + 1} in {wait}s: {str(e)[:80]}', flush=True); time.sleep(min(wait, 120))
+            print(f'download retry {k + 1} in {wait}s: {str(e)[:80]}', flush=True); time.sleep(min(max(wait, 30 * (k + 1)), 300))
 
 
 def as_jpeg(dest):
@@ -44,9 +44,29 @@ def as_jpeg(dest):
         im.convert('RGB').save(dest, 'JPEG', quality=95)
 
 
+CACHE = os.path.join(HERE, 'imgcache')      # 2026-12-23: Wikimedia answered 429 to a long video's burst of ~30 thumbnails and the
+                                            # video failed. Every picture is downloaded once (ql-prefetch.yml, slowly, days ahead) and
+                                            # kept here (public domain / CC files, max 1920 px), so a render never depends on Wikimedia.
+
+
+def cache_key(src):
+    import hashlib
+    return hashlib.sha1(json.dumps(src, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def fetch_image(src, dest):
-    """download one picture; returns its credit line"""
-    cr = _fetch_image(src, dest); as_jpeg(dest); return cr
+    """download one picture (or take it from ql/imgcache); returns its credit line"""
+    import shutil
+    k = cache_key(src); cj, ci = os.path.join(CACHE, k + '.json'), os.path.join(CACHE, k + '.jpg')
+    if os.path.exists(cj) and os.path.exists(ci):
+        shutil.copy(ci, dest); return json.load(open(cj))['credit']
+    cr = _fetch_image(src, dest); as_jpeg(dest)
+    try:
+        from PIL import Image
+        os.makedirs(CACHE, exist_ok=True); im = Image.open(dest).convert('RGB'); im.thumbnail((1920, 1920)); im.save(ci, 'JPEG', quality=92)
+        json.dump({'src': src, 'credit': cr}, open(cj, 'w'))
+    except Exception as e: print('cache write failed', e)
+    return cr
 
 
 def _fetch_image(src, dest):
@@ -64,15 +84,19 @@ def _fetch_image(src, dest):
         return f'NASA ({nid}), public domain'
     if 'commons' in src:
         t = 'File:' + src['commons']
-        js = json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata'
-                            '&iiurlwidth=1920&titles=' + urllib.parse.quote(t)))
+        js = json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|size'
+                            '&titles=' + urllib.parse.quote(t)))
         page = next(iter(js['query']['pages'].values()))
         if 'imageinfo' not in page: raise SystemExit(f'Commons file missing: {t}')
         ii = page['imageinfo'][0]; md = ii.get('extmetadata', {})
         lic = md.get('LicenseShortName', {}).get('value', '')
         if not any(w in lic.lower() for w in ('public domain', 'pd', 'cc0', 'cc by')) or 'nc' in lic.lower() or 'nd' in lic.lower().split('-'):
             raise SystemExit(f'Commons file {t}: licence "{lic}" not allowed')
-        open(dest, 'wb').write(get(ii.get('thumburl') or ii['url']))
+        url = ii['url']                       # the original file: no thumbnail rendering on Wikimedia's side (non-standard widths get 429)
+        if ii.get('size', 0) > 25e6:          # huge scans: one standard-width thumbnail instead
+            js2 = json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=1280&titles=' + urllib.parse.quote(t)))
+            url = next(iter(js2['query']['pages'].values()))['imageinfo'][0].get('thumburl') or url
+        open(dest, 'wb').write(get(url))
         import re
         artist = re.sub('<[^>]+>', '', md.get('Artist', {}).get('value', '')).strip()[:80]
         return f'{src["commons"]} ({artist + ", " if artist else ""}{lic}, Wikimedia Commons)'
