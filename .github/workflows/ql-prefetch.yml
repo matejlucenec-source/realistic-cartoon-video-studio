@@ -18,11 +18,12 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q numpy pillow
       - name: Download missing pictures
-        run: python3 ql/prefetch.py | tee /tmp/prefetch.txt
+        run: timeout 95m python3 -u ql/prefetch.py | tee /tmp/prefetch.txt || true   # stop in time so the commit step still saves what came
       - name: Commit the cache
+        if: always()
         run: |
           git config user.name "ql-bot" && git config user.email "bot@users.noreply.github.com"
           git add ql/imgcache || true
           git diff --cached --quiet && exit 0
-          git commit -qm "QL picture cache: $(grep -o '[0-9]* new' /tmp/prefetch.txt | head -1)"
+          git commit -qm "QL picture cache: $(git diff --cached --name-only | wc -l) new)"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; done
