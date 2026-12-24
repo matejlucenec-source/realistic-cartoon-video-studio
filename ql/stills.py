@@ -108,9 +108,18 @@ def main():
             (x0, y0), (x1, y1) = sh['pan']; cx, cy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
         ox, oy = -span_x * min(1, max(0, cx)), -span_y * min(1, max(0, cy))
         cr.save(); cr.translate(ox, oy); cr.scale(sc, sc); cr.set_source_surface(img, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(alpha); cr.restore()
+        if sh.get('spot') and alpha > 0.5:   # owner 2026-12-24 (best history channels): the key detail gets a circle, the rest dims ~40 %
+            a_ = ease(min(1.0, max(0.0, (u - 0.4) / 0.25))) * alpha
+            if a_ > 0.01:
+                px, py = ox + sh['spot'][0] * iw * sc, oy + sh['spot'][1] * ih * sc; r = min(W, H) * 0.15
+                cr.save(); cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); cr.rectangle(0, 0, W, H); cr.arc(px, py, r, 0, 2 * math.pi)
+                cr.set_source_rgba(0, 0, 0, 0.42 * a_); cr.fill(); cr.restore()
+                cr.arc(px, py, r * (1.25 - 0.25 * a_), 0, 2 * math.pi * min(1.0, a_ * 1.3)); cr.set_source_rgba(0.96, 0.9, 0.78, 0.95 * a_)
+                cr.set_line_width(max(4, min(W, H) * 0.006)); cr.stroke()
 
     def frame(t):
         cr = cairo.Context(surf); cr.set_source_rgb(0, 0, 0); cr.paint()
+        cr.translate(0.9 * math.sin(t * 23.0), 0.7 * math.cos(t * 17.0))   # gentle gate weave (old projector), owner 2026-12-24
         for sh in shots:
             a0, a1 = sh['_t'], sh['_t'] + sh['dur'] + fade
             if a0 <= t < a1:

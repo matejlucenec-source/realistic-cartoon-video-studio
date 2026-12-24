@@ -213,6 +213,8 @@ def main():
         d = {'img': img, 'dur': round(t1 - t0, 3), 'move': move, 'zoom': zoom,
              'focus': span_frac(os.path.join(proj, img), focus, zoom, Wd, Hd)}
         if label: d['label'] = label
+        # owner 2026-12-24: a push-in on a detail (zoom >= 1.35, long enough) gets the highlight circle; at most every third shot
+        if move == 'in' and float(zoom) >= 1.35 and t1 - t0 >= 2.5 and not any(x.get('spot') for x in shots[-2:]): d['spot'] = list(focus)
         shots.append(d)
     drone(os.path.join(proj, 'audio', 'music.wav'), end + 1)
     json.dump({'format': 'short' if short else 'long', 'grade': it.get('grade', 'sepia'), 'grain': 0.06, 'vignette': 0.55,
