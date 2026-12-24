@@ -163,6 +163,14 @@ def span_frac(path, c, z, Wd, Hd):
 
 def poster(img, focus, l1, l2, W, H, out, grade, kicker=''):
     """QL thumbnail / cover: the archive photo itself, darkened, big serif words (not the Nori look)"""
+    try:                                           # owner 2026-12-24: look v3 (gold serif, torn red strip, date stamp), see thumbpro.py
+        import thumbpro
+        from PIL import Image as I_
+        im = I_.open(img); z = 1.25; cw, ch = min(im.width, im.height * W / H) / z, min(im.height, im.width * H / W) / z
+        x0 = min(max(0, focus[0] * im.width - cw / 2), im.width - cw); y0 = min(max(0, focus[1] * im.height - ch / 2), im.height - ch)
+        words = l1 + ' ' + ' '.join('*' + w + '*' for w in l2.split())
+        thumbpro.compose(im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))), words, 'legend', (W, H), stamp=kicker).save(out); return
+    except Exception as e: print('thumbpro failed, old look:', e)
     import cairo
     from PIL import Image, ImageOps, ImageEnhance
     im = Image.open(img).convert('RGB')
