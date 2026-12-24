@@ -38,7 +38,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
             MSG=""
             if [ "$LEFT" = "0" ]; then MSG="⏸ Quietly Legendary: zásobník je prázdny. Napíš Claudovi: doplň Quietly Legendary."; fi
-            if [ -n "$MSG" ]; then curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$MSG" >/dev/null; fi
+            [ -z "$MSG" ] || echo "$MSG"      # quiet (owner 2026-12-24)
           fi
       - uses: actions/setup-python@v5
         if: env.DUE != ''
@@ -68,7 +68,7 @@ jobs:
             OD=out/$SLUG; python3 ql/build.py "$Q" "$OD"; code=$?
             if [ $code -ne 0 ]; then
               FAILED="$FAILED $SLUG"
-              python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“ sa nevyrobil (kód $code). Detaily: $RUN_URL" || true
+              echo "Quietly Legendary „$SLUG“ sa nevyrobil (kód $code). Detaily: $RUN_URL"
               continue
             fi
             V=$OD/$SLUG.mp4; DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
@@ -91,7 +91,7 @@ jobs:
                 rm "$V"
                 python3 ql/telegram_send.py text "🎬 $SLUG: posielam zmenšenú verziu 720p ($(( $(stat -c %s "$T") / 1000000 )) MB), aby prešla cez Telegram. Plná kvalita sa na GitHube neukladá (tvoj pokyn), takže na YouTube nahraj práve túto kópiu z Telegramu." || true
               else
-                python3 ql/telegram_send.py error "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL" || true
+                echo "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL"
               fi
             fi
             python3 ql/telegram_send.py package "$OD" || true
