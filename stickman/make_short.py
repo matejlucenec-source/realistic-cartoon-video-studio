@@ -182,7 +182,7 @@ def cold_open(cr, b, t, u, speaking, prop):
     K.draw_stickman(cr, W * 0.5, FY + 40, H * 0.36, K.animate_pose('shock', t), 'wide', t, mouth)
 
 def draw_beat(cr, b, t, u, dur, speaking, idx):
-    act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or beats[0].get('prop') or '🤔'
+    act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or '🤔'
     gx, gy, S = W * 0.5, FY, H * 0.42
     mouth = (0.5 + 0.5 * math.sin(t * 22)) * 0.8 if speaking else 0.0
     t0 = b['_t0']; zoom, cx, cy, shake = 1.0, W / 2, H / 2, 0.0
@@ -336,7 +336,7 @@ def main():
     FOOD = {'intro', 'think', 'eat', 'gulp', 'xray', 'stat', 'outro', 'shock', 'warning'}
     for i, b in enumerate(beats):
         k_ = key_for(b.get('draw'))
-        b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or beats[0].get('prop') or '🤔'
+        b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or '🤔'
     asked = 0
     for i, b in enumerate(beats):
         if i > 0 and b.get('scene') and len(keys) + len(SCENES) < 8:
