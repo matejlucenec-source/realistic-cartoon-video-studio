@@ -168,7 +168,8 @@ def package(folder):
         # owner, 2026-12-05: nothing reaches the phone before qa_check.py has passed
         text(f'⚠️ {name}: neposielam, video neprešlo kontrolou kvality (chýba KONTROLA_OK). Agent ho musí opraviť.')
         return 4
-    text(f'🎬 Nové video: {name}')
+    kind = 'DLHÉ VIDEO' if os.path.exists(os.path.join(folder, 'thumbnail.png')) else 'SHORT'      # owner 2026-12-24: channel name first
+    text(f'━━━━━━━━━━━━━━\n📺 QUIETLY LEGENDARY 🇬🇧\n{kind}: {name}\nNahraj iba na tento kanál.\n━━━━━━━━━━━━━━')
     names = sorted(os.listdir(folder))
     pics = [os.path.join(folder, f) for f in names if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
     cover = next((p for p in pics if any(w in os.path.basename(p).lower() for w in ('cover', 'obal', 'vertical'))), pics[0] if pics else None)
