@@ -1,4 +1,4 @@
-name: Quietly Legendary (long Mon + Thu, its Short Tue + Fri)
+name: Quietly Legendary (long Mon, its 3 Shorts Tue, Wed, Thu)
 # Owner, 2026-12-11: the worker makes Quietly Legendary EN every day (Short) and every second day (long video).
 # It only renders items that Claude wrote and fact-checked (ql/queue/<YYYY-MM-DD>_<kind>_<slug>.json); it never writes scripts.
 # An item is due when its date (Bratislava) is today or earlier. Empty queue -> a Telegram note, no video.
