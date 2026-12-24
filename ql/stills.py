@@ -46,7 +46,8 @@ def grade(surf, look):
     elif look == 'warm': r, g, b = r * 1.06 + 6, g * 1.0, b * 0.88
     elif look == 'cold': r, g, b = r * 0.9, g * 0.98, b * 1.08 + 6
     elif look == 'night': r, g, b = y * 0.55, y * 0.7 + 4, y * 0.9 + 12
-    for i, ch in enumerate((b, g, r)): a[..., i] = np.clip(ch, 0, 255).astype(np.uint8)
+    al = a[..., 3].astype(np.float32)
+    for i, ch in enumerate((b, g, r)): a[..., i] = np.minimum(np.clip(ch, 0, 255), al).astype(np.uint8)   # premultiplied: colour never above alpha (cut-out layers)
     out.mark_dirty(); return out
 
 def ease(u): return u * u * (3 - 2 * u)
@@ -57,6 +58,8 @@ def main():
     cache = os.path.join(proj, 'review', 'stills_cache'); look = S.get('grade', 'none')
     shots = S['shots']; fade = float(S.get('fade', 0.8)); t0 = 0.0
     for sh in shots:
+        if sh.get('fg') and sh.get('bg') and os.path.exists(os.path.join(proj, sh['fg'])) and os.path.exists(os.path.join(proj, sh['bg'])):
+            sh['_fg'] = grade(load_png(os.path.join(proj, sh['fg']), cache), look); sh['img'] = sh['bg']
         sh['_surf'] = grade(load_png(os.path.join(proj, sh['img']), cache), look); sh['_t'] = t0; t0 += float(sh['dur'])
     END = t0
     rs = np.random.RandomState(7); grain_tiles = [rs.randint(0, 255, (256, 256), np.uint8) for _ in range(6)]
@@ -96,18 +99,28 @@ def main():
 
     def draw_shot(cr, sh, t, alpha):
         img = sh['_surf']; iw, ih = img.get_width(), img.get_height(); u = ease(min(1.0, max(0.0, (t - sh['_t']) / max(0.1, sh['dur'] + fade))))
-        base = max(W / iw, H / ih); z = float(sh.get('zoom', 1.15)); mv = sh.get('move', 'in'); fx, fy = sh.get('focus', [0.5, 0.5])
-        zz = {'in': 1 + (z - 1) * u, 'out': z - (z - 1) * u}.get(mv, z if mv != 'still' else 1.0); sc = base * zz
-        span_x, span_y = max(0.0, iw * sc - W), max(0.0, ih * sc - H)
-        cx = {'left': 1 - u, 'right': u}.get(mv, 0.5 + (fx - 0.5) * (u if mv == 'in' else 1 - u if mv == 'out' else 0)) if mv in ('left', 'right', 'in', 'out') else fx
-        cy = {'up': 1 - u, 'down': u}.get(mv, 0.5 + (fy - 0.5) * (u if mv == 'in' else 1 - u if mv == 'out' else 0)) if mv in ('up', 'down', 'in', 'out') else fy
-        if sh.get('zoom0') is not None:   # start already pushed in (crop of a stereo card / one figure): zoom0 -> zoom, camera stays on focus
-            zz = float(sh['zoom0']) + (z - float(sh['zoom0'])) * u; sc = base * zz
-            span_x, span_y = max(0.0, iw * sc - W), max(0.0, ih * sc - H); cx, cy = fx, fy
-        if sh.get('pan'):   # pan between two focus points: [[x0, y0], [x1, y1]] at zoom z
-            (x0, y0), (x1, y1) = sh['pan']; cx, cy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-        ox, oy = -span_x * min(1, max(0, cx)), -span_y * min(1, max(0, cy))
-        cr.save(); cr.translate(ox, oy); cr.scale(sc, sc); cr.set_source_surface(img, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(alpha); cr.restore()
+        def geom(u, img):
+            iw, ih = img.get_width(), img.get_height()
+            base = max(W / iw, H / ih); z = float(sh.get('zoom', 1.15)); mv = sh.get('move', 'in'); fx, fy = sh.get('focus', [0.5, 0.5])
+            zz = {'in': 1 + (z - 1) * u, 'out': z - (z - 1) * u}.get(mv, z if mv != 'still' else 1.0); sc = base * zz
+            span_x, span_y = max(0.0, iw * sc - W), max(0.0, ih * sc - H)
+            cx = {'left': 1 - u, 'right': u}.get(mv, 0.5 + (fx - 0.5) * (u if mv == 'in' else 1 - u if mv == 'out' else 0)) if mv in ('left', 'right', 'in', 'out') else fx
+            cy = {'up': 1 - u, 'down': u}.get(mv, 0.5 + (fy - 0.5) * (u if mv == 'in' else 1 - u if mv == 'out' else 0)) if mv in ('up', 'down', 'in', 'out') else fy
+            if sh.get('zoom0') is not None:   # start already pushed in (crop of a stereo card / one figure): zoom0 -> zoom, camera stays on focus
+                zz = float(sh['zoom0']) + (z - float(sh['zoom0'])) * u; sc = base * zz
+                span_x, span_y = max(0.0, iw * sc - W), max(0.0, ih * sc - H); cx, cy = fx, fy
+            if sh.get('pan'):   # pan between two focus points: [[x0, y0], [x1, y1]] at zoom z
+                (x0, y0), (x1, y1) = sh['pan']; cx, cy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+            ox, oy = -span_x * min(1, max(0, cx)), -span_y * min(1, max(0, cy))
+            return ox, oy, sc
+        def paint(img, ox, oy, sc, k=1.0):
+            cr.save(); cr.translate(ox, oy); cr.scale(sc * k, sc * k); cr.set_source_surface(img, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(alpha); cr.restore()
+        if sh.get('_fg') is not None:     # owner 2026-12-24: depth: the background (subject painted out) moves half as much, the cut-out subject the full way
+            bx, by, bs = geom(u * 0.45, img); paint(img, bx, by, bs)
+            fg = sh['_fg']; ox, oy, sc = geom(u, fg); kz = 1 + 0.04 * u
+            cw, ch_ = fg.get_width() * sc, fg.get_height() * sc; paint(fg, ox - cw * (kz - 1) / 2, oy - ch_ * (kz - 1) / 2, sc, kz)
+        else:
+            ox, oy, sc = geom(u, img); paint(img, ox, oy, sc)
         if sh.get('spot') and alpha > 0.5:   # owner 2026-12-24 (best history channels): the key detail gets a circle, the rest dims ~40 %
             a_ = ease(min(1.0, max(0.0, (u - 0.4) / 0.25))) * alpha
             if a_ > 0.01:

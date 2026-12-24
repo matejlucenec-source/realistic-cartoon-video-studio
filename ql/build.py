@@ -116,6 +116,40 @@ def drone(path, dur, sr=44100):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
 
 
+_REMBG = [None]
+
+
+def depth_layers(proj, key):
+    """owner 2026-12-24 (best history channels): split an archive photo into a cut-out subject (img/<key>_fg.png) and a background
+    with the subject painted out (img/<key>_bg.jpg), so stills.py can move them at different speeds. None when it does not work
+    (no rembg, no clear subject, subject too small or too big)."""
+    fg, bg = os.path.join('img', key + '_fg.png'), os.path.join('img', key + '_bg.jpg')
+    if os.path.exists(os.path.join(proj, fg)) and os.path.exists(os.path.join(proj, bg)): return fg, bg
+    try:
+        import numpy as np, cv2
+        from PIL import Image
+        if _REMBG[0] is None:
+            from rembg import new_session, remove
+            _REMBG[0] = (new_session('u2net'), remove)
+        sess, remove = _REMBG[0]
+        im = Image.open(os.path.join(proj, 'img', key + '.jpg')).convert('RGB')
+        if im.width > 2400: im = im.resize((2400, int(im.height * 2400 / im.width)))
+        cut = remove(im, session=sess)                                  # RGBA, alpha = subject
+        m = np.asarray(cut)[..., 3]
+        cover = float((m > 128).mean())
+        if not 0.06 <= cover <= 0.55: print('depth: skip', key, 'subject covers', round(cover, 2)); return None
+        hole = cv2.dilate((m > 40).astype('uint8') * 255, np.ones((25, 25), np.uint8))
+        rgb = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
+        small = cv2.resize(rgb, (rgb.shape[1] // 2, rgb.shape[0] // 2)); hs = cv2.resize(hole, (small.shape[1], small.shape[0]))
+        filled = cv2.resize(cv2.inpaint(small, hs, 9, cv2.INPAINT_TELEA), (rgb.shape[1], rgb.shape[0]))
+        out = np.where(hole[..., None] > 0, filled, rgb)
+        cv2.imwrite(os.path.join(proj, bg), out, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        Image.fromarray(np.dstack([np.asarray(im), m])).save(os.path.join(proj, fg))
+        print('depth: layers for', key, 'subject', round(cover, 2)); return fg, bg
+    except Exception as e:
+        print('depth: off for', key, str(e)[:120]); return None
+
+
 def span_frac(path, c, z, Wd, Hd):
     """stills.py 'focus' is a fraction of the scroll span: turn a point of the picture (fractions) into it"""
     from PIL import Image
@@ -215,6 +249,10 @@ def main():
         if label: d['label'] = label
         # owner 2026-12-24: a push-in on a detail (zoom >= 1.35, long enough) gets the highlight circle; at most every third shot
         if move == 'in' and float(zoom) >= 1.35 and t1 - t0 >= 2.5 and not any(x.get('spot') for x in shots[-2:]): d['spot'] = list(focus)
+        if move in ('in', 'out', 'left', 'right') and t1 - t0 >= 2.5 and not d.get('spot') and i % 2 == 0 \
+                and sum(1 for x in shots if x.get('fg')) < (5 if short else 20):
+            lay = depth_layers(proj, key)
+            if lay: d['fg'], d['bg'] = lay
         shots.append(d)
     drone(os.path.join(proj, 'audio', 'music.wav'), end + 1)
     json.dump({'format': 'short' if short else 'long', 'grade': it.get('grade', 'sepia'), 'grain': 0.06, 'vignette': 0.55,

@@ -45,11 +45,18 @@ jobs:
       - uses: actions/setup-python@v5
         if: env.DUE != ''
         with: { python-version: "3.11" }
+      - name: Cache cut-out model (depth layers)
+        if: env.DUE != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: u2net-v1
       - name: Install
         if: env.DUE != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig fonts-montserrat
           pip install -q pycairo "numpy>=2.0.2" scipy pillow soundfile
+          pip install -q rembg onnxruntime opencv-python-headless || echo "depth layers off (rembg did not install)"
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
           mkdir -p ~/.local/share/fonts && cp ql/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
           mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key
