@@ -226,8 +226,12 @@ def main():
     cta = it.get('cta', None if short else 'If you want a new true story like this every day, subscribe to the channel.')
     if cta: script.append(cta)
     json.dump(script, open(os.path.join(proj, 'script.json'), 'w'), ensure_ascii=False, indent=0)
-    subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--voice', it.get('voice', 'en-US-Chirp3-HD-Orus'), '--grate', str(it.get('grate', 0.95))], check=True)
-    W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json')))
+    rate = float(it.get('grate', 0.95))
+    for _ in range(3):      # too fast for the 2.9 words/s limit below? speak it again a little slower instead of throwing the video away (2026-12-25)
+        subprocess.run(['python3', os.path.join(HERE, 'voice.py'), proj, '--lang', 'en', '--voice', it.get('voice', 'en-US-Chirp3-HD-Orus'), '--grate', f'{rate:.3f}'], check=True)
+        W = json.load(open(os.path.join(proj, 'audio', 'vo.words.json'))); pace = len(W) / max(1, W[-1]['e'] - W[0]['s'])
+        if pace <= 2.88: break
+        rate *= 2.82 / pace; print(f'voice again: {pace:.2f} words/s, new rate {rate:.3f}', flush=True)
     start = {}
     for w in W: start[w['sent']] = min(start.get(w['sent'], 1e9), w['s'])
     nw = len(W); speech = W[-1]['e'] - W[0]['s']
