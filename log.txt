@@ -1,0 +1,12 @@
+2026-12-27_short_eiffel_radio.jpg OK
+2026-12-28_long_arkhipov_b59.jpg OK
+2026-12-29_short_arkhipov_b59.jpg OK
+2026-12-29_short_arkhipov_choice.jpg OK
+2026-12-29_short_arkhipov_secret.jpg OK
+2027-01-04_long_violet_jessop.jpg OK
+2027-01-05_short_violet_baby.jpg OK
+2027-01-05_short_violet_choice.jpg OK
+2027-01-05_short_violet_jessop.jpg OK
+2027-01-11_long_hedy_lamarr.jpg OK
+2027-01-12_short_hedy_lamarr.jpg OK
+2027-01-18_long_apollo8.jpg WRONG: 72 % empty area
