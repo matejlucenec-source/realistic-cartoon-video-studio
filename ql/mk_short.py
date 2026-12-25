@@ -40,3 +40,31 @@ if __name__ == '__main__':
         [['b59', 'cony'], [('beale', 'Near Cuba, October 1962'), 'p2h'], ['cony', 'english', 'torpedo'], ['torpedo'], ['b59', 'randolph'], ['foxtrot', 'b36', 'shipsmap'], ['arkhipov', 'b59']],
         {'img': 'b59', 'focus': [.5, .5], 'l1': 'THEY HAD', 'l2': 'NO IDEA', 'kicker': '15 KILOTONS'}, 'The Ships Hunting This Submarine Had No Idea What It Carried',
         'In October 1962, U.S. destroyers forced the Soviet submarine B-59 to the surface near Cuba. On board was a nuclear torpedo of about 15 kilotons. The story reached the wider world at a conference in Havana in 2002.', 'They forced it to the surface and some sailors cheered. Nobody knew what was in the torpedo tubes.', SRC, T)
+    LG = '2027-01-04_long_violet_jessop.json'; SRC = 'Violet Jessop, "Titanic Survivor" (ed. John Maxtone-Graham, 1997); National Geographic on Violet Jessop; Wikipedia, "Violet Jessop" and "HMHS Britannic".'
+    T = ['#titanic', '#britannic', '#violetjessop', '#ships', '#history']
+    mk(LG, '2027-01-05_short_violet_choice.json', 'violet_choice_short', 'STAY OR JUMP?', [
+        'Your lifeboat is drifting straight into the propellers of a sinking ship.',
+        'You have seconds. Stay in the boat, or jump into the sea?',
+        'It is November 1916. The hospital ship Britannic has hit a mine.',
+        'The captain is racing for an island, so the engines are still running.',
+        'Your boat was lowered too early. Now the water is pulling it in.',
+        'One nurse on board has seen this before. Four years earlier, she left the Titanic in a lifeboat.',
+        'This time, Violet Jessop jumps. Under the water, something hits her head.',
+        'Thirty people died that day. Most of them were in the boats that reached the propellers.',
+        'She lived. And then she did something almost nobody would do.'],
+        [['props', 'deck'], ['deck', 'britannic'], [('brsail', 'Aegean Sea, 1916'), 'britannic'], ['bartlett', 'props'], ['deck'], ['jessopc', ('lifeboat', 'Titanic, 1912')], ['jessop', 'props'], ['nyt1916', 'britannic'], ['jessopc', 'olympic']],
+        {'img': 'props', 'focus': [.5, .5], 'l1': 'STAY', 'l2': 'OR JUMP?', 'kicker': 'BRITANNIC 1916'}, 'Stay in the Lifeboat or Jump? The Britannic, 1916',
+        'November 21, 1916. The hospital ship Britannic, sister of the Titanic, has hit a mine, and lifeboats are being pulled toward the turning propellers. Nurse Violet Jessop had seconds to decide. What would you have done?', 'Your lifeboat is drifting into the propellers. Do you stay, or jump? Violet Jessop had seconds to decide.', SRC, T)
+    mk(LG, '2027-01-05_short_violet_baby.json', 'violet_baby_short', 'I WAS THAT BABY', [
+        'The phone rings. A stranger says: I was that baby. Then she hangs up.',
+        'To understand that call, go back to April 1912.',
+        'The Titanic is sinking. A stewardess, Violet Jessop, sits in lifeboat sixteen.',
+        'An officer puts a baby into her arms. Look after it.',
+        'She holds it all night, in the freezing dark.',
+        'At dawn, on the rescue ship, a woman takes the child from her without a single word.',
+        'Decades later comes the call. But the records say something strange.',
+        'The only baby in lifeboat sixteen was a boy. And he died in 1931.',
+        'So who was on the phone? It may have been a prank. And it isn\'t even the strangest part of her life.'],
+        [['jessop', 'boats'], [('departure', 'April 1912'), 'titanic'], ['titanic', 'jessopc'], ['lifeboat', 'deck'], ['boats', 'iceberg'], ['cboats', 'deckgroup'], ['jessopc', 'nyt'], ['lifeboat', 'group'], ['jessop', 'britannic']],
+        {'img': 'boats', 'focus': [.5, .5], 'l1': 'WHO WAS', 'l2': 'THE BABY?', 'kicker': 'LIFEBOAT 16'}, 'She Saved a Baby on the Titanic. Then the Phone Rang.',
+        'Titanic stewardess Violet Jessop was handed a baby in lifeboat 16. Late in life she said a woman phoned her, said "I was that baby" and hung up. Records show the only baby in that boat was a boy who died in 1931. The editor of her memoirs suspected a prank.', '"I was that baby." Then the stranger hung up. The records of lifeboat 16 tell a different story.', SRC, T)

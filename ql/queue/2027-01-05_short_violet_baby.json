@@ -1,0 +1,298 @@
+{
+ "slug": "violet_baby_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "I WAS THAT BABY",
+ "script": [
+  "The phone rings. A stranger says: I was that baby. Then she hangs up.",
+  "To understand that call, go back to April 1912.",
+  "The Titanic is sinking. A stewardess, Violet Jessop, sits in lifeboat sixteen.",
+  "An officer puts a baby into her arms. Look after it.",
+  "She holds it all night, in the freezing dark.",
+  "At dawn, on the rescue ship, a woman takes the child from her without a single word.",
+  "Decades later comes the call. But the records say something strange.",
+  "The only baby in lifeboat sixteen was a boy. And he died in 1931.",
+  "So who was on the phone? It may have been a prank. And it isn't even the strangest part of her life."
+ ],
+ "images": {
+  "jessop": {
+   "commons": "Violet Jessop in Voluntary Aid Detachment Uniform.jpg"
+  },
+  "jessopc": {
+   "commons": "Violet Jessop in Voluntary Aid Detachment Uniform (cropped).jpg"
+  },
+  "titanic": {
+   "commons": "RMS Titanic 3.jpg"
+  },
+  "departure": {
+   "commons": "1912 Titanic Departure.jpg"
+  },
+  "iceberg": {
+   "commons": "Titanic iceberg.jpg"
+  },
+  "lifeboat": {
+   "commons": "Titanic lifeboat.jpg"
+  },
+  "boats": {
+   "commons": "TITANIC survivors on way to rescue-ship CARPATHIA LCCN2014690331.jpg"
+  },
+  "cboats": {
+   "commons": "Carpathia - Titanic lifeboats.jpg"
+  },
+  "deckgroup": {
+   "commons": "Groups of TITANIC survivors aboard rescue ship CARPATHIA- unidentified group on deck LCCN2002721379.jpg"
+  },
+  "group": {
+   "commons": "Group of survivors of the Titanic disaster aboard the Carpathia after being rescued LCCN90707557.jpg"
+  },
+  "nyt": {
+   "commons": "19120415 New Liner Titanic Hits an Iceberg - The New York Times.png"
+  },
+  "britannic": {
+   "commons": "HMHS Britannic.jpg"
+  },
+  "deck": {
+   "commons": "Lifeboats on Olympic Boat Deck.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "jessop",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    0,
+    7
+   ],
+   "boats",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "departure",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "April 1912"
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   "titanic",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   2,
+   "titanic",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   "jessopc",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   3,
+   "lifeboat",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   "deck",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   4,
+   "boats",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   "iceberg",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   5,
+   "cboats",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    5,
+    8
+   ],
+   "deckgroup",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   6,
+   "jessopc",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    6,
+    6
+   ],
+   "nyt",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   7,
+   "lifeboat",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    7,
+    7
+   ],
+   "group",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   8,
+   "jessop",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    8,
+    11
+   ],
+   "britannic",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "boats",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "WHO WAS",
+  "l2": "THE BABY?",
+  "kicker": "LIFEBOAT 16"
+ },
+ "popisy": "# She Saved a Baby on the Titanic. Then the Phone Rang.\n\n## YouTube Shorts\n### Názov\nShe Saved a Baby on the Titanic. Then the Phone Rang.\n### Popis\nTitanic stewardess Violet Jessop was handed a baby in lifeboat 16. Late in life she said a woman phoned her, said \"I was that baby\" and hung up. Records show the only baby in that boat was a boy who died in 1931. The editor of her memoirs suspected a prank.\n\nSources: Violet Jessop, \"Titanic Survivor\" (ed. John Maxtone-Graham, 1997); National Geographic on Violet Jessop; Wikipedia, \"Violet Jessop\" and \"HMHS Britannic\".\n\nPhotos (Wikimedia Commons, public domain / CC):\n{CREDITS}\n\n#titanic #britannic #violetjessop #ships #history\n\n## Instagram\n### Popis\n\"I was that baby.\" Then the stranger hung up. The records of lifeboat 16 tell a different story.\n#titanic #britannic #violetjessop #ships #history\n"
+}

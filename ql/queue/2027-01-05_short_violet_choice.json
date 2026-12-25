@@ -1,0 +1,275 @@
+{
+ "slug": "violet_choice_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "STAY OR JUMP?",
+ "script": [
+  "Your lifeboat is drifting straight into the propellers of a sinking ship.",
+  "You have seconds. Stay in the boat, or jump into the sea?",
+  "It is November 1916. The hospital ship Britannic has hit a mine.",
+  "The captain is racing for an island, so the engines are still running.",
+  "Your boat was lowered too early. Now the water is pulling it in.",
+  "One nurse on board has seen this before. Four years earlier, she left the Titanic in a lifeboat.",
+  "This time, Violet Jessop jumps. Under the water, something hits her head.",
+  "Thirty people died that day. Most of them were in the boats that reached the propellers.",
+  "She lived. And then she did something almost nobody would do."
+ ],
+ "images": {
+  "jessop": {
+   "commons": "Violet Jessop in Voluntary Aid Detachment Uniform.jpg"
+  },
+  "jessopc": {
+   "commons": "Violet Jessop in Voluntary Aid Detachment Uniform (cropped).jpg"
+  },
+  "olympic": {
+   "commons": "RMS Olympic, 1911.JPG"
+  },
+  "lifeboat": {
+   "commons": "Titanic lifeboat.jpg"
+  },
+  "britannic": {
+   "commons": "HMHS Britannic.jpg"
+  },
+  "brsail": {
+   "commons": "HMHS Britannic Sailing.jpg"
+  },
+  "bartlett": {
+   "commons": "Charles Alfred Bartlett.jpg"
+  },
+  "nyt1916": {
+   "commons": "19161123 Hospital Ship Brittanic Sunk - The New York Times.jpg"
+  },
+  "deck": {
+   "commons": "Lifeboats on Olympic Boat Deck.jpg"
+  },
+  "props": {
+   "commons": "RMS Olympic's propellers.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "props",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "deck",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "deck",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   "britannic",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   2,
+   "brsail",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "Aegean Sea, 1916"
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   "britannic",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   3,
+   "bartlett",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   "props",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   4,
+   "deck",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   5,
+   "jessopc",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    5,
+    9
+   ],
+   "lifeboat",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   "Titanic, 1912"
+  ],
+  [
+   6,
+   "jessop",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    6,
+    6
+   ],
+   "props",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   7,
+   "nyt1916",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    7,
+    8
+   ],
+   "britannic",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   8,
+   "jessopc",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    8,
+    6
+   ],
+   "olympic",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "props",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "l1": "STAY",
+  "l2": "OR JUMP?",
+  "kicker": "BRITANNIC 1916"
+ },
+ "popisy": "# Stay in the Lifeboat or Jump? The Britannic, 1916\n\n## YouTube Shorts\n### Názov\nStay in the Lifeboat or Jump? The Britannic, 1916\n### Popis\nNovember 21, 1916. The hospital ship Britannic, sister of the Titanic, has hit a mine, and lifeboats are being pulled toward the turning propellers. Nurse Violet Jessop had seconds to decide. What would you have done?\n\nSources: Violet Jessop, \"Titanic Survivor\" (ed. John Maxtone-Graham, 1997); National Geographic on Violet Jessop; Wikipedia, \"Violet Jessop\" and \"HMHS Britannic\".\n\nPhotos (Wikimedia Commons, public domain / CC):\n{CREDITS}\n\n#titanic #britannic #violetjessop #ships #history\n\n## Instagram\n### Popis\nYour lifeboat is drifting into the propellers. Do you stay, or jump? Violet Jessop had seconds to decide.\n#titanic #britannic #violetjessop #ships #history\n"
+}
