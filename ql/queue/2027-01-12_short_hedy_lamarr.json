@@ -44,6 +44,9 @@
   },
   "film": {
    "commons": "Hedy Lamarr and John Garfield in 'Tortilla Flat', 1942.jpg"
+  },
+  "torpedo": {
+   "commons": "TBM Avenger with Mark 13 torpedo aboard USS Wasp (CV-18), 13 October 1944 (80-G-298609).jpg"
   }
  },
  "shots": [
@@ -257,14 +260,12 @@
   ]
  ],
  "thumb": {
-  "img": "hedy40",
-  "focus": [
-   0.5,
-   0.3
-  ],
+  "img": "hedy44",
+  "keep": 0.9,
+  "bg": "torpedo",
   "l1": "MOVIE STAR",
-  "l2": "SECRET INVENTOR",
-  "kicker": "HOLLYWOOD, 1942"
+  "l2": "INVENTOR",
+  "kicker": "1942"
  },
  "popisy": "# Hedy Lamarr, film star and inventor (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: hedy_lamarr_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Short sa slučkuje (posledná veta vedie do prvej), bez výzvy na odber.\n### Názov\nHedy Lamarr: The Hollywood Star Who Patented Frequency Hopping\n### Popis\nHedy Lamarr (born Hedwig Kiesler, Vienna, 9 November 1914 - 19 January 2000) was an MGM film star. With composer George Antheil she developed a frequency-hopping \"Secret Communication System\" to keep radio-guided torpedoes from being jammed: sender and receiver hop between frequencies together. U.S. Patent 2,292,387 was granted in August 1942 under her married name, Hedy Kiesler Markey. The Navy did not adopt it during the war; frequency hopping was later used in military communications, and the idea is often linked to today's Bluetooth. She received the EFF Pioneer Award in 1997 and was inducted into the National Inventors Hall of Fame in 2014.\n\nSources: National Inventors Hall of Fame, \"Hedy Lamarr\"; National Women's History Museum, \"Hedy Lamarr\"; U.S. National Archives, Prologue blog, \"The World War II-Era Actress Who Invented Wi-Fi\".\n#Shorts #hedylamarr #history #inventor\n## YouTube Shorts: pripnutý komentár\n### Text\nShe and Antheil never made money from the patent during their lives. Which other famous person do you think had a secret talent?\n\n## Instagram\n### Info\nSúbor: hedy_lamarr_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nFilm star by day, inventor by night. Hedy Lamarr's 1942 patent. Did you know?\n#hedylamarr #history #inventor #womeninstem #truestory\n\n## TikTok\n### Info\nSúbor: hedy_lamarr_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nA Hollywood star with a secret radio patent.\n#hedylamarr #history #inventor #womeninstem\n\n## Zdroje a fotky\n### Info\nZdroje: National Inventors Hall of Fame; National Women's History Museum; National Archives.\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
 }

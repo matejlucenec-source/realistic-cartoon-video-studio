@@ -273,8 +273,13 @@ def main():
                'hook': it.get('hook'), 'hook_until': round(min(4.0, max(2.5, start.get(1, 3.0))), 2)}, open(os.path.join(proj, 'stills.json'), 'w'), indent=1)
     video = os.path.join(od, f'{slug}.mp4')
     subprocess.run(['python3', os.path.join(HERE, 'stills.py'), proj, '--out', os.path.abspath(video)], check=True)
-    th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png')
-    poster(os.path.join(proj, 'img', th['img'] + '.jpg'), th.get('focus', [0.5, 0.5]), th.get('l1', ''), th.get('l2', ''),
+    th = it['thumb']; pic = os.path.join(od, ('cover_vertical' if short else 'thumbnail') + '.png'); done = False
+    try:                                           # owner 2026-12-25: cut-out hero on red, giant words, YouTube's corners stay free (poster.py)
+        import poster as P3
+        from PIL import Image as I3
+        P3.make(th, lambda k: I3.open(os.path.join(proj, 'img', k + '.jpg')).convert('RGB'), *((1080, 1920) if short else (1280, 720)), pic); done = True
+    except Exception as e: print('poster.py failed, old look:', repr(e)[:200])
+    if not done: poster(os.path.join(proj, 'img', th['img'] + '.jpg'), th.get('focus', [0.5, 0.5]), th.get('l1', ''), th.get('l2', ''),
            1080 if short else 1280, 1920 if short else 720, pic, it.get('grade', 'sepia'), th.get('kicker', ''))
     pop = it['popisy'].replace('{CREDITS}', '\n'.join(sorted(set(credits.values()))))
     if it.get('chapters'):   # YouTube chapters from the real voice timings: [[sentence, "title"], ...], the first one starts at 0:00

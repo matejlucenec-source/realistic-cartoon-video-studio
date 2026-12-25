@@ -276,11 +276,13 @@
   ]
  ],
  "thumb": {
-  "img": "b59",
+  "img": "b36",
+  "mode": "photo",
   "focus": [
-   0.5,
-   0.5
+   0.62,
+   0.62
   ],
+  "zoom": 1.0,
   "l1": "FIRE?",
   "l2": "OR SURFACE?",
   "kicker": "27 OCT 1962"

@@ -9,7 +9,8 @@ def mk(long_, out, slug, hook, script, pics, thumb, title, desc, ig, src, tags):
         W = len(script[i].split())
         for j, p in enumerate(row):
             img, lab = p if isinstance(p, tuple) else (p, None); shots.append([i if j == 0 else [i, round(W * j / len(row))], img, M[n % 6], F[n % 6], Z[n % 6], lab]); n += 1
-    ids = {s[1] for s in shots} | {thumb['img']}; h = ' '.join(tags)
+    if os.path.exists(os.path.join(Q, out)): thumb = json.load(open(os.path.join(Q, out), encoding='utf-8'))['thumb']      # a thumbnail set by hand in the item stays (keys: poster.py)
+    ids = {s[1] for s in shots} | {thumb['img'], thumb.get('bg', thumb['img'])}; h = ' '.join(tags)
     pop = f'# {title}\n\n## YouTube Shorts\n### Názov\n{title}\n### Popis\n{desc}\n\nSources: {src}\n\nPhotos (Wikimedia Commons, public domain / CC):\n{{CREDITS}}\n\n{h}\n\n## Instagram\n### Popis\n{ig}\n{h}\n'
     d = {'slug': slug, 'kind': 'short', 'grade': L.get('grade', 'sepia'), 'grate': 1.0, 'cta': None, 'hook': hook, 'script': script, 'images': {k: v for k, v in L['images'].items() if k in ids}, 'shots': shots, 'thumb': thumb, 'popisy': pop}
     json.dump(d, open(os.path.join(Q, out), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(out, sum(len(s.split()) for s in script), 'words', len(shots), 'pictures')

@@ -2048,14 +2048,12 @@
   ]
  ],
  "thumb": {
-  "img": "b59",
-  "focus": [
-   0.5,
-   0.5
-  ],
-  "l1": "ONE MAN SAID",
-  "l2": "NO",
-  "kicker": "B-59, 1962"
+  "img": "arkhipov2",
+  "keep": 0.62,
+  "bg": "b36",
+  "l1": "ONE MAN",
+  "l2": "SAID NO",
+  "kicker": "OCTOBER 1962"
  },
  "chapters": [
   [

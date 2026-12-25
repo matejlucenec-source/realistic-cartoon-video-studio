@@ -286,10 +286,12 @@
  ],
  "thumb": {
   "img": "boats",
+  "mode": "photo",
   "focus": [
-   0.5,
-   0.5
+   0.45,
+   0.72
   ],
+  "zoom": 1.75,
   "l1": "WHO WAS",
   "l2": "THE BABY?",
   "kicker": "LIFEBOAT 16"

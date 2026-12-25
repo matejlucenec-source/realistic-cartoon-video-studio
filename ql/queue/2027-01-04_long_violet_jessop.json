@@ -1996,14 +1996,12 @@
   ]
  ],
  "thumb": {
-  "img": "britannic",
-  "focus": [
-   0.5,
-   0.5
-  ],
-  "l1": "MISS UNSINKABLE",
-  "l2": "SURVIVED TITANIC",
-  "kicker": "OLYMPIC · TITANIC · BRITANNIC"
+  "img": "jessopc",
+  "keep": 0.8,
+  "bg": "titanic",
+  "l1": "SHE|SURVIVED",
+  "l2": "ALL THREE",
+  "kicker": "TITANIC AND ITS SISTERS"
  },
  "chapters": [
   [

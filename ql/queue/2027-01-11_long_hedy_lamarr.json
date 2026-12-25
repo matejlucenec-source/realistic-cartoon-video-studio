@@ -2022,13 +2022,11 @@
   ]
  ],
  "thumb": {
-  "img": "hedy49",
-  "focus": [
-   0.5,
-   0.3
-  ],
-  "l1": "MOVIE STAR",
-  "l2": "NAVY IGNORED HER",
+  "img": "hedy40",
+  "keep": 0.8,
+  "bg": "torpedo",
+  "l1": "MOVIE STAR?",
+  "l2": "INVENTOR!",
   "kicker": "HOLLYWOOD, 1942"
  },
  "chapters": [

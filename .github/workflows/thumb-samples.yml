@@ -1,20 +1,16 @@
-name: AI thumbnail samples (preview branch only, nothing published)
+name: Thumbnail test (Quietly Legendary, pictures only on branch preview)
 on:
   workflow_dispatch:
+permissions: {contents: write}
 jobs:
-  make:
+  t:
     runs-on: ubuntu-latest
-    permissions: {contents: write}
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -qq fonts-montserrat >/dev/null; pip -q install pillow
-      - run: cd thumbs && python3 thumbai.py thumb_samples.json /tmp/th
-      - name: preview
-        run: |
-          cd /tmp/th && git init -q && git checkout -q -b thumbs && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm s
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" thumbs
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq tesseract-ocr >/dev/null; pip install -q "numpy>=2.0.2" pillow; pip install -q rembg onnxruntime opencv-python-headless
+          mkdir /tmp/r; for f in ql/queue/*.json; do python3 ql/poster.py $f /tmp/r/$(basename $f .json).jpg; done; python3 week/thumbguard.py /tmp/r/*.jpg | tee /tmp/r/log.txt || true
+          cd /tmp/r && git init -q && git checkout -q -b preview && git add . && git -c user.name=ql-bot -c user.email=bot@users.noreply.github.com commit -qm pictures
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
