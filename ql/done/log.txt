@@ -21,3 +21,4 @@
 2026-12-23_short_baychimo_ghost_ship.json short 39.9 s
 2026-12-23_long_eiffel_radio.json long 327.2 s
 2026-12-24_short_apollo8_earthrise.json short 39.6 s
+2026-12-25_long_christmas_truce.json long 303.0 s
