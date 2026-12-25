@@ -163,22 +163,19 @@ def blocks(md_path):
 
 
 def package(folder):
-    rc = 0; name = os.path.basename(os.path.normpath(folder))
-    if not os.path.exists(os.path.join(folder, 'KONTROLA_OK')) and not os.environ.get('KRESLENE_SKIP_QA'):
-        # owner, 2026-12-05: nothing reaches the phone before qa_check.py has passed
-        text(f'⚠️ {name}: neposielam, video neprešlo kontrolou kvality (chýba KONTROLA_OK). Agent ho musí opraviť.')
-        return 4
-    kind = 'DLHÉ VIDEO' if os.path.exists(os.path.join(folder, 'thumbnail.png')) else 'SHORT'      # owner 2026-12-24: channel name first
-    text(f'━━━━━━━━━━━━━━\n📺 QUIETLY LEGENDARY 🇬🇧\n{kind}: {name}\nNahraj iba na tento kanál.\n━━━━━━━━━━━━━━')
-    names = sorted(os.listdir(folder))
-    pics = [os.path.join(folder, f) for f in names if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
-    cover = next((p for p in pics if any(w in os.path.basename(p).lower() for w in ('cover', 'obal', 'vertical'))), pics[0] if pics else None)
-    for f in names:
-        p = os.path.join(folder, f)
-        if f.lower().endswith('.mp4'): rc = max(rc, media('video', p, f, thumb=cover))
-    for p in pics: rc = max(rc, media('photo', p, os.path.basename(p)))
-    if os.path.exists(os.path.join(folder, 'popisy.md')): blocks(os.path.join(folder, 'popisy.md'))
-    return rc
+    """owner 2026-12-25: the same 7 messages on every channel, week/tgpack.py; TG_SLOT = LONG, 1, 2 or 3"""
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here, os.path.join(here, '..', 'week')]; import tgpack; from copyblocks import clean_tags, strip_hashtag_lines, yt_tags
+    if not os.path.exists(os.path.join(folder, 'KONTROLA_OK')): sys.exit('quality check missing, not sent')
+    sec, plat, sub = {}, '', None
+    for line in open(os.path.join(folder, 'popisy.md'), encoding='utf8').read().splitlines(True):
+        if line.startswith('## '): plat, sub = line[3:].strip(), None
+        elif line.startswith('### '): sub = line[4:].strip(); sec[(plat, sub)] = ''
+        elif not line.startswith('# ') and sub is not None: sec[(plat, sub)] += line
+    get = lambda pl, sb: next((b.strip() for (p_, s_), b in sec.items() if p_.lower().startswith(pl) and s_.lower().startswith(sb) and ':' not in p_), '')
+    title, d, ig = get('youtube', 'názov'), get('youtube', 'popis'), get('instagram', 'popis'); slot = os.environ.get('TG_SLOT') or ('LONG' if os.path.exists(os.path.join(folder, 'thumbnail.png')) else '1'); h = clean_tags(d, n=7)
+    desc = strip_hashtag_lines(d) + '\n\n' + ' '.join(h + ([] if slot == 'LONG' else ['#shorts'])); soc = strip_hashtag_lines(ig) + '\n\n' + ' '.join(clean_tags(ig, n=5))
+    v = next(os.path.join(folder, f) for f in sorted(os.listdir(folder)) if f.endswith('.mp4') and '_tg' not in f and '_720p' not in f); th = next(os.path.join(folder, f) for f in ('thumbnail.png', 'cover_vertical.png') if os.path.exists(os.path.join(folder, f)))
+    tgpack.package('ql', slot, v, th, title, desc, get('youtube', 'tag') or yt_tags(title, ' '.join(h)), soc); return 0
 
 
 def main():

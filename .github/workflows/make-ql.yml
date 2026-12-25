@@ -1,15 +1,17 @@
-name: Quietly Legendary (long Mon, its 3 Shorts Tue, Wed, Thu)
+name: Quietly Legendary (Sat LONG + SHORT 1, Sun SHORT 2, Mon SHORT 3)
 # Owner, 2026-12-11: the worker makes Quietly Legendary EN every day (Short) and every second day (long video).
 # It only renders items that Claude wrote and fact-checked (ql/queue/<YYYY-MM-DD>_<kind>_<slug>.json); it never writes scripts.
 # An item is due when its date (Bratislava) is today or earlier. Empty queue -> a Telegram note, no video.
 on:
-  schedule:
-    - cron: "37 4 * * *"          # 5:37 Bratislava (winter)
-  push:
-    paths: ["ql/queue/**"]
+  schedule:      # the one calendar (owner 2026-12-25, week/week.py): Sat LONG + SHORT 1, Sun SHORT 2, Mon SHORT 3; one package per run
+    - cron: "41 0 * * *"
+    - cron: "41 3 * * *"
+    - cron: "41 6 * * *"
+    - cron: "41 9 * * *"
+    - cron: "41 14 * * *"
   workflow_dispatch:
 concurrency: { group: ql, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -24,22 +26,12 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
-      - name: Due items
+      - name: Next package
         run: |
-          TODAY=$(TZ=Europe/Bratislava date +%F)
-          # 2026-12-13: two pushes to ql/queue started two runs that both made the same Short (sent twice). Always decide from the
-          # newest main: an item already moved to ql/done (by an earlier run) is never made again.
-          git fetch -q origin main && git checkout -q origin/main -- ql/queue ql/done 2>/dev/null || true
-          DUE=$(git ls-tree --name-only origin/main ql/queue/ | grep '\.json$' | sort | awk -F/ -v t="$TODAY" '{d=substr($NF,1,10); if (d<=t) print}' | while read f; do [ -e "ql/done/$(basename $f)" ] || echo "$f"; done | head -3 | tr '\n' ' ')
-          echo "DUE=$DUE" >> $GITHUB_ENV; echo "due: $DUE"
-          # owner 2026-12-24: long Mon + Thu, its Short the day after; the dates in the file names are the plan.
-          # One note only when nothing at all is waiting (no daily "no Short today" alarms any more).
-          LEFT=$(ls ql/queue/*.json 2>/dev/null | wc -l)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
-            MSG=""
-            if [ "$LEFT" = "0" ]; then MSG="⏸ Quietly Legendary: zásobník je prázdny. Napíš Claudovi: doplň Quietly Legendary."; fi
-            [ -z "$MSG" ] || echo "$MSG"      # quiet (owner 2026-12-24)
-          fi
+          git fetch -q origin main && git reset -q --hard origin/main
+          read -r KEY TG_SLOT DUE <<< "$(python3 week/week.py next)" || true; echo "next: ${KEY:-nothing} $TG_SLOT $DUE"
+          echo "KEY=$KEY" >> $GITHUB_ENV; echo "TG_SLOT=$TG_SLOT" >> $GITHUB_ENV; echo "DUE=$DUE" >> $GITHUB_ENV
+          [ -z "$KEY" ] || python3 week/week.py mark "$KEY" "$TG_SLOT" "$DUE" start
       - uses: actions/setup-python@v5
         if: env.DUE != ''
         with: { python-version: "3.11" }
@@ -58,45 +50,12 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q openai-whisper
           mkdir -p ~/.local/share/fonts && cp ql/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
           mkdir -p ~/.config/kreslene && umask 077 && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key
-      - name: Build, send, archive
+      - name: Build and send
         if: env.DUE != ''
+        run: python3 ql/build.py "$DUE" out/v && python3 ql/telegram_send.py package out/v
+      - name: Tell the calendar and start the next package
+        if: always() && env.DUE != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          set +e; FAILED=""
-          git config user.name "ql-bot" && git config user.email "bot@users.noreply.github.com"
-          for Q in $DUE; do
-            SLUG=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['slug'])" "$Q")
-            OD=out/$SLUG; python3 ql/build.py "$Q" "$OD"; code=$?
-            if [ $code -ne 0 ]; then
-              FAILED="$FAILED $SLUG"
-              echo "Quietly Legendary „$SLUG“ sa nevyrobil (kód $code). Detaily: $RUN_URL"
-              continue
-            fi
-            V=$OD/$SLUG.mp4; DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-            SIZE=$(stat -c %s "$V")
-            # Owner, 2026-12-17: nothing is stored on GitHub (no artifacts, no committed videos). The Telegram copy is the
-            # upload file, so it must always fit under Telegram's 50 MB: a bigger video (every long one) is re-encoded to
-            # 1280x720 (a Short: 720x1280), two-pass, aiming at ~45 MB; if it still is over 48 MB, again with a lower bitrate.
-            if [ "$SIZE" -gt 48000000 ]; then
-              T="$OD/${SLUG}_720p.mp4"; F=1.0
-              for TRY in 1 2 3; do
-                BR=$(python3 -c "print(max(300, int(45e6*8/1000/float('$DUR')*$F - 128)))")
-                ffmpeg -v error -y -i "$V" -vf "scale='if(gt(iw,ih),1280,720)':'if(gt(iw,ih),720,1280)',setsar=1" \
-                  -c:v libx264 -preset slow -b:v ${BR}k -pass 1 -passlogfile /tmp/ql2pass -an -f null /dev/null && \
-                ffmpeg -v error -y -i "$V" -vf "scale='if(gt(iw,ih),1280,720)':'if(gt(iw,ih),720,1280)',setsar=1" \
-                  -c:v libx264 -preset slow -b:v ${BR}k -pass 2 -passlogfile /tmp/ql2pass -c:a aac -b:a 128k -movflags +faststart "$T"
-                [ -f "$T" ] && [ "$(stat -c %s "$T")" -le 48000000 ] && break
-                F=$(python3 -c "print($F*0.85)")
-              done
-              if [ -f "$T" ] && [ "$(stat -c %s "$T")" -le 48000000 ]; then
-                rm "$V"
-                python3 ql/telegram_send.py text "🎬 $SLUG: posielam zmenšenú verziu 720p ($(( $(stat -c %s "$T") / 1000000 )) MB), aby prešla cez Telegram. Plná kvalita sa na GitHube neukladá (tvoj pokyn), takže na YouTube nahraj práve túto kópiu z Telegramu." || true
-              else
-                echo "Quietly Legendary „$SLUG“: video sa nepodarilo zmenšiť pod 48 MB, do Telegramu nepôjde. Detaily: $RUN_URL"
-              fi
-            fi
-            python3 ql/telegram_send.py package "$OD" || true
-            mkdir -p ql/done && git mv "$Q" "ql/done/$(basename "$Q")"
-            python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(sys.argv[2], r['kind'], round(r['duration'],1),'s')" "$OD/result.json" "$(basename "$Q")" >> ql/done/log.txt
-            git add ql/done && git commit -qm "QL done: $SLUG" && (git push -q || (git pull -q --rebase && git push -q))
-          done
-          [ -z "$FAILED" ] || exit 1
+          python3 week/week.py mark "$KEY" "$TG_SLOT" "$DUE" "$([ "${{ job.status }}" = success ] && echo sent || echo fail)"
+          gh workflow run make-ql.yml --ref main

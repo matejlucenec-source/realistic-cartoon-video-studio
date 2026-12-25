@@ -1,0 +1,27 @@
+{
+ "ql": [
+  {
+   "id": "arkhipov_b59",
+   "long": "ql/queue/2026-12-28_long_arkhipov_b59.json",
+   "shorts": [
+    "ql/queue/2026-12-29_short_arkhipov_b59.json",
+    "ql/queue/2026-12-29_short_arkhipov_choice.json",
+    "ql/queue/2026-12-29_short_arkhipov_secret.json"
+   ]
+  },
+  {
+   "id": "violet_jessop",
+   "long": "ql/queue/2027-01-04_long_violet_jessop.json",
+   "shorts": [
+    "ql/queue/2027-01-05_short_violet_jessop.json"
+   ]
+  },
+  {
+   "id": "hedy_lamarr",
+   "long": "ql/queue/2027-01-11_long_hedy_lamarr.json",
+   "shorts": [
+    "ql/queue/2027-01-12_short_hedy_lamarr.json"
+   ]
+  }
+ ]
+}

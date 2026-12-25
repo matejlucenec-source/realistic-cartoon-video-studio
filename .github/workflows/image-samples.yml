@@ -3,8 +3,6 @@ on:
   push:
     paths: ['daily/image_samples/run_now']
   workflow_dispatch:
-  schedule:
-    - cron: '20 0 13 12 *'
 jobs:
   make:
     runs-on: ubuntu-latest
