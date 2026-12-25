@@ -1,0 +1,261 @@
+{
+ "slug": "christmas_truce_photo_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "THESE MEN ARE ENEMIES",
+ "script": [
+  "The men in this photo are supposed to be killing each other.",
+  "Some are British. Some are German. And they are standing together, in the middle of a war.",
+  "It is Christmas Day, 1914. No general ordered this.",
+  "Cameras were not supposed to be at the front. A few soldiers had one anyway.",
+  "At home, people first heard about it from soldiers' letters.",
+  "Then, in January 1915, British newspapers printed photos of the enemies side by side.",
+  "The army made sure that nothing like it would happen on this scale again.",
+  "The war went on for almost four more years.",
+  "But nobody in this picture knew that yet."
+ ],
+ "images": {
+  "q50719": {
+   "commons": "Christmas Truce 1914 IWM Q 50719.jpg"
+  },
+  "q50720": {
+   "commons": "The Christmas Truce on the Western Front, 1914 Q50720.jpg"
+  },
+  "q50721": {
+   "commons": "The Christmas Truce on the Western Front, 1914 Q50721.jpg"
+  },
+  "pope": {
+   "commons": "Benedictus XV, by Nicola Perscheid, 1915 (retouched).jpg"
+  },
+  "mess": {
+   "commons": "B Company Mess in Ploegsteert Wood Art.IWMART4815.jpg"
+  },
+  "dugout": {
+   "commons": "Platoon Commander's Dug-out, Front Line, Ploegsteert Wood Art.IWMART4809.jpg"
+  },
+  "road": {
+   "commons": "Road to Le Rossignol, North West of Ploegsteert Wood, June 16th 1915 Art.IWMART4810.jpg"
+  },
+  "winter1": {
+   "commons": "The Trench Warfare on the Western Front, 1914-1918 Q6421.jpg"
+  },
+  "winter2": {
+   "commons": "The Trench Warfare on the Western Front, 1914-1918 Q6423.jpg"
+  },
+  "feldpost": {
+   "commons": "Feldpost-Weihnachtsbaum1914.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "q50719",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   1,
+   "q50720",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    1,
+    8
+   ],
+   "q50721",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   2,
+   "q50719",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   "Christmas Day, 1914"
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   "pope",
+   "up",
+   [
+    0.5,
+    0.3
+   ],
+   1.45,
+   null
+  ],
+  [
+   3,
+   "q50721",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    3,
+    8
+   ],
+   "q50720",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   4,
+   "feldpost",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    4,
+    5
+   ],
+   "mess",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   5,
+   "q50720",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   "January 1915"
+  ],
+  [
+   [
+    5,
+    7
+   ],
+   "q50719",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   6,
+   "dugout",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    6,
+    7
+   ],
+   "road",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   7,
+   "winter1",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    7,
+    4
+   ],
+   "winter2",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   8,
+   "q50719",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "q50720",
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "l1": "ENEMIES",
+  "l2": "IN ONE PHOTO",
+  "kicker": "25 DEC 1914"
+ },
+ "popisy": "# The Men in This 1914 Photo Are Supposed to Be Killing Each Other (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: christmas_truce_photo_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Súvisiace video: nastav dlhé video christmas_truce_long (YouTube Studio na počítači > Obsah > Short > Súvisiace video, keď sú obe verejné).\n### Názov\nThe Men in This 1914 Photo Are Supposed to Be Killing Each Other\n### Popis\nReal photos from Christmas Day 1914: British and German soldiers standing together in no man's land, taken by soldiers whose cameras were not supposed to be at the front. British newspapers printed such pictures in January 1915.\n\nSources: Imperial War Museums, \"The Real Story of the Christmas Truce\"; Smithsonian Magazine, \"The Story of the WWI Christmas Truce\"; National Army Museum, \"Christmas Truce\"; The Long, Long Trail, \"Legends, myths and realities: the Christmas Truce, 1914\".\n#Shorts #christmastruce #ww1 #history\n## YouTube Shorts: pripnutý komentár\n### Text\nThe photos are real and were taken by the soldiers themselves. The full story is the long video on the channel. Did you know they existed?\n\n## Instagram\n### Info\nSúbor: christmas_truce_photo_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nChristmas Day, 1914. British and German soldiers in one photo, in the middle of the war.\n#christmastruce #ww1 #history #christmas #truestory\n\n## TikTok\n### Info\nSúbor: christmas_truce_photo_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nThese men are enemies. The photo is real.\n#christmastruce #ww1 #history #christmas\n\n## Zdroje a fotky\n### Info\nZdroje: Imperial War Museums, \"The Real Story of the Christmas Truce\"; Smithsonian Magazine, \"The Story of the WWI Christmas Truce\"; National Army Museum, \"Christmas Truce\"; The Long, Long Trail, \"Legends, myths and realities: the Christmas Truce, 1914\".\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
+}

@@ -1,0 +1,337 @@
+{
+ "slug": "christmas_truce_choice_short",
+ "kind": "short",
+ "grade": "sepia",
+ "grate": 1.0,
+ "cta": null,
+ "hook": "SHAKE HIS HAND?",
+ "script": [
+  "A man you were ordered to kill is walking toward you, and he has no gun.",
+  "It is Christmas morning, 1914. He is holding out his hand.",
+  "If it is a trick, you have a few seconds to live.",
+  "Between you lie dead men that nobody could reach for weeks.",
+  "And today is not safe. On other parts of the front, soldiers are killed on this same day.",
+  "But along parts of the British line, men climb out anyway.",
+  "They shake hands. They swap cigarettes, chocolate and sausages. In some places, they dig the graves together.",
+  "Then the order comes. Stop it. Go back to the war.",
+  "So what do you do? Take his hand, or stay in the trench?"
+ ],
+ "images": {
+  "q50719": {
+   "commons": "Christmas Truce 1914 IWM Q 50719.jpg"
+  },
+  "q50720": {
+   "commons": "The Christmas Truce on the Western Front, 1914 Q50720.jpg"
+  },
+  "q50721": {
+   "commons": "The Christmas Truce on the Western Front, 1914 Q50721.jpg"
+  },
+  "villiers": {
+   "commons": "Christmas Truce by Frederic Villiers.jpg"
+  },
+  "trench": {
+   "commons": "Front Line Trench, Near St. Yves, Ploegsteert Wood, May 1915 Art.IWMART4785.jpg"
+  },
+  "mess": {
+   "commons": "B Company Mess in Ploegsteert Wood Art.IWMART4815.jpg"
+  },
+  "dugout": {
+   "commons": "Platoon Commander's Dug-out, Front Line, Ploegsteert Wood Art.IWMART4809.jpg"
+  },
+  "graves": {
+   "commons": "Graves in Ploegsteert Wood, May 1915 Art.IWMART4780.jpg"
+  },
+  "road": {
+   "commons": "Road to Le Rossignol, North West of Ploegsteert Wood, June 16th 1915 Art.IWMART4810.jpg"
+  },
+  "milne": {
+   "commons": "David Milne-Looking through the gap in ploegsteert wood to ploegsteert and armentieres.jpg"
+  },
+  "winter1": {
+   "commons": "The Trench Warfare on the Western Front, 1914-1918 Q6421.jpg"
+  },
+  "winter2": {
+   "commons": "The Trench Warfare on the Western Front, 1914-1918 Q6423.jpg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "q50721",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    0,
+    8
+   ],
+   "trench",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   1,
+   "q50719",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   "Christmas morning, 1914"
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   "villiers",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   2,
+   "winter1",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   "dugout",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   3,
+   "graves",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   "trench",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   4,
+   "winter2",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    4,
+    6
+   ],
+   "winter1",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    4,
+    12
+   ],
+   "milne",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   5,
+   "trench",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    5,
+    6
+   ],
+   "q50720",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   6,
+   "q50719",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    6,
+    4
+   ],
+   "mess",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ],
+  [
+   [
+    6,
+    8
+   ],
+   "villiers",
+   "right",
+   [
+    0.5,
+    0.4
+   ],
+   1.3,
+   null
+  ],
+  [
+   [
+    6,
+    13
+   ],
+   "graves",
+   "up",
+   [
+    0.45,
+    0.58
+   ],
+   1.45,
+   null
+  ],
+  [
+   7,
+   "dugout",
+   "in",
+   [
+    0.55,
+    0.42
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    7,
+    6
+   ],
+   "road",
+   "in",
+   [
+    0.5,
+    0.5
+   ],
+   1.3,
+   null
+  ],
+  [
+   8,
+   "q50721",
+   "left",
+   [
+    0.42,
+    0.45
+   ],
+   1.25,
+   null
+  ],
+  [
+   [
+    8,
+    6
+   ],
+   "q50720",
+   "in",
+   [
+    0.58,
+    0.5
+   ],
+   1.4,
+   null
+  ]
+ ],
+ "thumb": {
+  "img": "q50721",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "l1": "TAKE HIS HAND?",
+  "l2": "HE IS YOUR ENEMY",
+  "kicker": "CHRISTMAS 1914"
+ },
+ "popisy": "# Christmas 1914: Your Enemy Walks Toward You Without a Gun (Quietly Legendary Short, EN)\n\n## YouTube Shorts\n### Info\nSúbor: christmas_truce_choice_short.mp4 · Obálka: záber 0:00 · Čas: 22:00 · Súvisiace video: nastav dlhé video christmas_truce_long (YouTube Studio na počítači > Obsah > Short > Súvisiace video, keď sú obe verejné).\n### Názov\nChristmas 1914: Your Enemy Walks Toward You Without a Gun\n### Popis\nChristmas morning, 1914. On parts of the Western Front, British and German soldiers climbed out of their trenches unarmed, shook hands and, in some places, buried their dead together. Elsewhere the shooting went on. What would you have done?\n\nSources: Imperial War Museums, \"The Real Story of the Christmas Truce\"; Smithsonian Magazine, \"The Story of the WWI Christmas Truce\"; National Army Museum, \"Christmas Truce\"; The Long, Long Trail, \"Legends, myths and realities: the Christmas Truce, 1914\".\n#Shorts #christmastruce #ww1 #history\n## YouTube Shorts: pripnutý komentár\n### Text\nBe honest: would you have climbed out, or stayed in the trench? The full story is the long video on the channel.\n\n## Instagram\n### Info\nSúbor: christmas_truce_choice_short.mp4 · Obálka: nahraj cover_vertical.png · Čas: 0:00\n### Popis\nChristmas morning, 1914. He is your enemy, and he is holding out his hand. What do you do?\n#christmastruce #ww1 #history #christmas #truestory\n\n## TikTok\n### Info\nSúbor: christmas_truce_choice_short.mp4 · Obálka: cover_vertical.png alebo záber 0:00 · Čas: 1:00\n### Popis\nHe is your enemy. He has no gun. Do you take his hand?\n#christmastruce #ww1 #history #christmas\n\n## Zdroje a fotky\n### Info\nZdroje: Imperial War Museums, \"The Real Story of the Christmas Truce\"; Smithsonian Magazine, \"The Story of the WWI Christmas Truce\"; National Army Museum, \"Christmas Truce\"; The Long, Long Trail, \"Legends, myths and realities: the Christmas Truce, 1914\".\nFotky (Wikimedia Commons / NASA, public domain / CC):\n{CREDITS}\n"
+}
