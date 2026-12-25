@@ -23,3 +23,4 @@
 2026-12-24_short_apollo8_earthrise.json short 39.6 s
 2026-12-25_long_christmas_truce.json long 303.0 s
 2026-12-25_short_christmas_truce.json short 40.2 s
+2026-12-25_short_christmas_truce_choice.json short 43.3 s
