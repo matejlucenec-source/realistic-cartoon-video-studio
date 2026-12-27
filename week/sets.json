@@ -7,7 +7,8 @@
     "ql/queue/2026-12-29_short_arkhipov_b59.json",
     "ql/queue/2026-12-29_short_arkhipov_choice.json",
     "ql/queue/2026-12-29_short_arkhipov_secret.json"
-   ]
+   ],
+   "title": "Vasili Arkhipov: The Soviet Officer Who Stopped a Nuclear Torpedo (1962)"
   },
   {
    "id": "violet_jessop",
@@ -16,14 +17,16 @@
     "ql/queue/2027-01-05_short_violet_jessop.json",
     "ql/queue/2027-01-05_short_violet_choice.json",
     "ql/queue/2027-01-05_short_violet_baby.json"
-   ]
+   ],
+   "title": "Violet Jessop: The Woman Who Survived the Titanic and Both of Its Sisters"
   },
   {
    "id": "hedy_lamarr",
    "long": "ql/queue/2027-01-11_long_hedy_lamarr.json",
    "shorts": [
     "ql/queue/2027-01-12_short_hedy_lamarr.json"
-   ]
+   ],
+   "title": "Hedy Lamarr: The Hollywood Star Behind a Secret Wartime Patent"
   }
  ]
 }
