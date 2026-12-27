@@ -53,6 +53,9 @@ jobs:
       - name: Build and send
         if: env.DUE != ''
         run: python3 ql/build.py "$DUE" out/v && python3 ql/telegram_send.py package out/v
+      - name: Stock (job summary only, nothing to Telegram)
+        if: always()
+        run: python3 week/week.py stock >> $GITHUB_STEP_SUMMARY || true
       - name: Tell the calendar and start the next package
         if: always() && env.DUE != ''
         env: {GH_TOKEN: "${{ github.token }}"}

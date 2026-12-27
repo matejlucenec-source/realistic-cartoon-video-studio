@@ -6,15 +6,15 @@
  "cta": null,
  "hook": "STAY OR JUMP?",
  "script": [
-  "Your lifeboat is drifting straight into the propellers of a sinking ship.",
-  "You have seconds. Stay in the boat, or jump into the sea?",
-  "It is November 1916. The hospital ship Britannic has hit a mine.",
-  "The captain is racing for an island, so the engines are still running.",
-  "Your boat was lowered too early. Now the water is pulling it in.",
-  "One nurse on board has seen this before. Four years earlier, she left the Titanic in a lifeboat.",
-  "This time, Violet Jessop jumps. Under the water, something hits her head.",
-  "Thirty people died that day. Most of them were in the boats that reached the propellers.",
-  "She lived. And then she did something almost nobody would do."
+  "Your lifeboat is drifting into the propellers of a sinking ship.",
+  "You have seconds. Stay in the boat, or jump?",
+  "November 1916. The hospital ship Britannic has hit a mine.",
+  "The captain races for an island. The engines are still running.",
+  "Your boat was lowered too early. The water pulls it in.",
+  "One nurse has seen this before. Four years earlier, she left the Titanic in a lifeboat.",
+  "Violet Jessop jumps. Under water, something hits her head.",
+  "Thirty people died. Most were in the boats that reached the propellers.",
+  "She lived. Then she did something almost nobody would do."
  ],
  "images": {
   "jessop": {
