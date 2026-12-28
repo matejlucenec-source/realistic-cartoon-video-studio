@@ -4,11 +4,7 @@ name: Quietly Legendary (Sat LONG + SHORT 1, Sun SHORT 2, Mon SHORT 3)
 # An item is due when its date (Bratislava) is today or earlier. Empty queue -> a Telegram note, no video.
 on:
   schedule:      # the one calendar (owner 2026-12-25, week/week.py): Sat LONG + SHORT 1, Sun SHORT 2, Mon SHORT 3; one package per run
-    - cron: "41 0 * * *"
-    - cron: "41 3 * * *"
-    - cron: "41 6 * * *"
-    - cron: "41 9 * * *"
-    - cron: "41 14 * * *"
+    - cron: "41 * * * *"      # every hour (owner 2026-12-28: it must start by itself; GitHub skips night runs and starts others 3-4 h late). A run with nothing due ends in seconds; a package being made blocks the next one (week.py)
   workflow_dispatch:
 concurrency: { group: ql, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
